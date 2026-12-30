@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>크레딧 혜택 — 돌모아 크레딧 | 돌모아</title>
+<meta name="description" content="돌모아 크레딧 — 오픈 기념 더블 이벤트(친구 추천 예약 확정 +6만 · 행사 완료+찐 후기 +3~4만), 매일 1분 자잘한 적립표(맘카페 글 +3,000 · 스레드·인스타 글 +2,000 · 댓글·공유 인증 +500~1,000), 인증 방법 3단계와 안전 규칙을 한눈에.">
+<link rel="stylesheet" href="dolmoa-common.css">
+<style>
+  /* ---------- Hero strip ---------- */
+  .hero-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .hero-pill { display: inline-flex; align-items: baseline; gap: 7px; height: 38px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .hero-pill b { font-family: var(--serif); font-size: 15.5px; color: var(--rose-deep); letter-spacing: -0.02em; }
+
+  /* ---------- Basic perks strip ---------- */
+  .perk-strip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line); margin-top: 6px; }
+  .perk-strip li { padding: 18px 18px 18px 0; min-width: 0; }
+  .perk-strip li + li { padding-left: 18px; border-left: 1px solid var(--line); }
+  .perk-strip b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+  .perk-strip span { display: block; margin-top: 4px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+  .perk-strip a { color: var(--rose-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ---------- 01 Double event ---------- */
+  .double-card { border: 1px solid var(--line-strong); border-radius: 22px; padding: 30px 30px 26px; background: linear-gradient(180deg, #fdfafb 0%, #f9f0f2 100%); box-shadow: var(--shadow); }
+  .dc-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .dc-kicker { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; background: var(--rose-deep); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; }
+  .dc-note { font-size: 12px; color: var(--muted); }
+  .double-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+  .evt { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 16px; background: #fff; padding: 22px 22px 20px; }
+  .evt-lb { font-size: 13px; font-weight: 700; color: var(--rose-deep); letter-spacing: -0.01em; }
+  .evt-nums { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-top: 12px; }
+  .evt-was { font-size: 13px; color: var(--faint); text-decoration: line-through; text-decoration-color: var(--line-strong); }
+  .evt-arrow { color: var(--line-strong); font-size: 15px; }
+  .evt-now { font-family: var(--serif); font-size: clamp(30px, 4vw, 42px); font-weight: 700; line-height: 1.1; letter-spacing: -0.04em; color: var(--rose-deep); }
+  .evt-now small { display: block; margin-bottom: 4px; font-family: var(--sans); font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; color: var(--rose); }
+  .evt-now em { font-style: normal; font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--muted); margin-left: 4px; letter-spacing: 0; }
+  .evt-desc { margin-top: 12px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .dc-foot { margin-top: 16px; font-size: 12px; color: var(--muted); line-height: 1.7; }
+  .dc-foot b { color: var(--ink-2); font-weight: 600; }
+
+  /* ---------- 02 Earn table ---------- */
+  .earn-table { border-top: 1px solid var(--line-strong); }
+  .earn-row { display: grid; grid-template-columns: 168px 1fr auto; align-items: center; gap: 16px; padding: 18px 2px; border-bottom: 1px solid var(--line); }
+  .earn-row .er-lb { font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+  .earn-row .er-lb small { display: block; font-size: 11.5px; font-weight: 500; color: var(--faint); letter-spacing: 0; margin-top: 2px; }
+  .earn-row .er-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .earn-row .er-pt { font-family: var(--serif); font-size: 25px; font-weight: 700; letter-spacing: -0.03em; color: var(--rose-deep); white-space: nowrap; }
+  .earn-row .er-pt small { font-family: var(--sans); font-size: 12px; font-weight: 600; color: var(--muted); margin-left: 3px; letter-spacing: 0; }
+  .earn-foot { margin-top: 14px; font-size: 12.5px; color: var(--faint); }
+
+  /* ---------- 03 Steps ---------- */
+  .step-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .s-card { border: 1px solid var(--line); border-radius: 16px; padding: 22px 20px 20px; background: #fff; }
+  .s-no { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-strong); font-family: var(--serif); font-size: 12px; color: var(--rose-deep); }
+  .s-card h3 { margin-top: 14px; font-size: 17px; line-height: 1.4; }
+  .s-card p { margin-top: 5px; font-size: 13px; color: var(--muted); line-height: 1.65; }
+  .cert-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 20px; }
+  .cert-hint { font-size: 12px; color: var(--faint); }
+
+  /* ---------- 04 Rules ---------- */
+  .rule-list { border: 1px solid var(--line); border-radius: 18px; background: var(--surface); overflow: hidden; }
+  .rule { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 20px 22px; align-items: start; }
+  .rule + .rule { border-top: 1px solid var(--line); }
+  .rule-ic { width: 22px; height: 22px; margin-top: 2px; stroke: var(--rose-deep); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .rule b { display: block; font-size: 15px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; line-height: 1.5; }
+  .rule b em { font-style: normal; color: var(--rose-deep); }
+  .rule span { display: block; margin-top: 3px; font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+  /* ---------- 05 Extend ---------- */
+  .extend-card { border: 1px solid var(--line-strong); border-radius: 22px; padding: 30px 30px 28px; background: #fff; box-shadow: var(--shadow); }
+  .extend-card h2 { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.4; }
+  .extend-card p { margin-top: 12px; font-size: 14.5px; color: var(--muted); line-height: 1.75; }
+  .extend-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .extend-chips li { display: inline-flex; align-items: center; height: 40px; padding: 0 17px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--rose-soft); color: var(--rose-deep); font-family: var(--serif); font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; }
+  .extend-chips li.soon { background: #fff; color: var(--faint); border-style: dashed; font-weight: 400; }
+  .extend-note { margin-top: 16px; font-size: 12px; color: var(--faint); }
+
+  .end-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 8px; }
+  .end-cta .btn { height: 50px; padding: 0 26px; font-size: 15px; }
+
+  /* ---------- Modal cooldown ---------- */
+  .cm-body { margin-top: 16px; display: grid; gap: 12px; }
+  .cm-box { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 16px 18px; }
+  .cm-box b { display: block; font-size: 14px; color: var(--ink); }
+  .cm-box span { display: block; margin-top: 3px; font-size: 13px; color: var(--muted); line-height: 1.65; }
+  .cm-note { font-size: 12px; color: var(--faint); line-height: 1.65; }
+
+  @media (max-width: 1020px) {
+    .perk-strip { grid-template-columns: repeat(2, 1fr); }
+    .perk-strip li:nth-child(odd) { padding-left: 0; border-left: 0; }
+    .perk-strip li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 760px) {
+    .double-card, .extend-card { padding: 22px 16px 20px; border-radius: 18px; }
+    .double-grid { grid-template-columns: 1fr; gap: 12px; }
+    .evt { padding: 18px 16px 16px; }
+    .perk-strip { grid-template-columns: 1fr; }
+    .perk-strip li, .perk-strip li + li { padding: 14px 0; border-left: 0; }
+    .perk-strip li + li { border-top: 1px solid var(--line); }
+    .earn-row { grid-template-columns: 1fr auto; gap: 4px 12px; padding: 15px 2px; }
+    .earn-row .er-lb { grid-column: 1; }
+    .earn-row .er-pt { grid-column: 2; grid-row: 1; font-size: 22px; }
+    .earn-row .er-desc { grid-column: 1 / -1; }
+    .step-grid { grid-template-columns: 1fr; gap: 10px; }
+    .rule { padding: 16px 16px; }
+    .hero-pill { height: 34px; padding: 0 12px; font-size: 12px; }
+    .hero-pill b { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="index.html" aria-label="돌모아 홈">
+      <span class="brand-name">돌모아<span class="brand-dot">.</span></span>
+      <span class="brand-sub">DOLMOA</span>
+    </a>
+    <nav class="main-nav" aria-label="주요 페이지">
+      <a href="index.html#calculator">10초 계산기</a>
+      <a href="places.html">장소 148곳</a>
+      <a href="deals.html">빈자리 특가</a>
+      <a href="credit.html" class="active" aria-current="page">크레딧 혜택</a>
+      <a href="checklist.html">체크리스트</a>
+    </nav>
+    <a class="btn primary sm" href="index.html#partner">입점 문의</a>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero" aria-labelledby="creditTitle">
+    <div class="wrap">
+      <p class="eyebrow">돌모아 크레딧 · 누적 적립금</p>
+      <h1 id="creditTitle">소개할수록 쌓이는<br><em>돌모아 크레딧</em></h1>
+      <p class="lead">돌모아 예약·결제 때 바로 차감되는 누적 적립금이에요. 한 번 쓰고 끝나는 할인이 아니라, <b>소개하고 기록할수록 계속 쌓이는</b> 구조예요.</p>
+      <div class="hero-strip" aria-label="크레딧 한눈에">
+        <span class="hero-pill">친구 추천 예약 확정 <b>+6만</b></span>
+        <span class="hero-pill">행사 완료+찐 후기 <b>+3~4만</b></span>
+        <span class="hero-pill">맘카페 글 <b>+3,000</b></span>
+        <span class="hero-pill">현금 출금 X · 차감 전용</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="basicTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="num">00</span> — 기본 혜택</p>
+        <h2 id="basicTitle">크레딧 전에, 원가 0원으로 기본으로 드리는 것</h2>
+      </div>
+      <ul class="perk-strip">
+        <li><b>모바일 초대장</b><span>무료 제작</span></li>
+        <li><b>당일 타임테이블 · 돌잡이 진행표</b><span>무료 제작</span></li>
+        <li><b>업체 ‘비는 시간’ 특가</b><span>평일·일요일 오후·비수기(1·2·7·8월)만 3~5만 원 특가 · <a href="deals.html">빈자리 특가 보기</a></span></li>
+        <li><b>문제·노쇼 대비</b><span>연락두절·노쇼 시 대체 팀 매칭 지원</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="evtTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="num">01</span> — 오픈 기념 더블 이벤트</p>
+        <h2 id="evtTitle">지금 예약하면 적립이 두 배</h2>
+        <p class="sec-lead">초기 한정 모객 이벤트예요. 아래 두 가지는 <b>오픈 기념 더블</b>로 쌓이고, 안정기에는 기본 적립으로 돌아가요.</p>
+      </div>
+
+      <div class="double-card">
+        <div class="dc-top">
+          <span class="dc-kicker">오픈 기념 더블 이벤트 · 초기 한정</span>
+          <span class="dc-note">친구 추천 예약 확정은 한도 없이 무제한 적립</span>
+        </div>
+        <div class="double-grid">
+          <div class="evt">
+            <p class="evt-lb">01 · 친구 추천 예약 확정</p>
+            <p class="evt-nums">
+              <span class="evt-was">기본 +30,000</span>
+              <span class="evt-arrow" aria-hidden="true">→</span>
+              <span class="evt-now"><small>오픈 기념 더블</small>+60,000<em>크레딧</em></span>
+            </p>
+            <p class="evt-desc">친구가 돌모아로 예약을 확정하면 쌓여요. 조리원 동기 단톡방에서 시작하기 좋아요.</p>
+          </div>
+          <div class="evt">
+            <p class="evt-lb">02 · 행사 완료 + 찐 후기</p>
+            <p class="evt-nums">
+              <span class="evt-was">기본 +20,000</span>
+              <span class="evt-arrow" aria-hidden="true">→</span>
+              <span class="evt-now"><small>오픈 기념</small>+30,000~40,000<em>크레딧</em></span>
+            </p>
+            <p class="evt-desc">돌잔치를 마치고 실제 후기를 남기면 쌓여요. 사진이 들어간 찐 후기일수록 높게 적립돼요.</p>
+          </div>
+        </div>
+        <p class="dc-foot"><b>안정기 기본 적립</b> · 친구 추천 예약 확정 <b>+3만</b> / 행사 완료+찐 후기 <b>+2만</b> — 오픈 기념 더블은 초기 한정 이벤트예요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="earnTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="num">02</span> — 매일 1분 자잘한 적립표</p>
+        <h2 id="earnTitle">하루 1분, 작은 홍보도 크레딧으로</h2>
+        <p class="sec-lead">안정기에도 상시 유지되는 매일 홍보 적립이에요. 글 한 번, 댓글 한 줄도 인증하면 크레딧으로 쌓여요.</p>
+      </div>
+      <div class="earn-table">
+        <div class="earn-row">
+          <div class="er-lb">맘카페 글<small>동네 맘카페에 돌모아 소개 글</small></div>
+          <div class="er-desc">동네 맘카페에 돌모아를 소개하는 글을 올리고 캡처로 인증해요.</div>
+          <div class="er-pt">+3,000<small>크레딧</small></div>
+        </div>
+        <div class="earn-row">
+          <div class="er-lb">스레드·인스타 글<small>스레드 · 인스타그램 게시물</small></div>
+          <div class="er-desc">스레드나 인스타그램에 돌모아를 소개하는 글을 올려요.</div>
+          <div class="er-pt">+2,000<small>크레딧</small></div>
+        </div>
+        <div class="earn-row">
+          <div class="er-lb">댓글·공유 인증<small>댓글 · 공유 화면 캡처</small></div>
+          <div class="er-desc">돌잔치·웨딩 글에 댓글이나 공유를 남기고 화면을 인증해요.</div>
+          <div class="er-pt">+500~1,000<small>크레딧</small></div>
+        </div>
+      </div>
+      <p class="earn-foot">※ 자잘한 활동 적립은 월 30,000 크레딧 한도까지예요. (친구 추천 예약 확정은 무제한)</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="howTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="num">03</span> — 인증 방법 3단계</p>
+        <h2 id="howTitle">캡처 한 장이면 충분해요</h2>
+      </div>
+      <div class="step-grid">
+        <div class="s-card">
+          <span class="s-no">01</span>
+          <h3>캡처 1장 (또는 링크)</h3>
+          <p>글을 올린 화면을 캡처 한 장으로 남기거나, 게시물 링크를 준비해요.</p>
+        </div>
+        <div class="s-card">
+          <span class="s-no">02</span>
+          <h3>이름 · 휴대폰 뒷자리 4개</h3>
+          <p>인증 화면에 이름과 휴대폰 번호 뒷자리 4개를 함께 남겨요.</p>
+        </div>
+        <div class="s-card">
+          <span class="s-no">03</span>
+          <h3>하루 1회 검수 → 장부 적립</h3>
+          <p>하루 한 번 검수한 뒤 크레딧 장부에 차곡차곡 적립돼요.</p>
+        </div>
+      </div>
+      <div class="cert-row">
+        <button class="btn primary" type="button" id="certBtn">크레딧 인증하기</button>
+        <span class="cert-hint">※ 인증 폼은 정식 오픈 시 연결돼요. 지금은 데모 안내만 보여요.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="ruleTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="num">04</span> — 안전 규칙</p>
+        <h2 id="ruleTitle">먹튀 없이, 안전하게 쓰는 2가지 규칙</h2>
+      </div>
+      <ul class="rule-list">
+        <li class="rule">
+          <svg class="rule-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div>
+            <b>자잘한 활동은 <em>월 30,000 크레딧 한도</em>까지</b>
+            <span>친구 추천 예약 확정은 한도 없이 무제한 적립돼요.</span>
+          </div>
+        </li>
+        <li class="rule">
+          <svg class="rule-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2.5"/><path d="M4 10h16"/><path d="M8 15h3"/></svg>
+          <div>
+            <b><em>현금 출금 X</em> · 돌모아 내 예약·결제 차감 전용</b>
+            <span>크레딧은 돌모아에서 예약·결제할 때만 차감돼요. 게시 후 바로 삭제해도 현금 유출은 0원이에요.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="extTitle">
+    <div class="wrap">
+      <div class="extend-card">
+        <p class="eyebrow"><span class="num">05</span> — 장기 확장 예고</p>
+        <h2 id="extTitle">돌잔치가 끝나도 계속 쓸 수 있어요</h2>
+        <p>돌모아 크레딧은 돌잔치에서 끝나지 않아요. 돌잔치 이후에도 <b>가족 스냅 · 답례품 · 생일 케이크</b>로 사용처를 넓혀 갈 예정이에요.</p>
+        <ul class="extend-chips" aria-label="확장 예정 사용처">
+          <li>가족 스냅</li>
+          <li>답례품</li>
+          <li>생일 케이크</li>
+          <li class="soon">두돌 · 파티 (준비 중)</li>
+        </ul>
+        <p class="extend-note">※ 사용처 확장은 정식 오픈 이후 순차적으로 열려요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="다음 단계">
+    <div class="wrap">
+      <div class="end-cta">
+        <a class="btn primary" href="index.html#calculator">10초 계산기로 예산 잡기</a>
+        <a class="btn ghost" href="places.html">148곳 장소 찾기</a>
+        <a class="btn ghost" href="deals.html">빈자리 특가 보기</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <div>
+        <div class="foot-brand"><span class="brand-name">돌모아<span class="brand-dot">.</span></span></div>
+        <p class="foot-tag">경기 남부 돌잔치 매칭 플랫폼 · 준비 중</p>
+        <nav class="foot-links" aria-label="페이지 바로가기">
+          <a href="index.html#calculator">10초 계산기</a>
+          <a href="places.html">장소 148곳</a>
+          <a href="deals.html">빈자리 특가</a>
+          <a href="credit.html">크레딧 혜택</a>
+          <a href="checklist.html">체크리스트</a>
+        </nav>
+      </div>
+      <p class="foot-note">본 페이지는 <b>돌모아 웹페이지 (v4)</b>입니다. 실제 서비스 오픈 전이며, 크레딧 금액·조건은 정식 오픈 시 확정됩니다. 크레딧은 현금 출금 불가 · 돌모아 내 예약·결제 차감 전용입니다.</p>
+    </div>
+    <p class="foot-copy">© 2026 돌모아</p>
+  </div>
+</footer>
+
+<!-- 크레딧 인증 데모 모달 -->
+<div class="modal-backdrop" id="certModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="certTitle">
+    <button class="modal-x" type="button" id="certClose" aria-label="닫기">×</button>
+    <p class="eyebrow">돌모아 크레딧</p>
+    <h3 id="certTitle">크레딧 인증 폼 준비 중</h3>
+    <div class="cm-body">
+      <div class="cm-box"><b>① 캡처 1장 또는 링크</b><span>글을 올린 화면 캡처 한 장이나 게시물 링크를 준비해요.</span></div>
+      <div class="cm-box"><b>② 이름 · 휴대폰 뒷자리 4개</b><span>인증 화면에 이름과 휴대폰 번호 뒷자리 4개를 함께 남겨요.</span></div>
+      <div class="cm-box"><b>③ 하루 1회 검수 → 장부 적립</b><span>하루 한 번 검수 후 크레딧 장부에 적립돼요. 자잘한 활동은 월 30,000 크레딧 한도까지예요.</span></div>
+      <p class="cm-note">※ 데모 안내입니다. 실제 인증 폼(구글 폼)은 정식 오픈 시 이 버튼에 연결됩니다. 현재 연락처: [연락처/카톡 채널 등록 예정]</p>
+    </div>
+    <button class="btn primary wide" type="button" id="certClose2" style="margin-top:18px">확인했어요</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var modal = document.getElementById("certModal");
+  var openBtn = document.getElementById("certBtn");
+  function close() {
+    modal.hidden = true;
+    document.body.classList.remove("no-scroll");
+    openBtn.focus();
+  }
+  openBtn.addEventListener("click", function () {
+    modal.hidden = false;
+    document.body.classList.add("no-scroll");
+  });
+  document.getElementById("certClose").addEventListener("click", close);
+  document.getElementById("certClose2").addEventListener("click", close);
+  modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !modal.hidden) close();
+  });
+})();
+</script>
+</body>
+</html>

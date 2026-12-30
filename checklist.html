@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>D-90 돌잔치 체크리스트 — 무료 | 돌모아</title>
+<meta name="description" content="돌모아 무료 D-90 돌잔치 체크리스트 — 아기 돌 날짜를 입력하면 D-DAY를 계산해 주고, D-90~60부터 D-1~당일까지 시기별 실전 체크리스트를 체크하면 이 기기에 자동 저장돼요. 회원가입 없이 무료.">
+<link rel="stylesheet" href="dolmoa-common.css">
+<style>
+  .cl-note { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 20px; font-size: 12.5px; color: var(--muted); }
+  .cl-note span { display: inline-flex; align-items: center; gap: 6px; }
+  .cl-note span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--rose); opacity: .6; }
+
+  /* ---------- Toolbar ---------- */
+  .cl-toolbar { display: grid; grid-template-columns: 1fr 260px; gap: 18px 24px; align-items: stretch; border: 1px solid var(--line-strong); border-radius: 22px; padding: 24px 24px 20px; background: linear-gradient(180deg, #fdfafb 0%, #f9f0f2 100%); box-shadow: var(--shadow); }
+  .cl-date { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+  .cl-date label { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--rose-deep); }
+  .cl-date input[type="date"] { margin-top: 8px; height: 50px; max-width: 260px; border-radius: 13px; border-color: var(--line-strong); font-size: 16px; font-weight: 600; padding: 0 14px; font-variant-numeric: tabular-nums; }
+  .cl-date-hint { margin-top: 8px; font-family: var(--serif); font-size: 13px; color: var(--faint); }
+  .dday-box { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border: 1px solid var(--line); border-radius: 16px; background: #fff; padding: 14px 12px; min-width: 0; }
+  .dday-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--rose-deep); }
+  .dday-num { margin-top: 4px; font-family: var(--serif); font-size: 40px; font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
+  .dday-num.today { color: var(--rose-deep); }
+  .dday-num.past { color: var(--faint); }
+  .dday-txt { margin-top: 5px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+
+  .cl-prog { grid-column: 1 / -1; min-width: 0; }
+  .prog-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .prog-head strong { font-family: var(--serif); font-size: 22px; color: var(--rose-deep); letter-spacing: -0.02em; }
+  .prog-track { margin-top: 6px; height: 8px; border-radius: 999px; background: #fff; border: 1px solid var(--line); overflow: hidden; }
+  .prog-track i { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--rose) 0%, var(--rose-deep) 100%); transition: width .25s ease; }
+  .prog-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+  .prog-foot span { font-size: 12px; color: var(--muted); }
+  .reset-btn { border: 0; background: none; padding: 3px 0; font-size: 12px; color: var(--faint); text-decoration: underline; text-underline-offset: 3px; }
+  .reset-btn:hover, .reset-btn.armed { color: var(--rose-deep); }
+
+  /* ---------- Checklist sections ---------- */
+  .cl-sec { margin-top: 30px; }
+  .cl-sec-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid var(--line-strong); }
+  .cl-period { display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 999px; background: var(--rose-soft); color: var(--rose-deep); font-family: var(--serif); font-size: 12.5px; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; }
+  .cl-sec-head h2 { font-size: 20px; line-height: 1.4; letter-spacing: -0.025em; }
+  .cl-sec-count { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .todo-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .todo { display: flex; align-items: flex-start; gap: 12px; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--line); background: #fff; cursor: pointer; transition: border-color .15s ease, background-color .15s ease; }
+  .todo:hover { border-color: var(--line-strong); background: var(--surface); }
+  .todo input[type="checkbox"] { appearance: none; -webkit-appearance: none; flex: 0 0 auto; width: 22px; height: 22px; margin: 1px 0 0; padding: 0; border-radius: 7px; border: 1.5px solid var(--line-strong); background: #fff; position: relative; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
+  .todo input[type="checkbox"]:checked { background: var(--rose-deep); border-color: var(--rose-deep); }
+  .todo input[type="checkbox"]:checked::after { content: ""; position: absolute; left: 6.5px; top: 2.5px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .todo input[type="checkbox"]:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+  .todo input[type="checkbox"]:checked + .todo-txt { color: var(--faint); text-decoration: line-through; text-decoration-color: var(--line-strong); }
+  .todo-txt { font-size: 14px; line-height: 1.55; color: var(--ink-2); min-width: 0; }
+
+  .cl-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--line); }
+  .cl-foot p { width: 100%; font-size: 12.5px; color: var(--faint); }
+  .cl-foot .btn { height: 50px; padding: 0 26px; font-size: 15px; }
+
+  @media (max-width: 860px) {
+    .todo-list { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .cl-toolbar { grid-template-columns: 1fr; gap: 14px; padding: 18px 16px 16px; border-radius: 18px; }
+    .cl-date input[type="date"] { max-width: none; }
+    .dday-box { padding: 12px; }
+    .dday-num { font-size: 34px; }
+    .cl-sec-head h2 { font-size: 17px; }
+    .todo { padding: 12px 12px; }
+    .todo-txt { font-size: 13.5px; }
+    .cl-foot .btn { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="index.html" aria-label="돌모아 홈">
+      <span class="brand-name">돌모아<span class="brand-dot">.</span></span>
+      <span class="brand-sub">DOLMOA</span>
+    </a>
+    <nav class="main-nav" aria-label="주요 페이지">
+      <a href="index.html#calculator">10초 계산기</a>
+      <a href="places.html">장소 148곳</a>
+      <a href="deals.html">빈자리 특가</a>
+      <a href="credit.html">크레딧 혜택</a>
+      <a href="checklist.html" class="active" aria-current="page">체크리스트</a>
+    </nav>
+    <a class="btn primary sm" href="index.html#partner">입점 문의</a>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero" aria-labelledby="clTitle">
+    <div class="wrap">
+      <p class="eyebrow">무료 D-90 돌잔치 체크리스트 · 회원가입 없이</p>
+      <h1 id="clTitle">D-90 돌잔치<br><em>체크리스트</em></h1>
+      <p class="lead">아기 돌 날짜를 입력하고, 시기별로 하나씩 체크해 보세요. <b>적어 둔 내용은 이 기기에 자동 저장</b>돼서 다음에 들어와도 그대로예요.</p>
+      <div class="cl-note">
+        <span>북마크해 두고 돌잔치 준비 내내 보세요</span>
+        <span>조동방에 공유해도 무료</span>
+        <span>24개 항목 · 4개 시기</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="돌 날짜와 진행률">
+    <div class="wrap">
+      <div class="cl-toolbar">
+        <div class="cl-date">
+          <label for="dolDate">아기 돌 날짜</label>
+          <input id="dolDate" type="date" aria-label="아기 돌 날짜">
+          <p class="cl-date-hint" id="dateHint">날짜를 입력하면 D-DAY가 자동으로 계산돼요.</p>
+        </div>
+        <div class="dday-box" id="ddayBox" aria-live="polite">
+          <span class="dday-kicker">돌잔치까지</span>
+          <strong class="dday-num" id="ddayNum">—</strong>
+          <span class="dday-txt" id="ddayTxt">날짜를 입력해 주세요</span>
+        </div>
+        <div class="cl-prog">
+          <div class="prog-head"><span>진행률</span><strong id="progPct">0%</strong></div>
+          <div class="prog-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="체크리스트 진행률" id="progTrack"><i id="progBar"></i></div>
+          <div class="prog-foot"><span id="progTxt">0 / 24 항목 완료</span><button class="reset-btn" id="resetBtn" type="button">전체 초기화</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="시기별 돌잔치 체크리스트" style="padding-top:8px">
+    <div class="wrap" id="clList">
+
+      <div class="cl-sec" data-sec="d90">
+        <div class="cl-sec-head">
+          <span class="cl-period">D-90~60</span>
+          <h2>장소 · 인원 · 스냅/돌상 예약</h2>
+          <span class="cl-sec-count" id="cnt-d90">0 / 6</span>
+        </div>
+        <ul class="todo-list">
+          <li><label class="todo"><input type="checkbox" data-id="d90-1"><span class="todo-txt">돌 날짜 확정하고, 가족·친척 예상 인원 정하기</span></label></li>
+          <li><label class="todo"><input type="checkbox" data-id="d90-2"><span class="todo-txt">권역·규모별 장소 후보 2~3곳 비교하기</span></label></li>
+          <li><label class="todo"><input type="checkbox" data-id="d90-3"><span class="todo-txt">장소 방문·상담 후 예약금 걸고 날짜 잡기</span></label></li>
+          <li><label class="todo"><input type="checkbox" data-id="d90-4"><span class="todo-txt">돌스냅(사진·영상) 작가 예약하기</span></label></li>
+          <li><label class="todo"><input type="checkbox" data-id="d90-5"><span class="todo-txt">출장 돌상·테이블 데코 예약하기</span></label></li>
+          <li><label class="todo"><input type="checkbox" data-id="d90-6"><span class="todo-txt">헤어·메이크업(출장/샵) 예약하기</span></label></li>
+        </ul>
+      </div>
+
+      <div class="cl-sec" data-sec="d60">
+        <div class="cl-sec-head">
+          <span class="cl-period">D-60~30</span>
+          <h2>의상 · 헤메 · MC · 초대장</h2>
+          <span class="cl-sec-count" id="cnt-d60">0 / 6</span>
+        </div>
+        <ul class="todo-list">
+          <li><label class="todo"><input type="checkbox" data-id="d60-1"><span class="todo-txt">아기 돌복 · 엄마 아빠 의상 · 한복 고르기</span></label></li>
+          <li><label class="todo"><input type="checkbox" data-id="d60-2"><span class="todo-txt">사회자(MC) 섭외하고 돌잡이 순서 상의하기</span></label></li>
+          <li><label class="todo"><input type="checkbox" data-id="d60-3"><span class="todo-txt">모바일 초대장 만들고 손님 명단 정리하기</span></label></li>
+          <li><label class="todo"><input type="checkbox" data-id="d60-4"><span class="todo-txt">답례품 · 답례떡 · 케이크 주문 상담하기</span></label></li>
+          <li><label class="todo"><input type="checkbox" data-id="d60-5"><span class="todo-txt">식사 메뉴와 예약 인원 확정하기</span></label></li>
+          <li><label class="todo"><input type="checkbox" data-id="d60-6"><span class="todo-txt">성장영상 · 사진 셀렉 자료 정리하기</span></label></li>
+        </ul>
+      </div>
+
+      <div class="cl-sec" data-sec="d30">
+        <div class="cl-sec-head">
+          <span class="cl-period">D-30~7</span>
+          <h2>답례품 · 떡/케이크 · 좌석 · 타임테이블</h2>
+          <span class="cl-sec-count" id="cnt-d30">0 / 6</span>
+        </div>
+        <ul class="todo-list">
+          <li><label class="todo"><input type="checkbox" data-id="d30-1"><span class="todo-txt">최종 인원 업체에 전달하고 좌석 배치 짜기</span></label></li>
+          <li><label class="todo"><input type="checkbox" data-id="d30-2"><span class="todo-txt">당일 타임테이블(입장·돌잡이·식사·촬영 순서) 만들기</span></label></li>
+          <li><label class="todo"><input type="checkbox" data-id="d30-3"><span class="todo-txt">답례품 포장 · 픽업 일정 확인하기</span></label></li>
+          <li><label class="todo"><input type="checkbox" data-id="d30-4"><span class="todo-txt">아이폰 스냅 · 부가 촬영 최종 확인하기</span></label></li>
+          <li><label class="todo"><input type="checkbox" data-id="d30-5"><span class="todo-txt">헤어·메이크업 리허설 일정 확인하기</span></label></li>
+          <li><label class="todo"><input type="checkbox" data-id="d30-6"><span class="todo-txt">돌잡이 물품 · 돌상 상차림 최종 확인하기</span></label></li>
+        </ul>
+      </div>
+
+      <div class="cl-sec" data-sec="d1">
+        <div class="cl-sec-head">
+          <span class="cl-period">D-1~당일</span>
+          <h2>준비물 · 비상 파우치 · 결제/정산</h2>
+          <span class="cl-sec-count" id="cnt-d1">0 / 6</span>
+        </div>
+        <ul class="todo-list">
+          <li><label class="todo"><input type="checkbox" data-id="d1-1"><span class="todo-txt">기저귀 · 분유 · 물 · 여벌옷 비상 파우치 싸기</span></label></li>
+          <li><label class="todo"><input type="checkbox" data-id="d1-2"><span class="todo-txt">아기 낮잠 시간에 맞춰 당일 동선 확인하기</span></label></li>
+          <li><label class="todo"><input type="checkbox" data-id="d1-3"><span class="todo-txt">업체 잔금 결제 수단 · 계좌 확인하기</span></label></li>
+          <li><label class="todo"><input type="checkbox" data-id="d1-4"><span class="todo-txt">돌모아 크레딧 · 후기 이벤트 안내 확인하기</span></label></li>
+          <li><label class="todo"><input type="checkbox" data-id="d1-5"><span class="todo-txt">담당 작가 · 업체 비상 연락처 저장하기</span></label></li>
+          <li><label class="todo"><input type="checkbox" data-id="d1-6"><span class="todo-txt">카메라 · 휴대폰 배터리, 보조배터리 챙기기</span></label></li>
+        </ul>
+      </div>
+
+      <div class="cl-foot">
+        <a class="btn primary" href="index.html#calculator">예산 계산해 보기</a>
+        <a class="btn ghost" href="places.html">148곳 장소 찾기</a>
+        <p>※ 체크한 내용과 돌 날짜는 이 브라우저에만 저장돼요. 다른 기기와 자동으로 동기화되지는 않아요.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <div>
+        <div class="foot-brand"><span class="brand-name">돌모아<span class="brand-dot">.</span></span></div>
+        <p class="foot-tag">경기 남부 돌잔치 매칭 플랫폼 · 준비 중</p>
+        <nav class="foot-links" aria-label="페이지 바로가기">
+          <a href="index.html#calculator">10초 계산기</a>
+          <a href="places.html">장소 148곳</a>
+          <a href="deals.html">빈자리 특가</a>
+          <a href="credit.html">크레딧 혜택</a>
+          <a href="checklist.html">체크리스트</a>
+        </nav>
+      </div>
+      <p class="foot-note">본 페이지는 <b>돌모아 웹페이지 (v4)</b>입니다. D-90 돌잔치 체크리스트는 무료로 제공되며, 체크 내용은 서버가 아닌 이 기기의 브라우저에만 저장됩니다.</p>
+    </div>
+    <p class="foot-copy">© 2026 돌모아</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var KEY = "dolmoa_checklist_v1";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.todo input[type="checkbox"]'));
+  var TOTAL = boxes.length;
+  var dateInput = document.getElementById("dolDate");
+  var dateHint = document.getElementById("dateHint");
+  var ddayNum = document.getElementById("ddayNum");
+  var ddayTxt = document.getElementById("ddayTxt");
+  var progPct = document.getElementById("progPct");
+  var progBar = document.getElementById("progBar");
+  var progTrack = document.getElementById("progTrack");
+  var progTxt = document.getElementById("progTxt");
+  var resetBtn = document.getElementById("resetBtn");
+  var seccounts = {
+    d90: document.getElementById("cnt-d90"),
+    d60: document.getElementById("cnt-d60"),
+    d30: document.getElementById("cnt-d30"),
+    d1: document.getElementById("cnt-d1")
+  };
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return {};
+      var data = JSON.parse(raw);
+      return (data && typeof data === "object") ? data : {};
+    } catch (e) { return {}; }
+  }
+  function save() {
+    var ids = boxes.filter(function (cb) { return cb.checked; }).map(function (cb) { return cb.getAttribute("data-id"); });
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ date: dateInput.value || "", checked: ids }));
+    } catch (e) { /* 저장 불가 환경은 조용히 무시 */ }
+  }
+
+  function updateProgress() {
+    var count = 0;
+    var secCount = { d90: 0, d60: 0, d30: 0, d1: 0 };
+    boxes.forEach(function (cb) {
+      if (!cb.checked) return;
+      count++;
+      var id = cb.getAttribute("data-id") || "";
+      var sec = id.split("-")[0];
+      if (secCount[sec] !== undefined) secCount[sec]++;
+    });
+    var pct = TOTAL ? Math.round(count / TOTAL * 100) : 0;
+    progPct.textContent = pct + "%";
+    progBar.style.width = pct + "%";
+    progTrack.setAttribute("aria-valuenow", String(pct));
+    progTxt.textContent = (pct === 100) ? "모든 준비 완료! " + count + " / " + TOTAL + " 항목 완료" : count + " / " + TOTAL + " 항목 완료";
+    Object.keys(secCount).forEach(function (k) {
+      if (seccounts[k]) seccounts[k].textContent = secCount[k] + " / 6";
+    });
+  }
+
+  function calcDday() {
+    var v = dateInput.value;
+    ddayNum.classList.remove("today", "past");
+    if (!v) {
+      ddayNum.textContent = "—";
+      ddayTxt.textContent = "날짜를 입력해 주세요";
+      dateHint.textContent = "날짜를 입력하면 D-DAY가 자동으로 계산돼요.";
+      return;
+    }
+    var parts = v.split("-");
+    if (parts.length !== 3) return;
+    var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10), d = parseInt(parts[2], 10);
+    if (!y || !m || !d) return;
+    var target = new Date(y, m - 1, d);
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var diff = Math.round((target - today) / 86400000);
+    var wd = ["일", "월", "화", "수", "목", "금", "토"][target.getDay()];
+    var label = y + "년 " + m + "월 " + d + "일 (" + wd + ")";
+    dateHint.textContent = label;
+    if (diff > 0) {
+      ddayNum.textContent = "D-" + diff;
+      ddayTxt.textContent = diff + "일 남았어요!";
+    } else if (diff === 0) {
+      ddayNum.textContent = "D-DAY";
+      ddayNum.classList.add("today");
+      ddayTxt.textContent = "오늘이 돌잔치예요!";
+    } else {
+      ddayNum.textContent = "D+" + Math.abs(diff);
+      ddayNum.classList.add("past");
+      ddayTxt.textContent = "돌잔치가 " + Math.abs(diff) + "일 지났어요";
+    }
+  }
+
+  function restore() {
+    var data = load();
+    var ids = Array.isArray(data.checked) ? data.checked : [];
+    var map = {};
+    ids.forEach(function (id) { map[id] = true; });
+    boxes.forEach(function (cb) { cb.checked = !!map[cb.getAttribute("data-id")]; });
+    if (typeof data.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(data.date)) {
+      dateInput.value = data.date;
+    }
+    calcDday();
+    updateProgress();
+  }
+
+  boxes.forEach(function (cb) {
+    cb.addEventListener("change", function () {
+      save();
+      updateProgress();
+    });
+  });
+
+  function onDateChange() {
+    save();
+    calcDday();
+  }
+  dateInput.addEventListener("change", onDateChange);
+  dateInput.addEventListener("input", onDateChange);
+
+  var resetArmed = false;
+  var resetTimer = null;
+  resetBtn.addEventListener("click", function () {
+    if (!resetArmed) {
+      resetArmed = true;
+      resetBtn.textContent = "한 번 더 누르면 초기화돼요";
+      resetBtn.classList.add("armed");
+      resetTimer = setTimeout(function () {
+        resetArmed = false;
+        resetBtn.textContent = "전체 초기화";
+        resetBtn.classList.remove("armed");
+      }, 3500);
+      return;
+    }
+    clearTimeout(resetTimer);
+    resetArmed = false;
+    resetBtn.textContent = "전체 초기화";
+    resetBtn.classList.remove("armed");
+    boxes.forEach(function (cb) { cb.checked = false; });
+    dateInput.value = "";
+    save();
+    calcDday();
+    updateProgress();
+  });
+
+  restore();
+})();
+</script>
+</body>
+</html>

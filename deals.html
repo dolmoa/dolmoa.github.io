@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>빈자리 특가 — 취소·잔여 타임 전광판 | 돌모아</title>
+<meta name="description" content="돌모아 취소·빈자리 특가 전광판 — 인기 장소 취소·잔여 타임과 평일·일요일 오후·비수기 특가만 매일 업데이트해요. 정식 오픈 전이라 지금은 오픈 예정 예시 카드와 빈자리 알림 신청 폼(데모)으로 준비해 두었어요.">
+<link rel="stylesheet" href="dolmoa-common.css">
+<style>
+  .deal-notice { display: flex; align-items: flex-start; gap: 10px; margin-top: 26px; padding: 14px 18px; border: 1px dashed var(--line-strong); border-radius: 14px; background: var(--surface); font-size: 13px; color: var(--muted); line-height: 1.65; }
+  .deal-notice b { color: var(--rose-deep); font-weight: 700; white-space: nowrap; }
+  .deal-notice .dot { flex: 0 0 auto; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: var(--rose); opacity: .6; }
+
+  .deal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .deal-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 18px; background: #fff; padding: 22px 22px 20px; box-shadow: var(--shadow); }
+  .deal-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .deal-badge { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 11px; border-radius: 999px; border: 1px dashed var(--line-strong); background: var(--surface); color: var(--muted); font-size: 11.5px; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; }
+  .deal-badge i { width: 6px; height: 6px; border-radius: 50%; background: var(--rose); opacity: .55; }
+  .deal-no { font-family: var(--serif); font-size: 12px; color: var(--faint); letter-spacing: 0.08em; }
+  .deal-title { margin-top: 14px; font-size: 21px; line-height: 1.4; letter-spacing: -0.03em; }
+  .deal-meta { margin: 16px 0 0; border-top: 1px solid var(--line); }
+  .deal-meta > div { display: grid; grid-template-columns: 76px 1fr; gap: 10px; padding: 9px 2px; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .deal-meta dt { font-size: 11.5px; font-weight: 700; color: var(--rose-deep); letter-spacing: 0.01em; }
+  .deal-meta dd { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.55; min-width: 0; }
+  .deal-meta dd b { color: var(--rose-deep); font-weight: 700; }
+  .deal-desc { margin-top: 12px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .deal-foot { margin-top: auto; padding-top: 16px; }
+  .deal-foot .btn { width: 100%; }
+
+  .alert-card { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 34px; align-items: start; border: 1px solid var(--line-strong); border-radius: 22px; padding: 32px 30px 30px; background: linear-gradient(180deg, #fdfafb 0%, #f9f0f2 100%); box-shadow: var(--shadow); }
+  .alert-card h2 { font-size: clamp(23px, 2.7vw, 31px); line-height: 1.4; letter-spacing: -0.03em; }
+  .alert-card .sec-lead { margin-top: 12px; font-size: 14.5px; }
+  .alert-form { display: grid; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 20px 18px; }
+  .alert-form .field-grid { gap: 10px; }
+  .alert-form label { display: grid; gap: 5px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); min-width: 0; }
+  .alert-form .req { color: var(--rose-deep); }
+  .alert-form .btn { margin-top: 4px; height: 50px; font-size: 15px; }
+  .alert-err { font-size: 12px; color: #b04a5a; font-weight: 600; }
+  .alert-hint { font-size: 11.5px; color: var(--faint); line-height: 1.6; }
+  .alert-done { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px 22px 20px; text-align: center; }
+  .alert-done .done-ic { width: 54px; height: 54px; border-radius: 50%; background: var(--rose-soft); margin: 0 auto; display: flex; align-items: center; justify-content: center; }
+  .alert-done .done-ic svg { width: 24px; height: 24px; stroke: var(--rose-deep); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .alert-done h3 { margin-top: 14px; font-size: 20px; }
+  .alert-done p { margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .alert-done p b { color: var(--ink-2); }
+  .alert-done .btn { margin-top: 16px; }
+
+  .partner-line { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 26px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+  .partner-line p { font-size: 14px; color: var(--ink-2); line-height: 1.6; }
+  .partner-line p b { color: var(--rose-deep); font-weight: 700; }
+
+  .how-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 4px; }
+  .how-list li { border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; background: #fff; }
+  .how-list em { font-style: normal; font-family: var(--serif); font-size: 12px; color: var(--rose-deep); }
+  .how-list b { display: block; margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--ink); }
+  .how-list span { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+  @media (max-width: 900px) {
+    .alert-card { grid-template-columns: 1fr; gap: 22px; padding: 26px 20px 22px; }
+  }
+  @media (max-width: 760px) {
+    .deal-grid { grid-template-columns: 1fr; gap: 14px; }
+    .deal-card { padding: 18px 16px 16px; }
+    .deal-title { font-size: 19px; }
+    .alert-card { padding: 22px 16px 18px; border-radius: 18px; }
+    .alert-form { padding: 16px 14px 14px; }
+    .alert-form .field-grid { grid-template-columns: 1fr; }
+    .how-list { grid-template-columns: 1fr; }
+    .deal-notice { padding: 13px 14px; }
+    .deal-notice .dot { display: none; }
+    .deal-notice b { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="index.html" aria-label="돌모아 홈">
+      <span class="brand-name">돌모아<span class="brand-dot">.</span></span>
+      <span class="brand-sub">DOLMOA</span>
+    </a>
+    <nav class="main-nav" aria-label="주요 페이지">
+      <a href="index.html#calculator">10초 계산기</a>
+      <a href="places.html">장소 148곳</a>
+      <a href="deals.html" class="active" aria-current="page">빈자리 특가</a>
+      <a href="credit.html">크레딧 혜택</a>
+      <a href="checklist.html">체크리스트</a>
+    </nav>
+    <a class="btn primary sm" href="index.html#partner">입점 문의</a>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero" aria-labelledby="dealsTitle">
+    <div class="wrap">
+      <p class="eyebrow">취소·빈자리 특가 전광판</p>
+      <h1 id="dealsTitle">갑자기 생긴 빈자리,<br><em>취소·잔여 타임 특가</em></h1>
+      <p class="lead">인기 장소 취소·잔여 타임과 평일·일요일 오후·비수기 특가만 매일 업데이트해요. 성수기 정가는 그대로, <b>비는 시간만</b> 돌모아로 연결해요.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#alertForm">빈자리 알림 신청하기</a>
+        <a class="btn ghost" href="places.html">장소 148곳 먼저 보기</a>
+      </div>
+      <div class="deal-notice" role="note">
+        <span class="dot" aria-hidden="true"></span>
+        <p><b>정식 오픈 전 안내</b> · 아래 카드는 모두 <b>‘오픈 예정 · 예시’</b>예요. 실제 취소·빈자리 현황은 제휴가 열리면 매일 실시간으로 올라오고, 지금 보이는 할인 금액은 확정된 조건이 아니에요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="dealListTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="num">01</span> — 빈자리 전광판</p>
+        <h2 id="dealListTitle">이런 빈자리 특가가 올라올 예정이에요</h2>
+        <p class="sec-lead">아래는 실제 업체·날짜가 아닌 <b>예시 카드</b>예요. 비슷한 조건의 빈자리가 열리면 알림으로 가장 먼저 알려 드려요.</p>
+      </div>
+
+      <div class="deal-grid">
+        <article class="deal-card">
+          <div class="deal-top"><span class="deal-badge"><i></i>오픈 예정 · 예시</span><span class="deal-no">예시 01</span></div>
+          <h3 class="deal-title">동탄 소규모 룸식당 · 일요일 오후 타임</h3>
+          <dl class="deal-meta">
+            <div><dt>권역</dt><dd>동탄·화성</dd></div>
+            <div><dt>시기</dt><dd>일요일 오후 타임</dd></div>
+            <div><dt>혜택 포인트</dt><dd><b>대관료 면제</b> · 특가 협의 중</dd></div>
+          </dl>
+          <p class="deal-desc">10~20인 소규모 룸식당의 일요일 오후, 비는 시간만 연결하는 자리예요. 돌상 반입비 없이 진행되는 곳을 우선으로 협의할 예정이에요.</p>
+          <div class="deal-foot"><button class="btn primary sm deal-cta" type="button" data-area="동탄·화성">비슷한 빈자리 알림 신청</button></div>
+        </article>
+
+        <article class="deal-card">
+          <div class="deal-top"><span class="deal-badge"><i></i>오픈 예정 · 예시</span><span class="deal-no">예시 02</span></div>
+          <h3 class="deal-title">수원·광교 단독홀 · 1~2월 비수기 특가</h3>
+          <dl class="deal-meta">
+            <div><dt>권역</dt><dd>수원·광교</dd></div>
+            <div><dt>시기</dt><dd>1~2월 비수기</dd></div>
+            <div><dt>혜택 포인트</dt><dd><b>식대 3~5만 원 특가</b> · 특가 협의 중</dd></div>
+          </dl>
+          <p class="deal-desc">20~50인 단독홀을 쓰는 1·2월 비수기 자리예요. 성수기 정가는 유지하고, 비수기 빈 시간에만 특가로 열어 드릴 예정이에요.</p>
+          <div class="deal-foot"><button class="btn primary sm deal-cta" type="button" data-area="수원·광교">비슷한 빈자리 알림 신청</button></div>
+        </article>
+
+        <article class="deal-card">
+          <div class="deal-top"><span class="deal-badge"><i></i>오픈 예정 · 예시</span><span class="deal-no">예시 03</span></div>
+          <h3 class="deal-title">용인 파티하우스 · 평일 낮 타임</h3>
+          <dl class="deal-meta">
+            <div><dt>권역</dt><dd>용인</dd></div>
+            <div><dt>시기</dt><dd>평일 낮 타임</dd></div>
+            <div><dt>혜택 포인트</dt><dd><b>기본금 조정</b> · 특가 협의 중</dd></div>
+          </dl>
+          <p class="deal-desc">한옥·파티하우스형 돌잔치 공간의 평일 낮 자리예요. 돌상·사회가 포함된 기본금 구조에서 비는 시간만 조건을 낮춰 협의할 예정이에요.</p>
+          <div class="deal-foot"><button class="btn primary sm deal-cta" type="button" data-area="용인">비슷한 빈자리 알림 신청</button></div>
+        </article>
+
+        <article class="deal-card">
+          <div class="deal-top"><span class="deal-badge"><i></i>오픈 예정 · 예시</span><span class="deal-no">예시 04</span></div>
+          <h3 class="deal-title">출장 돌상 · 잔여 일정 특가</h3>
+          <dl class="deal-meta">
+            <div><dt>권역</dt><dd>경기 남부 전체</dd></div>
+            <div><dt>시기</dt><dd>잔여 일정</dd></div>
+            <div><dt>혜택 포인트</dt><dd><b>잔여 일정 특가</b> · 특가 협의 중</dd></div>
+          </dl>
+          <p class="deal-desc">출장 돌상·테이블 데코 팀의 비는 일정이에요. 평일·일요일 오후·비수기 잔여 일정만 특가로 연결해 드릴 예정이에요.</p>
+          <div class="deal-foot"><button class="btn primary sm deal-cta" type="button" data-area="상관없어요">비슷한 빈자리 알림 신청</button></div>
+        </article>
+      </div>
+
+      <p class="partner-line">
+        <span>사장님, 갑자기 취소된 빈자리 있으신가요? <b>등록비 0원</b>으로 올려 드려요.</span>
+        <a class="btn ghost sm" href="index.html#partner">입점 안내 보기</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="sec" id="alertForm" aria-labelledby="alertTitle">
+    <div class="wrap">
+      <div class="alert-card">
+        <div>
+          <p class="eyebrow"><span class="num">02</span> — 빈자리 알림 신청</p>
+          <h2 id="alertTitle">원하는 권역·월·인원만 남겨 두면,<br>빈자리가 열릴 때 가장 먼저 알려 드려요</h2>
+          <p class="sec-lead">취소·잔여 타임과 평일·일요일 오후·비수기 특가는 자리가 생길 때만 열려요. 조건을 남겨 주시면 맞는 빈자리부터 안내해 드려요.</p>
+          <ul class="how-list" style="margin-top:22px">
+            <li><em>01</em><b>권역 고르기</b><span>동탄·화성 · 수원·광교 · 용인 · 인접</span></li>
+            <li><em>02</em><b>희망 월·인원</b><span>희망 월과 예상 인원을 적어 주세요.</span></li>
+            <li><em>03</em><b>빈자리 알림</b><span>맞는 빈자리가 열리면 먼저 알려 드려요.</span></li>
+          </ul>
+        </div>
+
+        <form class="alert-form" id="alertFormEl" novalidate>
+          <div class="field-grid">
+            <label>권역 <span class="req">*</span>
+              <select name="area" id="alertArea">
+                <option value="동탄·화성">동탄·화성</option>
+                <option value="수원·광교">수원·광교</option>
+                <option value="용인">용인</option>
+                <option value="인접(오산·성남)">인접(오산·성남)</option>
+                <option value="상관없어요">상관없어요</option>
+              </select>
+            </label>
+            <label>희망 월 <span class="req">*</span>
+              <select name="month" id="alertMonth">
+                <option value="상관없어요">상관없어요</option>
+                <option value="2027년 1월">2027년 1월</option>
+                <option value="2027년 2월">2027년 2월</option>
+                <option value="2027년 3월">2027년 3월</option>
+                <option value="2027년 4월">2027년 4월</option>
+                <option value="2027년 5월">2027년 5월</option>
+                <option value="2027년 6월">2027년 6월</option>
+                <option value="2027년 7월">2027년 7월</option>
+                <option value="2027년 8월">2027년 8월</option>
+                <option value="2027년 9월">2027년 9월</option>
+                <option value="2027년 10월">2027년 10월</option>
+                <option value="2027년 11월">2027년 11월</option>
+                <option value="2027년 12월">2027년 12월</option>
+              </select>
+            </label>
+          </div>
+          <label>예상 인원수 <span class="req">*</span>
+            <input name="people" id="alertPeople" type="number" min="5" max="300" step="1" inputmode="numeric" placeholder="예: 20">
+          </label>
+          <p class="alert-err" id="alertErr" hidden>예상 인원수를 숫자로 입력해 주세요. (예: 20)</p>
+          <p class="alert-hint">※ 데모 폼입니다. 실제 알림 신청은 아직 접수되지 않으며, 정식 오픈 시 구글 폼 · 카카오톡 채널로 연결됩니다. 현재 연락처: [연락처/카톡 채널 등록 예정]</p>
+          <button class="btn primary wide" type="submit">빈자리 알림 신청하기</button>
+        </form>
+
+        <div class="alert-done" id="alertDone" hidden>
+          <div class="done-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h3>데모 화면입니다</h3>
+          <p id="alertDoneMsg">—</p>
+          <p style="margin-top:6px">실제 알림 접수는 정식 오픈 시 이 화면에서 바로 연결됩니다. 현재 연락처는 [연락처/카톡 채널 등록 예정]입니다.</p>
+          <button class="btn ghost sm" type="button" id="alertAgain">다시 입력하기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <div>
+        <div class="foot-brand"><span class="brand-name">돌모아<span class="brand-dot">.</span></span></div>
+        <p class="foot-tag">경기 남부 돌잔치 매칭 플랫폼 · 준비 중</p>
+        <nav class="foot-links" aria-label="페이지 바로가기">
+          <a href="index.html#calculator">10초 계산기</a>
+          <a href="places.html">장소 148곳</a>
+          <a href="deals.html">빈자리 특가</a>
+          <a href="credit.html">크레딧 혜택</a>
+          <a href="checklist.html">체크리스트</a>
+        </nav>
+      </div>
+      <p class="foot-note">본 페이지는 <b>돌모아 웹페이지 (v4)</b>입니다. 실제 서비스 오픈 전이며, 빈자리 특가 카드는 모두 오픈 예정 예시입니다. 표시된 장소·금액·연락처는 확정 후 업데이트됩니다.</p>
+    </div>
+    <p class="foot-copy">© 2026 돌모아</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("alertFormEl");
+  var done = document.getElementById("alertDone");
+  var doneMsg = document.getElementById("alertDoneMsg");
+  var err = document.getElementById("alertErr");
+  var people = document.getElementById("alertPeople");
+  var areaSel = document.getElementById("alertArea");
+  var monthSel = document.getElementById("alertMonth");
+  var againBtn = document.getElementById("alertAgain");
+
+  Array.prototype.forEach.call(document.querySelectorAll(".deal-cta"), function (b) {
+    b.addEventListener("click", function () {
+      var area = b.getAttribute("data-area") || "상관없어요";
+      var ok = false;
+      for (var i = 0; i < areaSel.options.length; i++) {
+        if (areaSel.options[i].value === area || areaSel.options[i].text === area) { areaSel.selectedIndex = i; ok = true; break; }
+      }
+      if (!ok) areaSel.value = "상관없어요";
+      document.getElementById("alertForm").scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(function () { people.focus(); }, 350);
+    });
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = parseInt(people.value, 10);
+    if (!v || v < 1) {
+      err.hidden = false;
+      people.focus();
+      return;
+    }
+    err.hidden = true;
+    doneMsg.innerHTML = "빈자리 알림 조건은 <b>" + areaSel.value + " · " + monthSel.value + " · " + v + "명</b>이에요. 지금은 실제 알림 신청이 접수되지 않았어요. 정식 오픈 시 이 조건에 맞는 취소·빈자리 특가가 열리면 가장 먼저 알려 드릴게요.";
+    form.hidden = true;
+    done.hidden = false;
+  });
+
+  people.addEventListener("input", function () { err.hidden = true; });
+
+  againBtn.addEventListener("click", function () {
+    done.hidden = true;
+    form.hidden = false;
+    people.focus();
+  });
+})();
+</script>
+</body>
+</html>

@@ -58,8 +58,8 @@
   .brand-name { font-family: var(--serif); font-size: 24px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--ink); }
   .brand-dot { color: var(--rose); }
   .brand-sub { font-size: 10.5px; letter-spacing: 0.22em; color: var(--faint); font-weight: 500; margin-left: 4px; }
-  nav.main-nav { display: flex; align-items: center; gap: 28px; margin-left: auto; }
-  nav.main-nav a { font-size: 14.5px; color: var(--muted); padding: 8px 0; position: relative; letter-spacing: -0.01em; }
+  nav.main-nav { display: flex; align-items: center; gap: 26px; margin-left: auto; }
+  nav.main-nav a { font-size: 14.5px; color: var(--muted); padding: 8px 0; position: relative; letter-spacing: -0.01em; white-space: nowrap; }
   nav.main-nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 2px; height: 1px; background: var(--rose); transition: right .25s ease; }
   nav.main-nav a:hover { color: var(--ink); }
   nav.main-nav a:hover::after { right: 0; }
@@ -160,6 +160,10 @@
   .notice { margin-top: 42px; display: flex; gap: 12px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); font-size: 13px; line-height: 1.7; color: var(--muted); }
   .notice svg { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 2px; stroke: var(--rose); fill: none; stroke-width: 1.6; }
   .notice b { color: var(--ink-2); font-weight: 600; }
+  .venues-all-cta { margin-top: 24px; display: flex; justify-content: center; }
+  .venues-all-cta .btn { height: 50px; padding: 0 28px; font-size: 15px; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+  .foot-links a:hover { color: var(--rose-deep); }
 
   /* ---------- Categories ---------- */
   .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
@@ -378,6 +382,8 @@
     .perk:nth-child(3) { padding-left: 0; border-left: 0; }
     .perk:nth-child(n+3) { border-top: 1px solid var(--line); }
     .cat-grid { grid-template-columns: repeat(2, 1fr); }
+    nav.main-nav { gap: 18px; }
+    nav.main-nav a { font-size: 14px; }
   }
   @media (max-width: 860px) {
     .calc-grid { grid-template-columns: 1fr; }
@@ -389,10 +395,20 @@
     .contact { padding: 64px 0 60px; }
   }
   @media (max-width: 760px) {
-    nav.main-nav { display: none; }
+    :root { --nav-h: 86px; }
     .wrap { padding: 0 20px; }
     .brand-name { font-size: 22px; }
     .brand-sub { display: none; }
+    .top-inner { flex-wrap: wrap; row-gap: 0; padding-top: 8px; gap: 0 12px; }
+    .brand { order: 1; }
+    .top-inner > .btn { order: 2; margin-left: auto; height: 36px; padding: 0 14px; font-size: 13px; }
+    nav.main-nav {
+      display: flex; order: 3; flex: 1 0 100%; width: 100%; min-width: 0;
+      margin: 2px 0 0; gap: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; border-top: 1px solid var(--line); padding: 1px 0 2px;
+    }
+    nav.main-nav::-webkit-scrollbar { display: none; }
+    nav.main-nav a { flex: 0 0 auto; font-size: 12.5px; padding: 8px 0; letter-spacing: -0.02em; }
     .hero .lead { font-size: 15px; }
     .hero h1 { font-size: 29px; letter-spacing: -0.045em; }
     .hero h1 .pc-br { display: none; }
@@ -429,6 +445,7 @@
     .filter-count { width: 100%; }
     .notice { padding: 16px; }
     .contact-box { padding: 22px 20px 20px; }
+    .venues-all-cta .btn { width: 100%; }
   }
 </style>
 </head>
@@ -440,11 +457,12 @@
       <span class="brand-name">돌모아<span class="brand-dot">.</span></span>
       <span class="brand-sub">DOLMOA</span>
     </a>
-    <nav class="main-nav" aria-label="주요 섹션">
+    <nav class="main-nav" aria-label="주요 페이지">
       <a href="#calculator">10초 계산기</a>
-      <a href="#venues">장소 찾기</a>
-      <a href="#benefits">혜택·정산</a>
-      <a href="#partner">입점 안내</a>
+      <a href="places.html">장소 148곳</a>
+      <a href="deals.html">빈자리 특가</a>
+      <a href="credit.html">크레딧 혜택</a>
+      <a href="checklist.html">체크리스트</a>
     </nav>
     <button class="btn primary sm" type="button" data-open="partner">입점 문의</button>
   </div>
@@ -902,7 +920,11 @@
 
       <div class="notice">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6v.2"/></svg>
-        <p><b>안내</b> · 아래 장소는 2026-12-30 기준 리서치 완료 목록이며, 아직 제휴가 체결되지 않았습니다. 입점 협의가 끝난 곳부터 ‘제휴 입점’ 배지와 실제 사진이 표시됩니다. 전체 148곳(1단계 67 · 2단계 39 · 3단계 42)은 정식 오픈 시 순차적으로 공개됩니다. 수용 인원·요금은 업체 공개자료 기준으로 요일·부(1·2부)에 따라 달라질 수 있습니다.</p>
+        <p><b>안내</b> · 아래 장소는 2026-12-30 기준 리서치 완료 목록이며, 아직 제휴가 체결되지 않았습니다. 입점 협의가 끝난 곳부터 ‘제휴 입점’ 배지와 실제 사진이 표시됩니다. 전체 148곳(1단계 67 · 2단계 39 · 3단계 42)은 ‘장소 148곳’ 페이지에서 검색·필터로 모두 볼 수 있습니다. 수용 인원·요금은 업체 공개자료 기준으로 요일·부(1·2부)에 따라 달라질 수 있습니다.</p>
+      </div>
+
+      <div class="venues-all-cta">
+        <a class="btn primary" href="places.html">경기 남부 148곳 전체 검색하기 →</a>
       </div>
     </div>
   </section>
@@ -1113,8 +1135,15 @@
       <div>
         <div class="foot-brand"><span class="brand-name">돌모아<span class="brand-dot">.</span></span></div>
         <p class="foot-tag">경기 남부 돌잔치 매칭 플랫폼 · 준비 중</p>
+        <nav class="foot-links" aria-label="페이지 바로가기">
+          <a href="index.html#calculator">10초 계산기</a>
+          <a href="places.html">장소 148곳</a>
+          <a href="deals.html">빈자리 특가</a>
+          <a href="credit.html">크레딧 혜택</a>
+          <a href="checklist.html">체크리스트</a>
+        </nav>
       </div>
-      <p class="foot-note">본 페이지는 <b>돌모아 웹페이지 (v3)</b>입니다. 실제 서비스 오픈 전이며, 표시된 장소·금액·연락처는 확정 후 업데이트됩니다. 장소 정보는 2026-12-30 기준 카카오맵·구글맵·공개 후기로 확인한 리서치 결과이고, 예산은 2026년 공개 시세 기준 넘지 않을 상한선 금액입니다.</p>
+      <p class="foot-note">본 페이지는 <b>돌모아 웹페이지 (v4)</b>입니다. 실제 서비스 오픈 전이며, 표시된 장소·금액·연락처는 확정 후 업데이트됩니다. 장소 정보는 2026-12-30 기준 카카오맵·구글맵·공개 후기로 확인한 리서치 결과이고, 예산은 2026년 공개 시세 기준 넘지 않을 상한선 금액입니다.</p>
     </div>
     <p class="foot-copy">© 2026 돌모아</p>
   </div>
