@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>돌모아 — 경기 남부 돌잔치, 손품 없이 한 번에</title>
+<meta name="description" content="돌모아 — 동탄·화성·수원·광교·용인 돌잔치 장소부터 돌스냅·돌상·출장 헤메·의상·사회자까지 한 번에 묶어 비교·매칭하는 경기 남부 돌잔치 플랫폼 (1차 시안)">
+<style>
+  @font-face { font-family: "Gowun Batang"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/GowunBatang-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "Gowun Batang"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/GowunBatang-Bold.ttf") format("truetype"); }
+
+  :root {
+    --bg: #ffffff;
+    --surface: #fbf7f8;
+    --surface-2: #f6eef0;
+    --fill: #faf4f5;
+    --line: #ece0e3;
+    --line-strong: #dcc6cb;
+    --ink: #2a2224;
+    --ink-2: #3f3336;
+    --muted: #6e6063;
+    --faint: #9f9096;
+    --rose: #b4737f;
+    --rose-deep: #93525f;
+    --rose-soft: #f9eff1;
+    --serif: "Gowun Batang", "Noto Serif CJK KR", Georgia, serif;
+    --sans: "Noto Sans CJK KR", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --radius: 18px;
+    --shadow: 0 6px 26px rgba(82, 46, 53, 0.06);
+    --wrap: 1120px;
+    --nav-h: 66px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15.5px; line-height: 1.65; overflow-x: hidden; }
+  body { word-break: keep-all; overflow-wrap: break-word; font-variant-numeric: tabular-nums; }
+  body.no-scroll { overflow: hidden; }
+  button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+  button { cursor: pointer; }
+  [hidden] { display: none !important; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, h4 { margin: 0; font-family: var(--serif); font-weight: 700; letter-spacing: -0.025em; color: var(--ink); }
+  p { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  img, svg { display: block; }
+  .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+  section { scroll-margin-top: calc(var(--nav-h) + 12px); }
+
+  /* ---------- Header ---------- */
+  header.top {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: var(--nav-h); }
+  .brand { display: flex; align-items: baseline; gap: 7px; }
+  .brand-name { font-family: var(--serif); font-size: 24px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--ink); }
+  .brand-dot { color: var(--rose); }
+  .brand-sub { font-size: 10.5px; letter-spacing: 0.22em; color: var(--faint); font-weight: 500; margin-left: 4px; }
+  nav.main-nav { display: flex; align-items: center; gap: 34px; margin-left: auto; }
+  nav.main-nav a { font-size: 14.5px; color: var(--muted); padding: 8px 0; position: relative; letter-spacing: -0.01em; }
+  nav.main-nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 2px; height: 1px; background: var(--rose); transition: right .25s ease; }
+  nav.main-nav a:hover { color: var(--ink); }
+  nav.main-nav a:hover::after { right: 0; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 46px; padding: 0 22px; border-radius: 999px; border: 1px solid transparent;
+    font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--rose-deep); color: #fff; }
+  .btn.primary:hover { background: #7f4450; }
+  .btn.ghost { background: #fff; color: var(--ink); border-color: var(--line-strong); }
+  .btn.ghost:hover { border-color: var(--rose); color: var(--rose-deep); }
+  .btn.sm { height: 40px; padding: 0 18px; font-size: 13.5px; }
+  .btn.wide { width: 100%; }
+
+  /* ---------- Eyebrow & section heads ---------- */
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; color: var(--rose-deep); margin: 0 0 14px; }
+  .eyebrow .num { font-family: var(--serif); letter-spacing: 0.04em; }
+  .sec { padding: 92px 0 0; }
+  .sec-head { max-width: 720px; margin-bottom: 40px; }
+  .sec-head h2 { font-size: clamp(26px, 3.1vw, 36px); line-height: 1.36; letter-spacing: -0.03em; }
+  .sec-lead { margin-top: 16px; color: var(--muted); font-size: 15.5px; line-height: 1.75; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 76px 0 0; position: relative; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 520px; pointer-events: none;
+    background:
+      radial-gradient(640px 300px at 78% 8%, rgba(180, 115, 127, 0.10), transparent 70%),
+      radial-gradient(520px 260px at 12% 22%, rgba(180, 115, 127, 0.06), transparent 70%);
+  }
+  .hero-inner { position: relative; text-align: center; max-width: 880px; margin: 0 auto; }
+  .hero .eyebrow { margin-bottom: 20px; letter-spacing: 0.06em; }
+  .hero h1 { font-size: clamp(33px, 5.2vw, 58px); line-height: 1.26; letter-spacing: -0.04em; }
+  .hero h1 em { font-style: normal; color: var(--rose-deep); }
+  .hero h1 .pc-br { display: initial; }
+  .hero .lead { margin: 24px auto 0; max-width: 620px; color: var(--muted); font-size: 16.5px; line-height: 1.75; }
+  .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .cta-row .btn { height: 52px; padding: 0 30px; font-size: 15.5px; }
+  .hero-note { margin-top: 22px; font-size: 12.5px; color: var(--faint); }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 62px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { padding: 28px 28px 26px; }
+  .stat + .stat { border-left: 1px solid var(--line); }
+  .stat b { display: block; font-family: var(--serif); font-weight: 700; font-size: 38px; line-height: 1.05; letter-spacing: -0.03em; color: var(--ink); }
+  .stat b i { font-style: normal; font-size: 18px; margin-left: 3px; color: var(--rose-deep); }
+  .stat strong { display: block; margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--ink-2); letter-spacing: -0.01em; }
+  .stat span { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+  /* ---------- Venues ---------- */
+  .filter-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filter {
+    display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 16px;
+    border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--muted);
+    font-size: 13.5px; font-weight: 500; letter-spacing: -0.01em; transition: all .16s ease;
+  }
+  .filter:hover { border-color: var(--line-strong); color: var(--ink); }
+  .filter .cnt { font-size: 11.5px; color: var(--faint); font-weight: 600; }
+  .filter.active { background: var(--rose-soft); border-color: var(--line-strong); color: var(--rose-deep); font-weight: 700; }
+  .filter.active .cnt { color: var(--rose-deep); opacity: .75; }
+  .filter-count { font-size: 13px; color: var(--muted); }
+  .filter-count b { color: var(--ink); font-weight: 600; }
+
+  .venue-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 24px; }
+  .venue-card { display: flex; flex-direction: column; min-width: 0; }
+  .ph {
+    position: relative; aspect-ratio: 16 / 10; border-radius: 4px 4px 0 0;
+    background: linear-gradient(140deg, #fcf8f9 0%, #f6ecee 55%, #f1e3e6 100%);
+    border: 1px solid var(--line);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    overflow: hidden;
+  }
+  .ph::before { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(255,255,255,0.85); border-radius: 2px; pointer-events: none; }
+  .ph-idx { position: absolute; top: 16px; left: 20px; font-family: var(--serif); font-size: 13px; letter-spacing: 0.08em; color: var(--rose-deep); opacity: .55; }
+  .ph-ic { width: 30px; height: 30px; stroke: var(--rose); fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
+  .ph-t { font-family: var(--serif); font-size: 13.5px; letter-spacing: 0.02em; color: var(--rose-deep); }
+  .ph-s { font-size: 11px; color: var(--faint); letter-spacing: 0.01em; }
+  .vc-body { padding: 20px 4px 0; display: flex; flex-direction: column; flex: 1; }
+  .vc-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .tier-chip { display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 999px; background: var(--rose-soft); color: var(--rose-deep); font-size: 11.5px; font-weight: 600; letter-spacing: 0.01em; }
+  .region { font-size: 12.5px; color: var(--muted); }
+  .vc-name { margin-top: 11px; font-size: 21px; line-height: 1.35; letter-spacing: -0.03em; }
+  .vc-cat { display: block; margin-top: 4px; font-family: var(--sans); font-size: 12.5px; font-weight: 400; letter-spacing: 0; color: var(--faint); }
+  .vc-cap { margin-top: 12px; font-size: 13px; color: var(--ink-2); font-weight: 600; }
+  .vc-cap span { display: inline-block; margin-right: 6px; font-size: 11.5px; font-weight: 600; color: var(--rose-deep); letter-spacing: 0.02em; }
+  .facts { margin-top: 10px; display: grid; gap: 6px; }
+  .facts li { position: relative; padding-left: 13px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+  .facts li::before { content: ""; position: absolute; left: 0; top: 8px; width: 4px; height: 4px; border-radius: 50%; background: var(--rose); opacity: .55; }
+  .vc-foot { margin-top: auto; padding-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .status { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 11.5px; color: var(--muted); }
+  .status i { width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); }
+  .vc-foot .idx { font-family: var(--serif); font-size: 12px; color: var(--faint); letter-spacing: 0.08em; }
+
+  .notice { margin-top: 42px; display: flex; gap: 12px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); font-size: 13px; line-height: 1.7; color: var(--muted); }
+  .notice svg { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 2px; stroke: var(--rose); fill: none; stroke-width: 1.6; }
+  .notice b { color: var(--ink-2); font-weight: 600; }
+
+  /* ---------- Categories ---------- */
+  .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .cat {
+    position: relative; padding: 26px 24px 26px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff;
+    transition: background-color .18s ease;
+  }
+  .cat:hover { background: var(--surface); }
+  .cat-top { display: flex; align-items: center; justify-content: space-between; }
+  .cat-ic { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-strong); background: #fff; display: flex; align-items: center; justify-content: center; }
+  .cat-ic svg { width: 21px; height: 21px; stroke: var(--rose-deep); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .cat-tag { font-size: 11px; font-weight: 600; color: var(--rose-deep); background: var(--rose-soft); border-radius: 999px; padding: 3px 9px; letter-spacing: 0.01em; }
+  .cat-no { font-family: var(--serif); font-size: 12px; color: var(--faint); letter-spacing: 0.08em; }
+  .cat h3 { margin-top: 20px; font-size: 18px; line-height: 1.4; letter-spacing: -0.025em; }
+  .cat h3 .cat-tag { display: inline-block; vertical-align: middle; margin-left: 6px; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: 0.01em; transform: translateY(-2px); }
+  .cat p { margin-top: 6px; font-size: 13px; line-height: 1.65; color: var(--muted); }
+
+  /* ---------- Set package ---------- */
+  .set-layout { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 44px; align-items: start; }
+  .set-card { border: 1px solid var(--line); border-radius: 20px; padding: 30px 30px 26px; background: #fff; box-shadow: var(--shadow); }
+  .set-card .kicker { font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; color: var(--rose-deep); }
+  .set-card h3 { margin-top: 10px; font-size: 24px; line-height: 1.4; }
+  .set-sub { margin-top: 6px; font-size: 13.5px; color: var(--muted); }
+  .set-items { margin-top: 22px; display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .set-items li { display: flex; align-items: baseline; gap: 12px; padding: 13px 2px; border-bottom: 1px solid var(--line); font-size: 14.5px; color: var(--ink-2); }
+  .set-items li em { font-style: normal; font-family: var(--serif); font-size: 12.5px; color: var(--rose-deep); width: 22px; flex: 0 0 auto; }
+  .set-items li span { margin-left: auto; font-size: 12.5px; color: var(--muted); text-align: right; }
+  .set-price { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+  .set-price .was { font-size: 13.5px; color: var(--faint); text-decoration: line-through; text-decoration-color: var(--line-strong); }
+  .set-price .now { font-family: var(--serif); font-size: 30px; font-weight: 700; letter-spacing: -0.03em; color: var(--rose-deep); }
+  .set-price .now small { font-size: 15px; margin-left: 2px; }
+  .set-price .save { font-size: 12px; font-weight: 600; color: var(--rose-deep); background: var(--rose-soft); border-radius: 999px; padding: 3px 10px; }
+  .set-foot { margin-top: 12px; font-size: 12px; color: var(--faint); line-height: 1.65; }
+
+  .steps-title { font-size: 20px; line-height: 1.4; }
+  .steps-lead { margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+  .steps { margin-top: 22px; }
+  .step { display: flex; gap: 18px; position: relative; padding-bottom: 26px; }
+  .step:last-child { padding-bottom: 0; }
+  .step::before { content: ""; position: absolute; left: 19px; top: 42px; bottom: 2px; width: 1px; background: var(--line-strong); }
+  .step:last-child::before { display: none; }
+  .step-no { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-strong); background: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 13px; color: var(--rose-deep); letter-spacing: 0.02em; }
+  .step-body { padding-top: 6px; }
+  .step-body h4 { font-size: 17px; line-height: 1.4; }
+  .step-body p { margin-top: 4px; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+  .step-body p b { color: var(--ink-2); font-weight: 600; }
+
+  /* ---------- Partner band ---------- */
+  .band { margin-top: 92px; background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 84px 0 80px; }
+  .band .sec-head { margin-bottom: 34px; }
+  .perks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line-strong); }
+  .perk { padding: 26px 24px 6px 0; }
+  .perk + .perk { padding-left: 24px; border-left: 1px solid var(--line); }
+  .perk-n { font-family: var(--serif); font-size: 30px; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); line-height: 1.15; }
+  .perk-n small { font-size: 15px; margin-left: 2px; color: var(--rose-deep); font-weight: 400; }
+  .perk h4 { margin-top: 8px; font-family: var(--sans); font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
+  .perk p { margin-top: 5px; font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+  .proc { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .proc li { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+  .proc li em { font-style: normal; font-family: var(--serif); font-size: 13px; color: var(--rose-deep); padding-top: 2px; }
+  .proc li b { display: block; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+  .proc li span { display: block; margin-top: 2px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+  .band-cta { margin-top: 30px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .band-cta .hint { font-size: 13px; color: var(--muted); }
+
+  /* ---------- Contact ---------- */
+  .contact { padding: 86px 0 84px; }
+  .contact-inner { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 44px; align-items: center; }
+  .contact h2 { font-size: clamp(26px, 3vw, 34px); line-height: 1.4; }
+  .contact .sec-lead { margin-top: 14px; }
+  .contact-box { border: 1px solid var(--line); border-radius: 20px; padding: 28px 28px 24px; background: var(--surface); }
+  .contact-box .lb { font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; color: var(--rose-deep); }
+  .contact-box .val { margin-top: 8px; font-family: var(--serif); font-size: 21px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+  .contact-box .ns { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+  .contact-box .btn { margin-top: 18px; }
+
+  /* ---------- Footer ---------- */
+  footer { border-top: 1px solid var(--line); padding: 34px 0 44px; }
+  .foot-inner { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .foot-brand { display: flex; align-items: baseline; gap: 8px; }
+  .foot-brand .brand-name { font-size: 20px; }
+  .foot-tag { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+  .foot-note { max-width: 560px; font-size: 12px; color: var(--faint); line-height: 1.7; text-align: right; }
+  .foot-copy { margin-top: 18px; font-size: 11.5px; color: var(--faint); letter-spacing: 0.02em; }
+
+  /* ---------- Modal ---------- */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 100; background: rgba(42, 34, 36, 0.42);
+    display: flex; align-items: center; justify-content: center; padding: 24px 16px;
+    overflow-y: auto;
+  }
+  .modal {
+    position: relative; width: 100%; max-width: 520px; background: #fff; border-radius: 22px;
+    padding: 30px 30px 28px; box-shadow: 0 24px 70px rgba(42, 34, 36, 0.22); max-height: calc(100vh - 32px); overflow-y: auto;
+  }
+  .modal-x { position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 20px; line-height: 1; display: flex; align-items: center; justify-content: center; }
+  .modal-x:hover { border-color: var(--line-strong); color: var(--ink); }
+  .modal h3 { font-size: 24px; line-height: 1.4; padding-right: 34px; }
+  .seg { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--fill); border: 1px solid var(--line); margin-top: 18px; }
+  .seg-btn { height: 36px; padding: 0 16px; border-radius: 999px; border: 0; background: transparent; font-size: 13.5px; font-weight: 500; color: var(--muted); }
+  .seg-btn.active { background: #fff; color: var(--rose-deep); font-weight: 700; box-shadow: 0 2px 8px rgba(82, 46, 53, 0.10); }
+  #inquiryForm { margin-top: 20px; display: grid; gap: 14px; }
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .field-grid > label, #inquiryForm > label { display: grid; gap: 5px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); min-width: 0; }
+  input, select, textarea {
+    width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 10px; background: #fff;
+    padding: 11px 12px; font-size: 14px; font-weight: 400; color: var(--ink); outline: none; transition: border-color .15s ease;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--rose); }
+  input::placeholder, textarea::placeholder { color: var(--faint); }
+  textarea { resize: vertical; min-height: 86px; line-height: 1.6; }
+  .form-note { font-size: 12px; color: var(--faint); line-height: 1.65; }
+  .done { margin-top: 20px; text-align: center; padding: 8px 4px 4px; }
+  .done-ic { width: 54px; height: 54px; border-radius: 50%; background: var(--rose-soft); margin: 0 auto; display: flex; align-items: center; justify-content: center; }
+  .done-ic svg { width: 24px; height: 24px; stroke: var(--rose-deep); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .done h4 { margin-top: 16px; font-size: 21px; }
+  .done p { margin-top: 8px; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+  .done p b { color: var(--ink-2); }
+  .done .btn { margin-top: 20px; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1020px) {
+    .venue-grid { grid-template-columns: repeat(2, 1fr); }
+    .perks { grid-template-columns: repeat(2, 1fr); }
+    .perk:nth-child(3) { padding-left: 0; border-left: 0; }
+    .perk:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .cat-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 860px) {
+    .set-layout, .contact-inner { grid-template-columns: 1fr; gap: 30px; }
+    .hero { padding-top: 56px; }
+    .sec { padding-top: 70px; }
+    .band { margin-top: 70px; padding: 64px 0 60px; }
+    .contact { padding: 64px 0 60px; }
+  }
+  @media (max-width: 760px) {
+    nav.main-nav { display: none; }
+    .wrap { padding: 0 20px; }
+    .brand-name { font-size: 22px; }
+    .brand-sub { display: none; }
+    .hero .lead { font-size: 15px; }
+    .hero h1 { font-size: 29px; letter-spacing: -0.045em; }
+    .hero h1 .pc-br { display: none; }
+    .cta-row .btn { height: 50px; padding: 0 24px; font-size: 15px; }
+    .stats { grid-template-columns: 1fr; margin-top: 46px; }
+    .stat { display: flex; align-items: center; gap: 16px; padding: 16px 4px; }
+    .stat + .stat { border-left: 0; border-top: 1px solid var(--line); }
+    .stat b { flex: 0 0 auto; min-width: 88px; font-size: 27px; }
+    .stat b i { font-size: 14px; }
+    .stat strong { margin-top: 0; font-size: 13.5px; }
+    .stat span { font-size: 12px; }
+    .proc { grid-template-columns: 1fr; }
+    .foot-inner { flex-direction: column; }
+    .foot-note { text-align: left; }
+    .modal { padding: 26px 20px 22px; }
+    .field-grid { grid-template-columns: 1fr; }
+    .set-card { padding: 24px 20px 22px; }
+  }
+  @media (max-width: 600px) {
+    .venue-grid { grid-template-columns: 1fr; gap: 30px; }
+    .perks { grid-template-columns: 1fr; }
+    .perk, .perk + .perk { padding: 20px 0 8px; border-left: 0; }
+    .perk + .perk { border-top: 1px solid var(--line); }
+    .sec-head { margin-bottom: 28px; }
+    .filters { gap: 6px; }
+    .filter { height: 38px; padding: 0 13px; font-size: 12.5px; }
+    .filter-count { width: 100%; }
+    .notice { padding: 16px; }
+    .contact-box { padding: 22px 20px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#top" aria-label="돌모아 홈">
+      <span class="brand-name">돌모아<span class="brand-dot">.</span></span>
+      <span class="brand-sub">DOLMOA</span>
+    </a>
+    <nav class="main-nav" aria-label="주요 섹션">
+      <a href="#venues">장소 찾기</a>
+      <a href="#sets">스드메 세트</a>
+      <a href="#partner">입점 안내</a>
+    </nav>
+    <button class="btn primary sm" type="button" data-open="partner">입점 문의</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-label="돌모아 소개">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">돌잔치판 스드메 · 경기 남부 (동탄 · 화성 · 수원 · 광교 · 용인)</p>
+      <h1>동탄·수원·광교·용인 돌잔치,<br class="pc-br"><em>손품 없이 한 번에</em></h1>
+      <p class="lead">장소부터 돌스냅 · 출장 헤어메이크업 · 돌상 · 의상 · 사회자까지.<br>흩어져 있던 돌잔치 준비를 돌모아가 한 번에 묶어 비교하고 연결합니다.</p>
+      <div class="cta-row">
+        <button class="btn primary" type="button" data-open="parent">돌잔치 상담하기</button>
+        <button class="btn ghost" type="button" data-open="partner">제휴 입점 문의</button>
+      </div>
+      <p class="hero-note">1차 시안입니다 · 장소 제휴는 아직 협의 전이며, 아래 소개된 장소는 리서치 완료 목록입니다.</p>
+    </div>
+    <div class="wrap">
+      <div class="stats" role="list">
+        <div class="stat" role="listitem">
+          <b>148<i>곳</i></b>
+          <div>
+            <strong>경기 남부 돌잔치 장소 리서치 완료</strong>
+            <span>동탄·화성 · 수원·광교 · 용인 + 인접(오산·성남) · 2026.12 기준</span>
+          </div>
+        </div>
+        <div class="stat" role="listitem">
+          <b>8<i>개</i></b>
+          <div>
+            <strong>장소·스냅·돌상·헤메·의상·MC까지</strong>
+            <span>돌잔치 준비에 필요한 8대 카테고리를 한 구조로</span>
+          </div>
+        </div>
+        <div class="stat" role="listitem">
+          <b>0<i>원</i></b>
+          <div>
+            <strong>초기 입점비 · 고정 광고비</strong>
+            <span>업체 부담은 예약이 성사된 건의 제휴 수수료만</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 01 VENUES ============ -->
+  <section class="sec" id="venues" aria-labelledby="venuesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="num">01</span> — 장소 찾기</p>
+        <h2 id="venuesTitle">규모에 맞는 돌잔치 장소,<br>경기 남부 148곳을 3단계로</h2>
+        <p class="sec-lead">소규모 가족모임(10~20인)부터 호텔·대형(50인+)까지. 2026년 12월 기준 카카오맵·구글맵과 공개 후기로 확인한 경기 남부 장소를 규모별로 정리했습니다. 아래는 단계별 대표 12곳입니다.</p>
+      </div>
+
+      <div class="filter-row">
+        <div class="filters" role="tablist" aria-label="규모별 필터">
+          <button class="filter active" type="button" role="tab" aria-selected="true" data-filter="all">전체 <span class="cnt">12</span></button>
+          <button class="filter" type="button" role="tab" aria-selected="false" data-filter="1">1단계 소규모 <span class="cnt">4</span></button>
+          <button class="filter" type="button" role="tab" aria-selected="false" data-filter="2">2단계 중간급 <span class="cnt">4</span></button>
+          <button class="filter" type="button" role="tab" aria-selected="false" data-filter="3">3단계 호텔·대형 <span class="cnt">4</span></button>
+        </div>
+        <p class="filter-count"><b id="venueCount">12곳</b> 표시 중 · 제휴 문의 예정</p>
+      </div>
+
+      <div class="venue-grid" id="venueGrid">
+
+        <!-- 1단계 -->
+        <article class="venue-card" data-tier="1">
+          <div class="ph" aria-hidden="true">
+            <span class="ph-idx">01</span>
+            <svg class="ph-ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.6-2.2h4.8L16 7"/><circle cx="12" cy="13.5" r="3.3"/></svg>
+            <span class="ph-t">제휴 사진 등록 예정</span>
+            <span class="ph-s">입점 후 실제 사진으로 교체</span>
+          </div>
+          <div class="vc-body">
+            <div class="vc-top"><span class="tier-chip">1단계 · 소규모</span><span class="region">동탄·화성</span></div>
+            <h3 class="vc-name">도화 <span class="vc-cat">중식당 · 룸식당</span></h3>
+            <p class="vc-cap"><span>규모</span>룸 2개 연결(10~20인대)</p>
+            <ul class="facts">
+              <li>돌상 반입비 없음 · 최소보증 없음</li>
+              <li>2026.1 방문상담 후기 기준</li>
+              <li>동탄역 앨리스빌 3층</li>
+            </ul>
+            <div class="vc-foot"><span class="status"><i></i>제휴 문의 예정</span><span class="idx">01</span></div>
+          </div>
+        </article>
+
+        <article class="venue-card" data-tier="1">
+          <div class="ph" aria-hidden="true">
+            <span class="ph-idx">02</span>
+            <svg class="ph-ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.6-2.2h4.8L16 7"/><circle cx="12" cy="13.5" r="3.3"/></svg>
+            <span class="ph-t">제휴 사진 등록 예정</span>
+            <span class="ph-s">입점 후 실제 사진으로 교체</span>
+          </div>
+          <div class="vc-body">
+            <div class="vc-top"><span class="tier-chip">1단계 · 소규모</span><span class="region">수원·광교</span></div>
+            <h3 class="vc-name">유니크가든 수원 <span class="vc-cat">소규모 돌잔치 전용 공간</span></h3>
+            <p class="vc-cap"><span>규모</span>최대 18인 · 4시간 단독 사용</p>
+            <ul class="facts">
+              <li>돌상·아기 의상 2벌 포함 패키지 180만원대 + 식사 별도</li>
+              <li>영통구 영통로200번길 75, 4층</li>
+              <li>공개 블로그 기준 · 지도 미등록</li>
+            </ul>
+            <div class="vc-foot"><span class="status"><i></i>제휴 문의 예정</span><span class="idx">02</span></div>
+          </div>
+        </article>
+
+        <article class="venue-card" data-tier="1">
+          <div class="ph" aria-hidden="true">
+            <span class="ph-idx">03</span>
+            <svg class="ph-ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.6-2.2h4.8L16 7"/><circle cx="12" cy="13.5" r="3.3"/></svg>
+            <span class="ph-t">제휴 사진 등록 예정</span>
+            <span class="ph-s">입점 후 실제 사진으로 교체</span>
+          </div>
+          <div class="vc-body">
+            <div class="vc-top"><span class="tier-chip">1단계 · 소규모</span><span class="region">용인</span></div>
+            <h3 class="vc-name">오뜨아르 <span class="vc-cat">한옥 + 양식 코스</span></h3>
+            <p class="vc-cap"><span>규모</span>하루 3부 · 10인 이상</p>
+            <ul class="facts">
+              <li>대관 10만원 · 식대 6.5 / 7.5만원</li>
+              <li>돌상·스냅 별도 (제휴 있음)</li>
+              <li>기흥구 기흥단지로121번길 9</li>
+            </ul>
+            <div class="vc-foot"><span class="status"><i></i>제휴 문의 예정</span><span class="idx">03</span></div>
+          </div>
+        </article>
+
+        <article class="venue-card" data-tier="1">
+          <div class="ph" aria-hidden="true">
+            <span class="ph-idx">04</span>
+            <svg class="ph-ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.6-2.2h4.8L16 7"/><circle cx="12" cy="13.5" r="3.3"/></svg>
+            <span class="ph-t">제휴 사진 등록 예정</span>
+            <span class="ph-s">입점 후 실제 사진으로 교체</span>
+          </div>
+          <div class="vc-body">
+            <div class="vc-top"><span class="tier-chip">1단계 · 소규모</span><span class="region">용인</span></div>
+            <h3 class="vc-name">소오재 <span class="vc-cat">한옥 단독대관</span></h3>
+            <p class="vc-cap"><span>규모</span>8~14인 한옥 단독대관 · 하루 2부제</p>
+            <ul class="facts">
+              <li>대관 160만원(생화 돌상 포함) · 한식 뷔페 8만원/인</li>
+              <li>스냅·의상 외부</li>
+              <li>처인구 예직로 24-25</li>
+            </ul>
+            <div class="vc-foot"><span class="status"><i></i>제휴 문의 예정</span><span class="idx">04</span></div>
+          </div>
+        </article>
+
+        <!-- 2단계 -->
+        <article class="venue-card" data-tier="2">
+          <div class="ph" aria-hidden="true">
+            <span class="ph-idx">05</span>
+            <svg class="ph-ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.6-2.2h4.8L16 7"/><circle cx="12" cy="13.5" r="3.3"/></svg>
+            <span class="ph-t">제휴 사진 등록 예정</span>
+            <span class="ph-s">입점 후 실제 사진으로 교체</span>
+          </div>
+          <div class="vc-body">
+            <div class="vc-top"><span class="tier-chip">2단계 · 중간급</span><span class="region">동탄·화성</span></div>
+            <h3 class="vc-name">파티멜로우 <span class="vc-cat">돌잔치 전문 파티하우스</span></h3>
+            <p class="vc-cap"><span>규모</span>룸 16~44인 (16 / 32 / 44인룸)</p>
+            <ul class="facts">
+              <li>단독 뷔페 · 아기 수유실 · 내부 헤메·의상실</li>
+              <li>외부 스냅 연계</li>
+              <li>동탄구 동탄역로 196</li>
+            </ul>
+            <div class="vc-foot"><span class="status"><i></i>제휴 문의 예정</span><span class="idx">05</span></div>
+          </div>
+        </article>
+
+        <article class="venue-card" data-tier="2">
+          <div class="ph" aria-hidden="true">
+            <span class="ph-idx">06</span>
+            <svg class="ph-ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.6-2.2h4.8L16 7"/><circle cx="12" cy="13.5" r="3.3"/></svg>
+            <span class="ph-t">제휴 사진 등록 예정</span>
+            <span class="ph-s">입점 후 실제 사진으로 교체</span>
+          </div>
+          <div class="vc-body">
+            <div class="vc-top"><span class="tier-chip">2단계 · 중간급</span><span class="region">수원·광교</span></div>
+            <h3 class="vc-name">행궁정찬 <span class="vc-cat">한정식 · 수원컨벤션센터 3층</span></h3>
+            <p class="vc-cap"><span>규모</span>단독룸 10~70 / 80인</p>
+            <ul class="facts">
+              <li>10인 이상 룸 예약 시 기본 돌상 무료</li>
+              <li>대관료 없음 (1인 5.8만원)</li>
+              <li>외부 돌상 반입 가능 표기 · 주말 주차 혼잡</li>
+            </ul>
+            <div class="vc-foot"><span class="status"><i></i>제휴 문의 예정</span><span class="idx">06</span></div>
+          </div>
+        </article>
+
+        <article class="venue-card" data-tier="2">
+          <div class="ph" aria-hidden="true">
+            <span class="ph-idx">07</span>
+            <svg class="ph-ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.6-2.2h4.8L16 7"/><circle cx="12" cy="13.5" r="3.3"/></svg>
+            <span class="ph-t">제휴 사진 등록 예정</span>
+            <span class="ph-s">입점 후 실제 사진으로 교체</span>
+          </div>
+          <div class="vc-body">
+            <div class="vc-top"><span class="tier-chip">2단계 · 중간급</span><span class="region">용인</span></div>
+            <h3 class="vc-name">더우미제 <span class="vc-cat">한옥 올인원 스튜디오</span></h3>
+            <p class="vc-cap"><span>규모</span>영빈관 12~36인 · 하람관 10~12인 · 평일 10~44인</p>
+            <ul class="facts">
+              <li>스냅·의상·헤메·돌상·사회 포함 (영빈관 270만 · 하람관 240만 · 식대 6만원)</li>
+              <li>외부 스냅 불가 · 화·수 휴무</li>
+              <li>기흥구 사은로 175</li>
+            </ul>
+            <div class="vc-foot"><span class="status"><i></i>제휴 문의 예정</span><span class="idx">07</span></div>
+          </div>
+        </article>
+
+        <article class="venue-card" data-tier="2">
+          <div class="ph" aria-hidden="true">
+            <span class="ph-idx">08</span>
+            <svg class="ph-ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.6-2.2h4.8L16 7"/><circle cx="12" cy="13.5" r="3.3"/></svg>
+            <span class="ph-t">제휴 사진 등록 예정</span>
+            <span class="ph-s">입점 후 실제 사진으로 교체</span>
+          </div>
+          <div class="vc-body">
+            <div class="vc-top"><span class="tier-chip">2단계 · 중간급</span><span class="region">수원·광교</span></div>
+            <h3 class="vc-name">라비앙가든 광교 <span class="vc-cat">실내 + 야외 정원 단독대관</span></h3>
+            <p class="vc-cap"><span>규모</span>보증 15~최대 50인</p>
+            <ul class="facts">
+              <li>기본금 180만원(돌상·사회·답례떡·초대장 포함)</li>
+              <li>식대 4.8만원~ · 부가세 별도</li>
+              <li>영통구 웰빙타운로36번길 46-127</li>
+            </ul>
+            <div class="vc-foot"><span class="status"><i></i>제휴 문의 예정</span><span class="idx">08</span></div>
+          </div>
+        </article>
+
+        <!-- 3단계 -->
+        <article class="venue-card" data-tier="3">
+          <div class="ph" aria-hidden="true">
+            <span class="ph-idx">09</span>
+            <svg class="ph-ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.6-2.2h4.8L16 7"/><circle cx="12" cy="13.5" r="3.3"/></svg>
+            <span class="ph-t">제휴 사진 등록 예정</span>
+            <span class="ph-s">입점 후 실제 사진으로 교체</span>
+          </div>
+          <div class="vc-body">
+            <div class="vc-top"><span class="tier-chip">3단계 · 호텔·대형</span><span class="region">동탄·화성</span></div>
+            <h3 class="vc-name">호텔 푸르미르 <span class="vc-cat">호텔 연회 (병점구)</span></h3>
+            <p class="vc-cap"><span>규모</span>그랜드볼룸 보증 250~400 · 토파즈·오닉스·사파이어홀 보증 50~150</p>
+            <ul class="facts">
+              <li>뷔페 7만원 · 주차 400대</li>
+              <li>돌잔치·연회 운영</li>
+              <li>화성시 병점구 효행로 480</li>
+            </ul>
+            <div class="vc-foot"><span class="status"><i></i>제휴 문의 예정</span><span class="idx">09</span></div>
+          </div>
+        </article>
+
+        <article class="venue-card" data-tier="3">
+          <div class="ph" aria-hidden="true">
+            <span class="ph-idx">10</span>
+            <svg class="ph-ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.6-2.2h4.8L16 7"/><circle cx="12" cy="13.5" r="3.3"/></svg>
+            <span class="ph-t">제휴 사진 등록 예정</span>
+            <span class="ph-s">입점 후 실제 사진으로 교체</span>
+          </div>
+          <div class="vc-body">
+            <div class="vc-top"><span class="tier-chip">3단계 · 호텔·대형</span><span class="region">수원·광교</span></div>
+            <h3 class="vc-name">코트야드 바이 메리어트 수원 <span class="vc-cat">호텔 (광교호수공원)</span></h3>
+            <p class="vc-cap"><span>규모</span>보드룸 10~16·17~26 · 레이크파크볼룸 27~60·60~120 · 수원키친 PDR1 12~18</p>
+            <ul class="facts">
+              <li>식대 8만원대</li>
+              <li>외부 돌상 반입비 22만원 · 공원 스냅 유리</li>
+              <li>영통구 광교호수공원로 320</li>
+            </ul>
+            <div class="vc-foot"><span class="status"><i></i>제휴 문의 예정</span><span class="idx">10</span></div>
+          </div>
+        </article>
+
+        <article class="venue-card" data-tier="3">
+          <div class="ph" aria-hidden="true">
+            <span class="ph-idx">11</span>
+            <svg class="ph-ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.6-2.2h4.8L16 7"/><circle cx="12" cy="13.5" r="3.3"/></svg>
+            <span class="ph-t">제휴 사진 등록 예정</span>
+            <span class="ph-s">입점 후 실제 사진으로 교체</span>
+          </div>
+          <div class="vc-body">
+            <div class="vc-top"><span class="tier-chip">3단계 · 호텔·대형</span><span class="region">용인</span></div>
+            <h3 class="vc-name">시재 바이 마리아정 <span class="vc-cat">대형 연회 (양지면)</span></h3>
+            <p class="vc-cap"><span>규모</span>150인 수용 · 하루 1부(12시)</p>
+            <ul class="facts">
+              <li>대관 100만원</li>
+              <li>한상 7.8만원 / 뷔페 8.5만원</li>
+              <li>처인구 양지면 주북로235번길 78</li>
+            </ul>
+            <div class="vc-foot"><span class="status"><i></i>제휴 문의 예정</span><span class="idx">11</span></div>
+          </div>
+        </article>
+
+        <article class="venue-card" data-tier="3">
+          <div class="ph" aria-hidden="true">
+            <span class="ph-idx">12</span>
+            <svg class="ph-ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.6-2.2h4.8L16 7"/><circle cx="12" cy="13.5" r="3.3"/></svg>
+            <span class="ph-t">제휴 사진 등록 예정</span>
+            <span class="ph-s">입점 후 실제 사진으로 교체</span>
+          </div>
+          <div class="vc-body">
+            <div class="vc-top"><span class="tier-chip">3단계 · 호텔·대형</span><span class="region">용인</span></div>
+            <h3 class="vc-name">플로렌스파티하우스 용인점 <span class="vc-cat">돌잔치 전문홀</span></h3>
+            <p class="vc-cap"><span>규모</span>단독홀 100석 (광장프라자 6층)</p>
+            <ul class="facts">
+              <li>야외 테라스 스냅</li>
+              <li>실물 돌상 패키지</li>
+              <li>처인구 명지로60번길 8-10</li>
+            </ul>
+            <div class="vc-foot"><span class="status"><i></i>제휴 문의 예정</span><span class="idx">12</span></div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="notice">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6v.2"/></svg>
+        <p><b>안내</b> · 아래 장소는 2026-12-30 기준 리서치 완료 목록이며, 아직 제휴가 체결되지 않았습니다. 입점 협의가 끝난 곳부터 ‘제휴 입점’ 배지와 실제 사진이 표시됩니다. 전체 148곳(1단계 67 · 2단계 39 · 3단계 42)은 정식 오픈 시 순차적으로 공개됩니다. 수용 인원·요금은 업체 공개자료 기준으로 요일·부(1·2부)에 따라 달라질 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 CATEGORIES ============ -->
+  <section class="sec" id="categories" aria-labelledby="catTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="num">02</span> — 8대 카테고리</p>
+        <h2 id="catTitle">장소 하나 잡으면, 나머지도 한 번에</h2>
+        <p class="sec-lead">돌잔치는 웨딩처럼 공식 세트가 없어 부모님이 일일이 손품을 팔아야 했습니다. 돌모아는 돌잔치 준비에 필요한 8가지를 한 구조로 묶어 비교·매칭합니다.</p>
+      </div>
+
+      <div class="cat-grid">
+        <div class="cat">
+          <div class="cat-top">
+            <div class="cat-ic"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+            <span class="cat-no">01</span>
+          </div>
+          <h3>장소 <span class="cat-tag">1순위 제휴</span></h3>
+          <p>소규모 룸식당부터 호텔 연회장까지, 규모별로 비교하고 고릅니다.</p>
+        </div>
+        <div class="cat">
+          <div class="cat-top">
+            <div class="cat-ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.6-2.2h4.8L16 7"/><circle cx="12" cy="13.5" r="3.3"/></svg></div>
+            <span class="cat-no">02</span>
+          </div>
+          <h3>돌스냅 · 영상</h3>
+          <p>본식 스냅과 성장영상·하이라이트 영상까지.</p>
+        </div>
+        <div class="cat">
+          <div class="cat-top">
+            <div class="cat-ic"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></div>
+            <span class="cat-no">03</span>
+          </div>
+          <h3>아이폰 스냅 <span class="cat-tag">요즘 대세</span></h3>
+          <p>스냅과 분리된 별도 카테고리. 가볍게 담는 요즘 대세 스냅.</p>
+        </div>
+        <div class="cat">
+          <div class="cat-top">
+            <div class="cat-ic"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 16.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"/></svg></div>
+            <span class="cat-no">04</span>
+          </div>
+          <h3>헤어 · 메이크업</h3>
+          <p>출장 헤메와 샵 중에서 일정과 취향에 맞게.</p>
+        </div>
+        <div class="cat">
+          <div class="cat-top">
+            <div class="cat-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.2" r="2.4"/><circle cx="16.8" cy="12" r="2.4"/><circle cx="12" cy="16.8" r="2.4"/><circle cx="7.2" cy="12" r="2.4"/><circle cx="12" cy="12" r="1.4"/></svg></div>
+            <span class="cat-no">05</span>
+          </div>
+          <h3>돌상 · 테이블 데코</h3>
+          <p>생화 돌상·전통 돌상, 테이블 데코까지.</p>
+        </div>
+        <div class="cat">
+          <div class="cat-top">
+            <div class="cat-ic"><svg viewBox="0 0 24 24"><path d="M12 8.2a2 2 0 1 1 2-2"/><path d="M12 8.2v1.6L4.2 16.4c-.7.5-.3 1.6.6 1.6h14.4c.9 0 1.3-1.1.6-1.6L12 9.8"/></svg></div>
+            <span class="cat-no">06</span>
+          </div>
+          <h3>의상</h3>
+          <p>아기 돌복과 엄마·아빠 의상까지 한 번에.</p>
+        </div>
+        <div class="cat">
+          <div class="cat-top">
+            <div class="cat-ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/><path d="M9 21h6"/></svg></div>
+            <span class="cat-no">07</span>
+          </div>
+          <h3>MC · 사회자 <span class="cat-tag">필수</span></h3>
+          <p>돌잡이 진행까지 챙기는 사회자, 빠질 수 없습니다.</p>
+        </div>
+        <div class="cat">
+          <div class="cat-top">
+            <div class="cat-ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M3.5 13h17M12 9v11"/><path d="M12 9C10 5 7 5 7 7.2 7 9 9.5 9 12 9Zm0 0c2-4 5-4 5-1.8C17 9 14.5 9 12 9Z"/></svg></div>
+            <span class="cat-no">08</span>
+          </div>
+          <h3>답례품 · 떡·케이크</h3>
+          <p>답례떡과 케이크, 답례품까지 한 번에.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 SET PACKAGE ============ -->
+  <section class="sec" id="sets" aria-labelledby="setsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="num">03</span> — 스드메 세트 (예시)</p>
+        <h2 id="setsTitle">돌잔치도 스드메처럼, 한 세트로</h2>
+        <p class="sec-lead">출장 헤메·돌스냅·돌상·의상·사회자까지. 흩어져 있던 준비를 하나의 세트로 묶고, 결제는 예약금과 잔금으로 나눠 투명하게 진행합니다.</p>
+      </div>
+
+      <div class="set-layout">
+        <div class="set-card">
+          <p class="kicker">예시 세트 · 소규모 돌잔치</p>
+          <h3>기본 스드메 세트</h3>
+          <p class="set-sub">10~20인 소규모 가족모임 기준 · 장소·식대 별도</p>
+          <ul class="set-items">
+            <li><em>01</em>출장 헤어 · 메이크업<span>아기 · 엄마</span></li>
+            <li><em>02</em>돌스냅<span>본식 스냅 보정본</span></li>
+            <li><em>03</em>생화 돌상<span>테이블 데코 포함</span></li>
+            <li><em>04</em>아기 돌복<span>의상 1벌</span></li>
+            <li><em>05</em>MC · 사회자<span>돌잡이 진행</span></li>
+          </ul>
+          <div class="set-price">
+            <span class="was">업체 정가 145만원</span>
+            <span class="now">139만원<small>~</small></span>
+            <span class="save">예시</span>
+          </div>
+          <p class="set-foot">※ 1차 시안용 참고 예시 금액입니다. 세트 구성과 단가는 제휴 업체와 조건이 확정된 뒤 실제 금액으로 교체됩니다.</p>
+        </div>
+
+        <div>
+          <h3 class="steps-title">정산은 3단계로 투명하게</h3>
+          <p class="steps-lead">돌모아는 예약금(수수료 몫)만 받고, 잔금은 각 업체에 직접 결제합니다.</p>
+          <div class="steps">
+            <div class="step">
+              <span class="step-no">01</span>
+              <div class="step-body">
+                <h4>예약금만 돌모아에</h4>
+                <p>예약이 성사되면 <b>수수료 몫에 해당하는 예약금만</b> 돌모아에 결제합니다.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-no">02</span>
+              <div class="step-body">
+                <h4>잔금은 업체에 직접</h4>
+                <p>나머지 <b>잔금은 돌모아를 거치지 않고</b> 각 업체에 직접 결제합니다.</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step-no">03</span>
+              <div class="step-body">
+                <h4>일정 확인 후 이용</h4>
+                <p>확정된 일정과 업체 정보는 한곳에서 확인하고, 서비스는 업체에서 그대로 받습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 PARTNER ============ -->
+  <section class="band" id="partner" aria-labelledby="partnerTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="num">04</span> — 사장님 전용 · 입점 안내</p>
+        <h2 id="partnerTitle">입점비 0원,<br>예약이 성사될 때만 함께합니다</h2>
+        <p class="sec-lead">경기 남부 148곳 상권 리서치를 마쳤습니다. 첫 제휴 파트너를 모시고, 초기 입점비·고정 광고비 없이 예약이 성사된 건에만 제휴 수수료가 발생합니다.</p>
+      </div>
+
+      <div class="perks">
+        <div class="perk">
+          <p class="perk-n">0<small>원</small></p>
+          <h4>초기 입점비</h4>
+          <p>입점 등록과 프로필 등록 비용이 없습니다.</p>
+        </div>
+        <div class="perk">
+          <p class="perk-n">0<small>원</small></p>
+          <h4>고정 광고비</h4>
+          <p>매달 나가는 광고비·노출비가 없습니다.</p>
+        </div>
+        <div class="perk">
+          <p class="perk-n">건당</p>
+          <h4>제휴 수수료</h4>
+          <p>예약이 성사된 건에만 발생합니다. 요율은 상담에서 협의합니다.</p>
+        </div>
+        <div class="perk">
+          <p class="perk-n">홍보</p>
+          <h4>맘카페 · 블로그 · 인스타</h4>
+          <p>지역 채널 콘텐츠로 함께 알리고 노출을 지원합니다.</p>
+        </div>
+      </div>
+
+      <ol class="proc">
+        <li><em>01</em><div><b>입점 문의</b><span>돌모아로 연락 주시면 상담 일정을 잡습니다.</span></div></li>
+        <li><em>02</em><div><b>조건 협의</b><span>수수료 요율과 상품 구성을 함께 정합니다.</span></div></li>
+        <li><em>03</em><div><b>입점 등록</b><span>프로필·사진을 등록하고 노출을 시작합니다.</span></div></li>
+      </ol>
+
+      <div class="band-cta">
+        <button class="btn primary" type="button" data-open="partner">입점 문의하기</button>
+        <span class="hint">초기 파트너 혜택 · 첫 입점 업체 우선 노출</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 CONTACT ============ -->
+  <section class="contact" id="contact" aria-labelledby="contactTitle">
+    <div class="wrap contact-inner">
+      <div>
+        <p class="eyebrow"><span class="num">05</span> — 문의</p>
+        <h2 id="contactTitle">상담과 입점 문의를<br>받고 있습니다</h2>
+        <p class="sec-lead">돌잔치를 준비 중이신 부모님, 그리고 경기 남부에서 함께할 장소·스냅·돌상·헤메·의상·MC·답례품 업체 사장님 모두 환영합니다.</p>
+      </div>
+      <div class="contact-box">
+        <p class="lb">연락처</p>
+        <p class="val">[연락처 / 카카오톡 채널 등록 예정]</p>
+        <p class="ns">1차 시안 단계라 연락처가 아직 비어 있습니다. 문의 폼은 프론트 데모로 동작하며, 정식 오픈 시 이 창에서 바로 접수됩니다.</p>
+        <button class="btn primary" type="button" data-open="parent">문의 폼 열기</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <div>
+        <div class="foot-brand"><span class="brand-name">돌모아<span class="brand-dot">.</span></span></div>
+        <p class="foot-tag">경기 남부 돌잔치 매칭 플랫폼 · 준비 중</p>
+      </div>
+      <p class="foot-note">본 페이지는 <b>돌모아 1차 웹페이지 시안</b>입니다. 실제 서비스 오픈 전이며, 표시된 장소·금액·연락처는 확정 후 업데이트됩니다. 장소 정보는 2026-12-30 기준 카카오맵·구글맵·공개 후기로 확인한 리서치 결과입니다.</p>
+    </div>
+    <p class="foot-copy">© 2026 돌모아 · 1차 시안</p>
+  </div>
+</footer>
+
+<!-- ============ MODAL ============ -->
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-x" type="button" aria-label="닫기" data-close>×</button>
+    <p class="eyebrow">돌모아 문의</p>
+    <h3 id="modalTitle">무엇을 도와드릴까요?</h3>
+    <div class="seg" role="tablist" aria-label="문의 구분">
+      <button class="seg-btn active" type="button" role="tab" aria-selected="true" data-kind="parent">돌잔치 상담</button>
+      <button class="seg-btn" type="button" role="tab" aria-selected="false" data-kind="partner">제휴 입점 문의</button>
+    </div>
+
+    <form id="inquiryForm" novalidate>
+      <div class="field-grid">
+        <label>성함 <input name="name" type="text" placeholder="홍길동" autocomplete="name"></label>
+        <label>연락처 <input name="phone" type="tel" placeholder="010-0000-0000" autocomplete="tel"></label>
+      </div>
+      <div class="field-grid" data-for="parent">
+        <label>지역 <select name="area">
+          <option>동탄·화성</option><option>수원·광교</option><option>용인</option><option>인접(오산·성남)</option><option>아직 미정</option>
+        </select></label>
+        <label>예상 규모 <select name="size">
+          <option>소규모 (10~20인)</option><option>중간급 (20~50인)</option><option>호텔·대형 (50인+)</option><option>아직 미정</option>
+        </select></label>
+      </div>
+      <div class="field-grid" data-for="partner" hidden>
+        <label>업체명 <input name="company" type="text" placeholder="업체명"></label>
+        <label>업종 <select name="cat">
+          <option>장소 (홀·뷔페·호텔·룸식당)</option><option>돌스냅 · 영상</option><option>아이폰 스냅</option><option>헤어 · 메이크업</option><option>돌상 · 테이블 데코</option><option>의상</option><option>MC · 사회자</option><option>답례품 · 떡·케이크</option>
+        </select></label>
+      </div>
+      <label>문의 내용 <textarea name="msg" rows="3" placeholder="예: 3월 중순 15인 규모로 준비 중입니다. / 입점 조건이 궁금합니다."></textarea></label>
+      <p class="form-note">※ 데모 폼입니다. 실제 접수는 아직 연결되지 않았습니다. 연락처 : [연락처/카톡 채널 등록 예정]</p>
+      <button class="btn primary wide" type="submit">문의 남기기</button>
+    </form>
+
+    <div class="done" id="doneBox" hidden>
+      <div class="done-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h4>데모 화면입니다</h4>
+      <p id="doneMsg">실제 문의는 아직 접수되지 않았습니다. 정식 오픈 시 이 화면에서 바로 접수되며, 현재 연락처는 [연락처/카톡 채널 등록 예정]입니다.</p>
+      <button class="btn ghost" type="button" data-close>닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* --- 규모 필터 --- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".filter"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".venue-card"));
+  var countEl = document.getElementById("venueCount");
+
+  function applyFilter(f) {
+    var n = 0;
+    cards.forEach(function (c) {
+      var show = (f === "all") || (c.getAttribute("data-tier") === f);
+      if (show) { c.removeAttribute("hidden"); n++; } else { c.setAttribute("hidden", ""); }
+    });
+    if (countEl) countEl.textContent = n + "곳";
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      tabs.forEach(function (x) {
+        var on = (x === t);
+        x.classList.toggle("active", on);
+        x.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      applyFilter(t.getAttribute("data-filter"));
+    });
+  });
+
+  /* --- 문의 모달 --- */
+  var modal = document.getElementById("modal");
+  var form = document.getElementById("inquiryForm");
+  var doneBox = document.getElementById("doneBox");
+  var doneMsg = document.getElementById("doneMsg");
+  var segBtns = Array.prototype.slice.call(document.querySelectorAll(".seg-btn"));
+  var kind = "parent";
+  var lastFocus = null;
+
+  function setKind(k) {
+    kind = k;
+    segBtns.forEach(function (b) {
+      var on = (b.getAttribute("data-kind") === k);
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    Array.prototype.forEach.call(form.querySelectorAll("[data-for]"), function (el) {
+      if (el.getAttribute("data-for") === k) el.removeAttribute("hidden"); else el.setAttribute("hidden", "");
+    });
+  }
+
+  function showForm() {
+    form.removeAttribute("hidden");
+    doneBox.setAttribute("hidden", "");
+    modal.querySelector(".seg").removeAttribute("hidden");
+  }
+
+  function openModal(k) {
+    lastFocus = document.activeElement;
+    setKind(k === "partner" ? "partner" : "parent");
+    showForm();
+    modal.removeAttribute("hidden");
+    document.body.classList.add("no-scroll");
+    var first = modal.querySelector('input[name="name"]');
+    if (first) setTimeout(function () { first.focus(); }, 40);
+  }
+
+  function closeModal() {
+    modal.setAttribute("hidden", "");
+    document.body.classList.remove("no-scroll");
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-open]"), function (b) {
+    b.addEventListener("click", function () { openModal(b.getAttribute("data-open")); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-close]"), function (b) {
+    b.addEventListener("click", closeModal);
+  });
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !modal.hasAttribute("hidden")) closeModal();
+  });
+  segBtns.forEach(function (b) {
+    b.addEventListener("click", function () { setKind(b.getAttribute("data-kind")); });
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var nameInput = form.querySelector('input[name="name"]');
+    var name = (nameInput && nameInput.value || "").trim();
+    var label = (kind === "partner") ? "제휴 입점 문의" : "돌잔치 상담";
+    var who = name ? name + "님의 " : "";
+    doneMsg.textContent = who + label + " 내용은 이 1차 시안에서는 실제로 전송되지 않았습니다(데모). 정식 오픈 시 이 화면에서 바로 접수되며, 현재 연락처는 [연락처/카톡 채널 등록 예정]입니다.";
+    form.setAttribute("hidden", "");
+    modal.querySelector(".seg").setAttribute("hidden", "");
+    doneBox.removeAttribute("hidden");
+  });
+})();
+</script>
+</body>
+</html>
