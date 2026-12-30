@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>돌모아 — 경기 남부 돌잔치, 10초 예상 예산 계산기</title>
-<meta name="description" content="돌모아 — 동탄·화성·수원·광교·용인 돌잔치, 동네·인원·등급만 누르면 10초 만에 예상 예산을 알려 드려요. 장소부터 돌스냅·돌상·헤메·의상·사회자까지 한 번에 묶어 비교·매칭하는 경기 남부 돌잔치 플랫폼">
+<title>돌모아 — 내가 정한 예산을 넘지 않는 경기 남부 돌잔치</title>
+<meta name="description" content="돌모아 — 동탄·화성·수원·광교·용인 돌잔치, 항목별 예산 상한선(○○만 원 이내)만 누르면 넘지 않을 총 예산을 10초 만에 알려 드려요. 내가 정한 예산 안에서 같은 급 업체만 딱 맞춰 매칭하는 경기 남부 돌잔치 플랫폼">
 <style>
   @font-face { font-family: "Gowun Batang"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/GowunBatang-Regular.ttf") format("truetype"); }
   @font-face { font-family: "Gowun Batang"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/GowunBatang-Bold.ttf") format("truetype"); }
@@ -84,6 +84,7 @@
   .sec-head { max-width: 720px; margin-bottom: 40px; }
   .sec-head h2 { font-size: clamp(26px, 3.1vw, 36px); line-height: 1.36; letter-spacing: -0.03em; }
   .sec-lead { margin-top: 16px; color: var(--muted); font-size: 15.5px; line-height: 1.75; }
+  .sec-lead b { color: var(--rose-deep); font-weight: 600; }
 
   /* ---------- Hero ---------- */
   .hero { padding: 76px 0 0; position: relative; }
@@ -302,28 +303,15 @@
   .chip:hover { border-color: var(--line-strong); }
   .chip[aria-pressed="true"] { background: var(--rose-soft); border-color: var(--rose); color: var(--rose-deep); font-weight: 700; }
 
-  .tier-opts, .opt-list { display: grid; gap: 8px; }
-  .opt-list { grid-template-columns: 1fr 1fr; }
-  .opt {
-    position: relative; display: flex; align-items: center; gap: 10px; min-width: 0; cursor: pointer;
-    padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff;
-    transition: border-color .15s ease, background-color .15s ease;
-  }
-  .opt:hover { border-color: var(--line-strong); }
-  .opt input { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; padding: 0; }
-  .opt-mark { position: relative; flex: 0 0 auto; width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--line-strong); background: #fff; transition: all .15s ease; }
-  .opt-mark.round { border-radius: 50%; }
-  .opt input:checked + .opt-mark { border-color: var(--rose-deep); background: var(--rose-deep); }
-  .opt input:checked + .opt-mark::after { content: ""; position: absolute; left: 6px; top: 2.5px; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-  .opt input:checked + .opt-mark.round::after { left: 50%; top: 50%; width: 8px; height: 8px; border: 0; border-radius: 50%; background: #fff; transform: translate(-50%, -50%); }
-  .opt input:focus-visible + .opt-mark { outline: 2px solid var(--rose); outline-offset: 2px; }
-  .opt:has(input:checked) { border-color: var(--rose); background: var(--rose-soft); }
-  .opt-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
-  .opt-text b { font-size: 13.5px; font-weight: 600; color: var(--ink-2); letter-spacing: -0.01em; }
-  .opt-text b em { font-style: normal; font-weight: 500; color: var(--muted); font-size: 12px; margin-left: 4px; }
-  .opt-text small { margin-top: 2px; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
-  .opt:has(input:checked) .opt-text b { color: var(--rose-deep); }
-  .opt.wide { grid-column: 1 / -1; }
+  /* v3 상한선 계산기 — 항목별 `○○만 원 이내` 칩 */
+  .cap-chips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+  .cap-chips .chip { flex: 1 1 0; min-width: 0; height: 38px; padding: 0 6px; border-radius: 11px; font-size: 12.5px; }
+  .cap-chips .chip[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--rose); }
+  .cap-list { display: grid; gap: 8px; }
+  .cap-row { display: grid; grid-template-columns: 112px 1fr; align-items: center; gap: 10px; padding: 7px 0; }
+  .cap-row + .cap-row { border-top: 1px dashed var(--line); }
+  .cap-name { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 13px; font-weight: 600; color: var(--ink-2); letter-spacing: -0.01em; line-height: 1.35; }
+  .cap-req { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 999px; background: var(--rose-soft); color: var(--rose-deep); font-size: 10.5px; font-weight: 700; letter-spacing: 0; }
 
   .calc-result {
     position: sticky; top: calc(var(--nav-h) + 18px);
@@ -332,11 +320,12 @@
     box-shadow: var(--shadow);
   }
   .cr-kicker { font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; color: var(--rose-deep); }
-  .cr-range { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin-top: 8px; font-family: var(--serif); color: var(--ink); }
-  .cr-range strong { font-size: clamp(38px, 4.4vw, 52px); font-weight: 700; line-height: 1.05; letter-spacing: -0.04em; }
-  .cr-range .cr-tilde { font-size: 26px; color: var(--rose); font-weight: 400; }
-  .cr-range .cr-unit { font-size: 15px; font-weight: 700; color: var(--rose-deep); }
-  .cr-cond { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+  .cr-range { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; margin-top: 8px; font-family: var(--serif); color: var(--ink); }
+  .cr-range .cr-pre { font-size: 21px; font-weight: 700; color: var(--rose-deep); letter-spacing: -0.03em; }
+  .cr-range strong { font-size: clamp(40px, 4.8vw, 56px); font-weight: 700; line-height: 1.05; letter-spacing: -0.04em; }
+  .cr-range .cr-unit { font-size: 17px; font-weight: 700; color: var(--rose-deep); letter-spacing: -0.02em; }
+  .cr-sub { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--ink-2); line-height: 1.55; letter-spacing: -0.01em; }
+  .cr-cond { margin-top: 5px; font-size: 12.5px; color: var(--muted); }
   .cr-badge-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
   .cr-badge-lb { font-size: 11.5px; font-weight: 600; color: var(--muted); }
   .cr-badge { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; background: var(--rose-deep); color: #fff; font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; }
@@ -375,6 +364,8 @@
   .qs-list > div { display: flex; align-items: baseline; gap: 10px; }
   .qs-list dt { flex: 0 0 62px; font-size: 12px; font-weight: 600; color: var(--muted); }
   .qs-list dd { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.55; min-width: 0; }
+  .qs-opt { display: inline-block; }
+  .qs-sep { color: var(--faint); }
   .qs-list .qs-total { margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--line-strong); }
   .qs-list .qs-total dt { color: var(--rose-deep); }
   .qs-list .qs-total dd { font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--rose-deep); letter-spacing: -0.02em; }
@@ -420,9 +411,11 @@
     .field-grid { grid-template-columns: 1fr; }
     .set-card { padding: 24px 20px 22px; }
     .calc-panel, .calc-result { padding: 22px 18px 20px; }
-    .opt-list { grid-template-columns: 1fr; }
     .chips.cols-6 { grid-template-columns: repeat(3, 1fr); }
-    .cr-range strong { font-size: 40px; }
+    .cap-row { grid-template-columns: 1fr; gap: 6px; padding: 8px 0; }
+    .cap-row + .cap-row { border-top: 1px dashed var(--line); }
+    .cap-chips .chip { height: 36px; padding: 0 4px; font-size: 12px; }
+    .cr-range strong { font-size: 44px; }
     .filter.pf { flex: 1 1 calc(50% - 4px); }
   }
   @media (max-width: 600px) {
@@ -463,13 +456,13 @@
   <section class="hero" aria-label="돌모아 소개">
     <div class="wrap hero-inner">
       <p class="eyebrow">돌잔치판 스드메 · 경기 남부 (동탄 · 화성 · 수원 · 광교 · 용인)</p>
-      <h1>동탄·수원·광교·용인 돌잔치,<br class="pc-br"><em>손품 없이 한 번에</em></h1>
-      <p class="lead">장소부터 돌스냅 · 출장 헤어메이크업 · 돌상 · 의상 · 사회자까지.<br>흩어져 있던 돌잔치 준비를 돌모아가 한 번에 묶어 비교하고 연결합니다.</p>
+      <h1>내가 정한 예산 안에서,<br class="pc-br"> <em>손품 없이 한 번에</em></h1>
+      <p class="lead">동탄·화성·수원·광교·용인 돌잔치. 내가 생각한 예산을 넘지 않게,<br class="pc-br">장소부터 돌스냅 · 출장 헤어메이크업 · 돌상 · 의상 · 사회자까지 한 번에 묶어 비교하고 연결합니다.</p>
       <div class="cta-row">
         <a class="btn primary" href="#calculator">10초 예상 예산 계산하기</a>
         <button class="btn ghost" type="button" data-open="partner">제휴 입점 문의</button>
       </div>
-      <p class="hero-note">정식 오픈 준비 중입니다 · 장소 제휴는 아직 협의 전이며, 아래 소개된 장소는 리서치 완료 목록입니다. 예상 예산은 2026년 공개 시세 기준 참고 범위예요.</p>
+      <p class="hero-note">정식 오픈 준비 중입니다 · 장소 제휴는 아직 협의 전이며, 아래 소개된 장소는 리서치 완료 목록입니다. 예산은 2026년 공개 시세 기준 넘지 않을 상한선이에요.</p>
     </div>
     <div class="wrap">
       <div class="stats" role="list">
@@ -503,8 +496,8 @@
     <div class="wrap">
       <div class="sec-head calc-head">
         <p class="eyebrow"><span class="num">01</span> — 10초 계산기</p>
-        <h2 id="calcTitle">10초 돌잔치 예상 예산 계산기</h2>
-        <p class="sec-lead">동네 · 인원 · 장소 등급 · 필요한 옵션만 누르면 2026년 공개 시세 기준 예상 예산 범위를 바로 보여 드려요. 돌잔치 준비는 예산 감부터, 10초면 충분합니다.</p>
+        <h2 id="calcTitle">내가 정한 예산, 넘지 않는 돌잔치</h2>
+        <p class="sec-lead">식대부터 스냅·돌상까지 <b>○○만 원 이내</b>로 먼저 정하세요. 고르신 예산 안에서, 같은 급 업체만 딱 맞춰 매칭해 드려요.</p>
       </div>
 
       <div class="calc-grid" id="calc">
@@ -533,58 +526,99 @@
             </div>
           </div>
 
-          <!-- 03 등급 -->
+          <!-- 03 1인 식대 상한 -->
           <div class="calc-step">
-            <div class="cs-head"><span class="cs-no">03</span><h3>장소 등급을 골라 주세요</h3></div>
-            <div class="tier-opts" role="radiogroup" aria-label="장소 등급" id="tierOpts">
-              <label class="opt">
-                <input type="radio" name="calcTier" value="basic">
-                <span class="opt-mark round" aria-hidden="true"></span>
-                <span class="opt-text"><b>실속형 <em>룸식당 · 소규모</em></b><small>1인 식대 5~7만 원</small></span>
-              </label>
-              <label class="opt">
-                <input type="radio" name="calcTier" value="standard" checked>
-                <span class="opt-mark round" aria-hidden="true"></span>
-                <span class="opt-text"><b>스탠다드 <em>파티하우스 · 단독홀</em></b><small>1인 식대 5.5~8만 원</small></span>
-              </label>
-              <label class="opt">
-                <input type="radio" name="calcTier" value="premium">
-                <span class="opt-mark round" aria-hidden="true"></span>
-                <span class="opt-text"><b>프리미엄 <em>호텔 · 한옥 대관</em></b><small>1인 식대 8~12만 원</small></span>
-              </label>
+            <div class="cs-head"><span class="cs-no">03</span><h3>1인 식대, 얼마 이내로 생각하세요?</h3><span class="cs-hint">필수</span></div>
+            <div class="cap-chips" role="group" aria-label="1인 식대 상한선" id="foodChips">
+              <button class="chip" type="button" data-food="5" aria-pressed="false">5만 이내</button>
+              <button class="chip" type="button" data-food="7" aria-pressed="true">7만 이내</button>
+              <button class="chip" type="button" data-food="10" aria-pressed="false">10만 이내</button>
+              <button class="chip" type="button" data-food="12" aria-pressed="false">12만 이내</button>
             </div>
+            <p class="cs-note" id="foodNote">20명 × 7만 = 140만 원 이내</p>
           </div>
 
-          <!-- 04 옵션 -->
+          <!-- 04 항목별 상한선 -->
           <div class="calc-step">
-            <div class="cs-head"><span class="cs-no">04</span><h3>필요한 옵션만 골라 주세요</h3><span class="cs-hint">복수 선택</span></div>
-            <div class="opt-list" id="optList">
-              <label class="opt"><input type="checkbox" data-opt="dolsang" checked><span class="opt-mark" aria-hidden="true"></span><span class="opt-text"><b>출장 돌상·데코</b><small>20~40만 원</small></span></label>
-              <label class="opt"><input type="checkbox" data-opt="snap" checked><span class="opt-mark" aria-hidden="true"></span><span class="opt-text"><b>돌스냅 (사진)</b><small>25~60만 원</small></span></label>
-              <label class="opt"><input type="checkbox" data-opt="iphone"><span class="opt-mark" aria-hidden="true"></span><span class="opt-text"><b>아이폰 스냅</b><small>15~25만 원</small></span></label>
-              <label class="opt"><input type="checkbox" data-opt="hair"><span class="opt-mark" aria-hidden="true"></span><span class="opt-text"><b>헤어·메이크업</b><small>15~23만 원</small></span></label>
-              <label class="opt"><input type="checkbox" data-opt="outfit"><span class="opt-mark" aria-hidden="true"></span><span class="opt-text"><b>가족 의상·한복</b><small>20~40만 원</small></span></label>
-              <label class="opt"><input type="checkbox" data-opt="mc"><span class="opt-mark" aria-hidden="true"></span><span class="opt-text"><b>MC·사회자</b><small>15~25만 원</small></span></label>
-              <label class="opt wide"><input type="checkbox" data-opt="gift"><span class="opt-mark" aria-hidden="true"></span><span class="opt-text"><b>답례품·케이크</b><small id="giftHint">인원 × 5천~1만 + 케이크 7~15만 · 20명 기준 17~35만 원</small></span></label>
+            <div class="cs-head"><span class="cs-no">04</span><h3>항목별 상한선을 골라 주세요</h3><span class="cs-hint">하나씩 선택</span></div>
+            <div class="cap-list" id="capList">
+              <div class="cap-row" role="group" aria-label="돌스냅 (사진) 상한선">
+                <div class="cap-name">돌스냅 (사진)</div>
+                <div class="cap-chips" data-item="snap">
+                  <button class="chip" type="button" data-cap="0" aria-pressed="false">안 함</button>
+                  <button class="chip" type="button" data-cap="40" aria-pressed="true">40만 이내</button>
+                  <button class="chip" type="button" data-cap="60" aria-pressed="false">60만 이내</button>
+                  <button class="chip" type="button" data-cap="80" aria-pressed="false">80만 이내</button>
+                </div>
+              </div>
+              <div class="cap-row" role="group" aria-label="아이폰 스냅 상한선">
+                <div class="cap-name">아이폰 스냅</div>
+                <div class="cap-chips" data-item="iphone">
+                  <button class="chip" type="button" data-cap="0" aria-pressed="true">안 함</button>
+                  <button class="chip" type="button" data-cap="20" aria-pressed="false">20만 이내</button>
+                  <button class="chip" type="button" data-cap="30" aria-pressed="false">30만 이내</button>
+                </div>
+              </div>
+              <div class="cap-row" role="group" aria-label="출장 돌상·데코 상한선">
+                <div class="cap-name">출장 돌상·데코</div>
+                <div class="cap-chips" data-item="dolsang">
+                  <button class="chip" type="button" data-cap="0" aria-pressed="false">안 함</button>
+                  <button class="chip" type="button" data-cap="30" aria-pressed="true">30만 이내</button>
+                  <button class="chip" type="button" data-cap="50" aria-pressed="false">50만 이내</button>
+                </div>
+              </div>
+              <div class="cap-row" role="group" aria-label="헤어·메이크업 상한선">
+                <div class="cap-name">헤어·메이크업</div>
+                <div class="cap-chips" data-item="hair">
+                  <button class="chip" type="button" data-cap="0" aria-pressed="true">안 함</button>
+                  <button class="chip" type="button" data-cap="20" aria-pressed="false">20만 이내</button>
+                  <button class="chip" type="button" data-cap="30" aria-pressed="false">30만 이내</button>
+                </div>
+              </div>
+              <div class="cap-row" role="group" aria-label="가족 의상·한복 상한선">
+                <div class="cap-name">가족 의상·한복</div>
+                <div class="cap-chips" data-item="outfit">
+                  <button class="chip" type="button" data-cap="0" aria-pressed="true">안 함</button>
+                  <button class="chip" type="button" data-cap="30" aria-pressed="false">30만 이내</button>
+                  <button class="chip" type="button" data-cap="50" aria-pressed="false">50만 이내</button>
+                </div>
+              </div>
+              <div class="cap-row" role="group" aria-label="MC·사회자 상한선">
+                <div class="cap-name">MC·사회자</div>
+                <div class="cap-chips" data-item="mc">
+                  <button class="chip" type="button" data-cap="0" aria-pressed="true">안 함</button>
+                  <button class="chip" type="button" data-cap="20" aria-pressed="false">20만 이내</button>
+                  <button class="chip" type="button" data-cap="30" aria-pressed="false">30만 이내</button>
+                </div>
+              </div>
+              <div class="cap-row" role="group" aria-label="답례품·케이크 상한선">
+                <div class="cap-name">답례품·케이크</div>
+                <div class="cap-chips" data-item="gift">
+                  <button class="chip" type="button" data-cap="0" aria-pressed="true">안 함</button>
+                  <button class="chip" type="button" data-cap="20" aria-pressed="false">20만 이내</button>
+                  <button class="chip" type="button" data-cap="35" aria-pressed="false">35만 이내</button>
+                  <button class="chip" type="button" data-cap="50" aria-pressed="false">50만 이내</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
         <aside class="calc-result" aria-live="polite" aria-label="예상 예산 결과">
-          <p class="cr-kicker">예상 총 예산</p>
-          <p class="cr-range"><strong id="calcMin">155</strong><span class="cr-tilde">~</span><strong id="calcMax">260</strong><span class="cr-unit">만 원</span></p>
-          <p class="cr-cond" id="calcCond">동탄·화성 · 20명 · 스탠다드</p>
+          <p class="cr-kicker">넘지 않을 총 예산 상한</p>
+          <p class="cr-range"><span class="cr-pre">총</span><strong id="calcTotal">210</strong><span class="cr-unit">만 원 이내</span></p>
+          <p class="cr-sub" id="calcSub">식대 140만 + 스냅 40만 + 돌상 30만</p>
+          <p class="cr-cond" id="calcCond">동탄·화성 · 20명 · 1인 식대 7만 원 이내</p>
           <div class="cr-badge-row">
             <span class="cr-badge-lb">추천 구간</span>
-            <span class="cr-badge" id="calcBadge">스탠다드 250~400만 원대</span>
+            <span class="cr-badge" id="calcBadge">스탠다드 · 201~350만 원대</span>
           </div>
           <ul class="cr-break" id="calcBreak">
-            <li><div class="cb-top"><span class="cb-l">식대 <small>20명 × 5.5~8만</small></span><span class="cb-v">110~160만</span></div><div class="cb-track"><i style="width:62%"></i></div></li>
-            <li><div class="cb-top"><span class="cb-l">돌상·데코</span><span class="cb-v">20~40만</span></div><div class="cb-track"><i style="width:15%"></i></div></li>
-            <li><div class="cb-top"><span class="cb-l">스냅</span><span class="cb-v">25~60만</span></div><div class="cb-track"><i style="width:23%"></i></div></li>
-            <li class="none"><div class="cb-top"><span class="cb-l">추가 옵션</span><span class="cb-v">미선택</span></div><div class="cb-track"><i style="width:0%"></i></div></li>
+            <li><div class="cb-top"><span class="cb-l">식대 <small>(7만 × 20명)</small></span><span class="cb-v">140만 원</span></div><div class="cb-track"><i style="width:67%"></i></div></li>
+            <li><div class="cb-top"><span class="cb-l">돌스냅 (사진)</span><span class="cb-v">40만 원</span></div><div class="cb-track"><i style="width:19%"></i></div></li>
+            <li><div class="cb-top"><span class="cb-l">출장 돌상·데코</span><span class="cb-v">30만 원</span></div><div class="cb-track"><i style="width:14%"></i></div></li>
           </ul>
-          <p class="cr-note">2026년 공개 시세 기준 참고 범위예요. 특정 업체 정가가 아니며, 확정 견적 요청 시 실제 조건에 맞춰 안내해 드려요.</p>
+          <p class="cr-note">전부 '넘지 않을 상한선' 기준이라 실제 견적은 보통 더 줄어요. 같은 급(예산대) 안에서만 업체를 매칭해 드려요.</p>
           <button class="btn primary wide cr-cta" type="button" id="calcQuoteBtn">이 조건으로 확정 견적 받기</button>
         </aside>
       </div>
@@ -1080,7 +1114,7 @@
         <div class="foot-brand"><span class="brand-name">돌모아<span class="brand-dot">.</span></span></div>
         <p class="foot-tag">경기 남부 돌잔치 매칭 플랫폼 · 준비 중</p>
       </div>
-      <p class="foot-note">본 페이지는 <b>돌모아 웹페이지 (v2)</b>입니다. 실제 서비스 오픈 전이며, 표시된 장소·금액·연락처는 확정 후 업데이트됩니다. 장소 정보는 2026-12-30 기준 카카오맵·구글맵·공개 후기로 확인한 리서치 결과이고, 예상 예산은 2026년 공개 시세 기준 참고 범위입니다.</p>
+      <p class="foot-note">본 페이지는 <b>돌모아 웹페이지 (v3)</b>입니다. 실제 서비스 오픈 전이며, 표시된 장소·금액·연락처는 확정 후 업데이트됩니다. 장소 정보는 2026-12-30 기준 카카오맵·구글맵·공개 후기로 확인한 리서치 결과이고, 예산은 2026년 공개 시세 기준 넘지 않을 상한선 금액입니다.</p>
     </div>
     <p class="foot-copy">© 2026 돌모아</p>
   </div>
@@ -1102,9 +1136,9 @@
       <dl class="qs-list">
         <div><dt>동네</dt><dd id="qsArea">—</dd></div>
         <div><dt>인원</dt><dd id="qsPeople">—</dd></div>
-        <div><dt>장소 등급</dt><dd id="qsTier">—</dd></div>
+        <div><dt>1인 식대</dt><dd id="qsFood">—</dd></div>
         <div><dt>옵션</dt><dd id="qsOpts">—</dd></div>
-        <div class="qs-total"><dt>예상 범위</dt><dd id="qsRange">—</dd></div>
+        <div class="qs-total"><dt>총 예상</dt><dd id="qsTotal">—</dd></div>
       </dl>
     </div>
 
@@ -1170,104 +1204,91 @@
     });
   });
 
-  /* --- 10초 예산 계산기 --- */
-  var CALC_FOOD = {
-    basic:    { label: "실속형",   desc: "룸식당 · 소규모",     min: 5,   max: 7 },
-    standard: { label: "스탠다드", desc: "파티하우스 · 단독홀", min: 5.5, max: 8 },
-    premium:  { label: "프리미엄", desc: "호텔 · 한옥 대관",   min: 8,   max: 12 }
-  };
-  var CALC_OPTS = {
-    dolsang: { name: "출장 돌상·데코", min: 20, max: 40, group: "dolsang" },
-    snap:    { name: "돌스냅(사진)",   min: 25, max: 60, group: "snap" },
-    iphone:  { name: "아이폰 스냅",   min: 15, max: 25, group: "snap" },
-    hair:    { name: "헤어·메이크업", min: 15, max: 23, group: "extra" },
-    outfit:  { name: "가족 의상·한복", min: 20, max: 40, group: "extra" },
-    mc:      { name: "MC·사회자",     min: 15, max: 25, group: "extra" },
-    gift:    { name: "답례품·케이크", min: null, max: null, group: "extra" }
-  };
+  /* --- 10초 예산 계산기 (v3 · ○○만 원 이내 상한선) --- */
   var AREA_NOTES = {
     "동탄·화성": "파티하우스·단독홀과 룸식당이 고르게 있어요 · 리서치 31곳",
     "수원·광교": "호텔·컨벤션과 룸식당 선택지가 가장 넓어요 · 리서치 43곳",
     "용인": "한옥 대관·스튜디오형이 많아 프리미엄 선택지가 넓어요 · 리서치 45곳"
   };
+  var ITEM_ORDER = ["snap", "iphone", "dolsang", "hair", "outfit", "mc", "gift"];
+  var ITEM_META = {
+    snap:    { name: "돌스냅 (사진)", short: "스냅" },
+    iphone:  { name: "아이폰 스냅",   short: "아이폰" },
+    dolsang: { name: "출장 돌상·데코", short: "돌상" },
+    hair:    { name: "헤어·메이크업", short: "헤메" },
+    outfit:  { name: "가족 의상·한복", short: "의상" },
+    mc:      { name: "MC·사회자",     short: "MC" },
+    gift:    { name: "답례품·케이크", short: "답례품" }
+  };
 
-  var calcState = { area: "동탄·화성", people: 20, tier: "standard" };
+  var calcState = { area: "동탄·화성", people: 20, food: 7, caps: {} };
+  var capGroups = Array.prototype.slice.call(document.querySelectorAll("#capList .cap-chips"));
+  capGroups.forEach(function (g) {
+    var item = g.getAttribute("data-item");
+    var on = g.querySelector('.chip[aria-pressed="true"]');
+    calcState.caps[item] = on ? parseInt(on.getAttribute("data-cap"), 10) : 0;
+  });
   var areaChips = Array.prototype.slice.call(document.querySelectorAll("#areaChips .chip"));
   var peopleChips = Array.prototype.slice.call(document.querySelectorAll("#peopleChips .chip"));
-  var tierInputs = Array.prototype.slice.call(document.querySelectorAll('input[name="calcTier"]'));
-  var optInputs = Array.prototype.slice.call(document.querySelectorAll("#optList input[data-opt]"));
-  var calcMinEl = document.getElementById("calcMin");
-  var calcMaxEl = document.getElementById("calcMax");
+  var foodChips = Array.prototype.slice.call(document.querySelectorAll("#foodChips .chip"));
+  var foodOn = document.querySelector('#foodChips .chip[aria-pressed="true"]');
+  if (foodOn) calcState.food = parseInt(foodOn.getAttribute("data-food"), 10);
+
+  var calcTotalEl = document.getElementById("calcTotal");
+  var calcSubEl = document.getElementById("calcSub");
   var calcCondEl = document.getElementById("calcCond");
   var calcBadgeEl = document.getElementById("calcBadge");
   var calcBreakEl = document.getElementById("calcBreak");
   var areaNoteEl = document.getElementById("areaNote");
-  var giftHintEl = document.getElementById("giftHint");
+  var foodNoteEl = document.getElementById("foodNote");
   var calcQuoteBtn = document.getElementById("calcQuoteBtn");
   var lastCalc = null;
 
-  function giftRange(people) {
-    return { mn: people * 0.5 + 7, mx: people * 1 + 15 };
-  }
-
-  function bandOf(mid) {
-    if (mid >= 500) return "프리미엄 500만 원대+";
-    if (mid >= 350) return "풀 구성 350~550만 원대";
-    if (mid >= 200) return "스탠다드 250~400만 원대";
-    return "실속형 100~200만 원대";
+  function bandOf(total) {
+    if (total >= 500) return { label: "프리미엄", range: "500만 원+" };
+    if (total > 350) return { label: "풀 구성", range: "351~500만 원대" };
+    if (total > 200) return { label: "스탠다드", range: "201~350만 원대" };
+    return { label: "실속형", range: "200만 원 이내" };
   }
 
   function computeCalc() {
     var people = calcState.people;
-    var food = CALC_FOOD[calcState.tier];
-    var fMin = people * food.min, fMax = people * food.max;
-    var groups = {
-      dolsang: { mn: 0, mx: 0, names: [] },
-      snap: { mn: 0, mx: 0, names: [] },
-      extra: { mn: 0, mx: 0, names: [] }
-    };
-    optInputs.forEach(function (inp) {
-      if (!inp.checked) return;
-      var key = inp.getAttribute("data-opt");
-      var o = CALC_OPTS[key];
-      var r = (key === "gift") ? giftRange(people) : { mn: o.min, mx: o.max };
-      var g = groups[o.group];
-      g.mn += r.mn; g.mx += r.mx; g.names.push(o.name);
+    var food = calcState.food;
+    var foodTotal = food * people;
+    var items = [];
+    ITEM_ORDER.forEach(function (key) {
+      var cap = calcState.caps[key] || 0;
+      if (cap > 0) {
+        items.push({ key: key, name: ITEM_META[key].name, short: ITEM_META[key].short, cap: cap });
+      }
     });
-    var totalMin = fMin + groups.dolsang.mn + groups.snap.mn + groups.extra.mn;
-    var totalMax = fMax + groups.dolsang.mx + groups.snap.mx + groups.extra.mx;
+    var total = foodTotal;
+    items.forEach(function (it) { total += it.cap; });
     return {
-      area: calcState.area, people: people, tierKey: calcState.tier, food: food,
-      fMin: fMin, fMax: fMax, groups: groups, totalMin: totalMin, totalMax: totalMax,
-      badge: bandOf((totalMin + totalMax) / 2),
-      optNames: [].concat(groups.dolsang.names, groups.snap.names, groups.extra.names)
+      area: calcState.area, people: people, food: food, foodTotal: foodTotal,
+      items: items, total: total, band: bandOf(total)
     };
   }
 
   function renderCalc() {
-    if (!calcMinEl) return;
+    if (!calcTotalEl) return;
     var r = computeCalc();
     lastCalc = r;
-    calcMinEl.textContent = Math.round(r.totalMin);
-    calcMaxEl.textContent = Math.round(r.totalMax);
-    calcCondEl.textContent = r.area + " · " + r.people + "명 · " + r.food.label;
-    calcBadgeEl.textContent = r.badge;
+    calcTotalEl.textContent = r.total;
+    var parts = ["식대 " + r.foodTotal + "만"];
+    r.items.forEach(function (it) { parts.push(it.short + " " + it.cap + "만"); });
+    calcSubEl.textContent = parts.join(" + ");
+    calcCondEl.textContent = r.area + " · " + r.people + "명 · 1인 식대 " + r.food + "만 원 이내";
+    calcBadgeEl.textContent = r.band.label + " · " + r.band.range;
     if (areaNoteEl) areaNoteEl.textContent = AREA_NOTES[r.area] || "";
-    var gr = giftRange(r.people);
-    if (giftHintEl) giftHintEl.textContent = "인원 × 5천~1만 + 케이크 7~15만 · " + r.people + "명 기준 " + Math.round(gr.mn) + "~" + Math.round(gr.mx) + "만 원";
+    if (foodNoteEl) foodNoteEl.textContent = r.people + "명 × " + r.food + "만 = " + r.foodTotal + "만 원 이내";
 
-    var rows = [
-      { label: "식대", sub: r.people + "명 × " + r.food.min + "~" + r.food.max + "만", mn: r.fMin, mx: r.fMax, names: [] },
-      { label: "돌상·데코", sub: "", mn: r.groups.dolsang.mn, mx: r.groups.dolsang.mx, names: r.groups.dolsang.names },
-      { label: "스냅", sub: "", mn: r.groups.snap.mn, mx: r.groups.snap.mx, names: r.groups.snap.names },
-      { label: "추가 옵션", sub: "", mn: r.groups.extra.mn, mx: r.groups.extra.mx, names: r.groups.extra.names }
-    ];
+    var rows = [{ label: "식대", sub: "(" + r.food + "만 × " + r.people + "명)", amt: r.foodTotal }];
+    r.items.forEach(function (it) { rows.push({ label: it.name, sub: "", amt: it.cap }); });
     calcBreakEl.innerHTML = rows.map(function (row) {
-      var none = row.mx <= 0;
-      var pct = none ? 0 : Math.max(4, Math.round(row.mx / r.totalMax * 100));
-      var sub = row.sub ? "<small>" + row.sub + "</small>" : (row.names.length ? "<small>" + row.names.join(" · ") + "</small>" : "");
-      var val = none ? "미선택" : Math.round(row.mn) + "~" + Math.round(row.mx) + "만";
-      return '<li class="' + (none ? "none" : "") + '"><div class="cb-top"><span class="cb-l">' + row.label + sub + '</span><span class="cb-v">' + val + '</span></div><div class="cb-track"><i style="width:' + pct + '%"></i></div></li>';
+      var pct = Math.max(4, Math.round(row.amt / r.total * 100));
+      var sub = row.sub ? "<small>" + row.sub + "</small>" : "";
+      return '<li><div class="cb-top"><span class="cb-l">' + row.label + sub + '</span><span class="cb-v">' + row.amt + '만 원</span></div><div class="cb-track"><i style="width:' + pct + '%"></i></div></li>';
     }).join("");
   }
 
@@ -1285,12 +1306,24 @@
       renderCalc();
     });
   });
-  tierInputs.forEach(function (inp) {
-    inp.addEventListener("change", function () {
-      if (inp.checked) { calcState.tier = inp.value; renderCalc(); }
+  foodChips.forEach(function (b) {
+    b.addEventListener("click", function () {
+      calcState.food = parseInt(b.getAttribute("data-food"), 10);
+      foodChips.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      renderCalc();
     });
   });
-  optInputs.forEach(function (inp) { inp.addEventListener("change", renderCalc); });
+  capGroups.forEach(function (g) {
+    var item = g.getAttribute("data-item");
+    var btns = Array.prototype.slice.call(g.querySelectorAll(".chip"));
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        calcState.caps[item] = parseInt(b.getAttribute("data-cap"), 10);
+        btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        renderCalc();
+      });
+    });
+  });
 
   /* --- 문의 모달 --- */
   var modal = document.getElementById("modal");
@@ -1301,9 +1334,9 @@
   var quoteSummaryEl = document.getElementById("quoteSummary");
   var qsArea = document.getElementById("qsArea");
   var qsPeople = document.getElementById("qsPeople");
-  var qsTier = document.getElementById("qsTier");
+  var qsFood = document.getElementById("qsFood");
   var qsOpts = document.getElementById("qsOpts");
-  var qsRange = document.getElementById("qsRange");
+  var qsTotal = document.getElementById("qsTotal");
   var segBtns = Array.prototype.slice.call(document.querySelectorAll(".seg-btn"));
   var kind = "parent";
   var lastFocus = null;
@@ -1333,26 +1366,27 @@
     if (!show) return;
     qsArea.textContent = quoteCtx.area;
     qsPeople.textContent = quoteCtx.people + "명";
-    qsTier.textContent = quoteCtx.tierLabel;
-    qsOpts.textContent = quoteCtx.optNames.length ? quoteCtx.optNames.join(", ") : "선택 없음";
-    qsRange.textContent = quoteCtx.range + " ";
+    qsFood.textContent = quoteCtx.foodDetail;
+    qsOpts.innerHTML = quoteCtx.optLabels.length ? quoteCtx.optLabels.map(function (t) { return '<span class="qs-opt">' + t + '</span>'; }).join('<span class="qs-sep"> · </span>') : "없음";
+    qsTotal.textContent = quoteCtx.totalLabel + " ";
     var band = document.createElement("span");
     band.textContent = quoteCtx.badge;
-    qsRange.appendChild(band);
+    qsTotal.appendChild(band);
     applyQuotePrefill();
   }
 
   function openQuote(r) {
     if (!r) return;
-    var min = Math.round(r.totalMin), max = Math.round(r.totalMax);
+    var optLabels = r.items.map(function (it) { return it.name + " " + it.cap + "만 원 이내"; });
     quoteCtx = {
       area: r.area,
       people: r.people,
-      tierLabel: r.food.label + " · " + r.food.desc,
-      optNames: r.optNames.slice(),
-      range: min + "~" + max + "만 원",
-      badge: r.badge,
-      message: "10초 계산기 조건으로 확정 견적 문의드립니다.\n· 동네: " + r.area + "\n· 인원: " + r.people + "명\n· 장소 등급: " + r.food.label + " (" + r.food.desc + ")\n· 옵션: " + (r.optNames.length ? r.optNames.join(", ") : "없음") + "\n· 예상 범위: " + min + "~" + max + "만 원"
+      foodCapLabel: r.food + "만 원 이내",
+      foodDetail: r.food + "만 원 이내 (" + r.people + "명 기준 " + r.foodTotal + "만 원 이내)",
+      optLabels: optLabels,
+      totalLabel: "총 " + r.total + "만 원 이내",
+      badge: r.band.label + " · " + r.band.range,
+      message: "10초 계산기 조건으로 확정 견적 문의드립니다.\n· 동네: " + r.area + "\n· 인원: " + r.people + "명\n· 1인 식대 상한: " + r.food + "만 원 이내 (" + r.people + "명 기준 " + r.foodTotal + "만 원 이내)\n· 옵션 상한: " + (optLabels.length ? optLabels.join(" / ") : "없음") + "\n· 총 예산 상한: 총 " + r.total + "만 원 이내 (" + r.band.label + ")"
     };
     modalTitleEl.textContent = "이 조건으로 확정 견적 받기";
     openModal("parent", true);
@@ -1432,7 +1466,7 @@
     var name = (nameInput && nameInput.value || "").trim();
     var label = (kind === "partner") ? "제휴 입점 문의" : "돌잔치 상담";
     var who = name ? name + "님의 " : "";
-    var extra = (kind === "parent" && quoteCtx) ? (" · 조건 " + quoteCtx.area + " " + quoteCtx.people + "명 " + quoteCtx.tierLabel + " " + quoteCtx.range) : "";
+    var extra = (kind === "parent" && quoteCtx) ? (" · 조건 " + quoteCtx.area + " " + quoteCtx.people + "명 1인 식대 " + quoteCtx.foodCapLabel + " " + quoteCtx.totalLabel) : "";
     doneMsg.textContent = who + label + extra + " 내용은 정식 오픈 전이라 실제로 전송되지 않았습니다(데모). 정식 오픈 시 이 화면에서 바로 접수되며, 현재 연락처는 [연락처/카톡 채널 등록 예정]입니다.";
     form.setAttribute("hidden", "");
     modal.querySelector(".seg").setAttribute("hidden", "");
