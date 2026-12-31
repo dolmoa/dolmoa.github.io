@@ -135,7 +135,7 @@
       <h1 id="placesTitle">경기 남부 돌잔치 장소,<br><em>148곳</em>을 한 번에 찾기</h1>
       <p class="lead">권역·규모·유형으로 골라 보고, <b>장소명·동네·특징</b>으로 바로 검색하세요. 카드를 누르면 주소·전화·수용 인원·돌상 반입·외부 스냅 같은 공개 정보를 한눈에 볼 수 있어요.</p>
       <ul class="hero-stats" role="list" aria-label="장소 148곳 요약">
-        <li><b>148<i>곳</i></b><span>경기 남부 리서치 완료</span></li>
+        <li><b>148<i>곳</i></b><span>경기 남부 돌잔치 장소 정리</span></li>
         <li><b>67<i>곳</i></b><span><b>실속형</b> · 1단계 소규모 (10~20인)</span></li>
         <li><b>39<i>곳</i></b><span><b>스탠다드</b> · 2단계 중간급 (20~50인)</span></li>
         <li><b>42<i>곳</i></b><span><b>프리미엄</b> · 3단계 호텔·대형 (50인+)</span></li>
@@ -198,7 +198,7 @@
         <button class="reset-link" id="resetFilters" type="button" hidden>필터 초기화</button>
       </div>
 
-      <p class="blind-note"><b>블라인드 매칭</b> · 지금 보이는 정보는 2026-12-30 기준 카카오맵·구글맵·공개 후기로 확인한 리서치 목록이에요. 아직 제휴 전이며, 확정 견적 요청 시 조건에 맞는 제휴 업체를 매칭해 안내드려요.</p>
+      <p class="blind-note"><b>장소 정보 안내</b> · 지금 보이는 정보는 2026년 12월 30일 기준 카카오맵·구글맵·공개 후기로 확인해 정리한 목록이에요. 제휴는 차례로 넓혀 가고 있고, 확정 견적을 요청하시면 조건에 맞는 업체를 안내해 드려요.</p>
 
       <div class="place-grid" id="placeGrid"></div>
       <div class="empty-state" id="emptyState" hidden>
@@ -225,7 +225,7 @@
         </nav>
         <p class="foot-contact">문의 · <a href="mailto:dolmoa2027@gmail.com">dolmoa2027@gmail.com</a> · 카카오톡 채널 오픈 준비 중</p>
       </div>
-      <p class="foot-note">본 페이지는 <b>돌모아 웹페이지 (v4)</b>입니다. 실제 서비스 오픈 전이며, 표시된 장소·금액·연락처는 확정 후 업데이트됩니다. 장소 정보는 2026-12-30 기준 카카오맵·구글맵·공개 후기로 확인한 리서치 결과이고, 전화·수용 인원이 확인되지 않은 칸은 ‘미확인’으로 표시합니다.</p>
+      <p class="foot-note">지금은 오픈을 준비 중이며, 장소 정보는 2026년 12월 30일 기준 카카오맵·구글맵·공개 후기로 확인해 정리했어요. 표시된 장소·금액·연락처는 제휴가 확정되는 대로 업데이트해요. 전화·수용 인원이 확인되지 않은 곳은 ‘확인 중’으로 표시해요.</p>
     </div>
     <p class="foot-copy">© 2026 돌모아</p>
   </div>
@@ -240,17 +240,17 @@
     <p class="pm-type" id="pmType">—</p>
     <dl class="pm-facts">
       <div><dt>권역</dt><dd id="pmArea">—</dd></div>
-      <div><dt>규모 단계</dt><dd id="pmTier">—</dd></div>
+      <div><dt>가격대 · 규모</dt><dd id="pmTier">—</dd></div>
       <div><dt>주소</dt><dd id="pmAddr">—</dd></div>
       <div><dt>전화</dt><dd id="pmPhone">—</dd></div>
       <div><dt>수용 인원</dt><dd id="pmCap">—</dd></div>
-      <div><dt>공개 특징</dt><dd id="pmNote">—</dd></div>
+      <div><dt>특징</dt><dd id="pmNote">—</dd></div>
     </dl>
     <div class="pm-actions">
       <a class="btn ghost" id="pmMap" href="#" target="_blank" rel="noopener">지도 열기 ↗</a>
       <button class="btn primary" id="pmQuote" type="button">이 장소로 확정 견적 받기</button>
     </div>
-    <p class="pm-note">제휴 문의 예정 · 아직 돌모아 제휴가 체결되지 않은 리서치 정보예요. 확정 견적을 요청하시면 이 장소·권역·규모에 맞는 제휴 업체를 블라인드 매칭으로 안내해 드려요.</p>
+    <p class="pm-note">아직 돌모아 제휴가 마무리되지 않은 곳이에요. 확정 견적을 요청하시면 이 장소·권역·규모에 맞는 업체를 안내해 드려요.</p>
   </div>
 </div>
 
@@ -266,7 +266,7 @@
     </div>
 
     <div class="quote-summary" id="quoteSummary" hidden>
-      <p class="qs-kicker">선택한 장소로 넘어온 조건</p>
+      <p class="qs-kicker">선택한 장소의 문의 조건</p>
       <dl class="qs-list">
         <div><dt>장소</dt><dd id="qsPlace">—</dd></div>
         <div><dt>권역</dt><dd id="qsArea">—</dd></div>
@@ -296,14 +296,14 @@
         </select></label>
       </div>
       <label>문의 내용 <textarea name="msg" rows="5" placeholder="예: 3월 중순 15인 규모로 준비 중입니다. / 입점 조건이 궁금합니다."></textarea></label>
-      <p class="form-note">※ 지금은 이메일 접수(<a href="mailto:dolmoa2027@gmail.com">dolmoa2027@gmail.com</a>)로 문의를 받고 있어요. [이메일로 문의 보내기]를 누르면 아래 내용이 그대로 메일로 보낼 수 있게 정리됩니다.</p>
+      <p class="form-note">※ 지금은 이메일(<a href="mailto:dolmoa2027@gmail.com">dolmoa2027@gmail.com</a>)로 문의를 받고 있어요. '이메일로 문의 보내기'를 누르면 아래 내용을 그대로 메일에 담아 보낼 수 있어요.</p>
       <button class="btn primary wide" type="submit">이메일로 문의 보내기</button>
     </form>
 
     <div class="done" id="doneBox" hidden>
       <div class="done-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-      <h4>이메일 앱에 채워 보내기</h4>
-      <p id="doneMsg">문의 내용을 메일로 보낼 수 있게 정리했어요. [이메일로 바로 보내기]를 누르면 메일 앱에 받는 사람 dolmoa2027@gmail.com 과 문의 내용이 그대로 채워져 열립니다.</p>
+      <h4>메일 앱으로 문의 보내기</h4>
+      <p id="doneMsg">문의 내용을 메일로 보낼 수 있게 정리했어요. '이메일로 바로 보내기'를 누르면 메일 앱에 받는 사람 dolmoa2027@gmail.com과 문의 내용이 그대로 채워져 열려요. 메일 앱이 열리지 않으면 dolmoa2027@gmail.com으로 직접 보내 주세요.</p>
       <a class="btn primary wide" id="doneMail" href="mailto:dolmoa2027@gmail.com">이메일로 바로 보내기</a>
       <button class="btn ghost sm" type="button" data-close-quote style="margin-top:10px">닫기</button>
     </div>
@@ -473,9 +473,9 @@
     pmTier.textContent = t.full;
     pmAddr.textContent = p.address;
     pmPhone.textContent = p.phone;
-    pmPhone.classList.toggle("unknown", p.phone === "미확인");
+    pmPhone.classList.toggle("unknown", p.phone === "확인 중");
     pmCap.textContent = p.capacity;
-    pmCap.classList.toggle("unknown", p.capacity === "미확인");
+    pmCap.classList.toggle("unknown", p.capacity === "확인 중");
     pmNote.textContent = p.note;
     pmMap.textContent = mapLabel(p.linkLabel) + " ↗";
     pmMap.href = p.linkUrl;
@@ -618,9 +618,9 @@
     var who = name ? name + "님의 " : "";
     var what = qKind === "partner" ? "제휴 입점 문의" : "돌잔치 확정 견적 문의";
     var extra = (qKind === "parent" && quoteCtx) ? (" · 장소 「" + quoteCtx.place.name + "」(" + quoteCtx.place.area + " · " + TIERS[quoteCtx.place.tier].chip + ")") : "";
-    var lines = [what + "드립니다.", "", "· 성함: " + (name || "(미입력)"), "· 연락처: " + (val("phone") || "(미입력)")];
+    var lines = [what + "드립니다.", "", "· 성함: " + (name || "미입력"), "· 연락처: " + (val("phone") || "미입력")];
     if (qKind === "partner") {
-      lines.push("· 업체명: " + (val("company") || "(미입력)"));
+      lines.push("· 업체명: " + (val("company") || "미입력"));
       lines.push("· 업종: " + val("cat"));
     } else {
       lines.push("· 지역: " + val("area"));
@@ -632,10 +632,10 @@
       lines.push("· 주소: " + p.address);
       lines.push("· 수용 인원: " + p.capacity);
     }
-    lines.push("· 문의 내용: " + (val("msg") || "(미입력)"));
+    lines.push("· 문의 내용: " + (val("msg") || "미입력"));
     var subject = "[돌모아] " + what + (qKind === "parent" && quoteCtx ? " - " + quoteCtx.place.name : "") + (name ? " · " + name + "님" : "");
     doneMail.setAttribute("href", mailtoUrl(subject, lines));
-    doneMsg.textContent = who + what + extra + " 내용을 메일로 보낼 수 있게 정리했어요. [이메일로 바로 보내기]를 누르면 메일 앱에 받는 사람 " + DOLMOA_EMAIL + " 과 문의 내용이 그대로 채워져 열립니다. 메일 앱이 열리지 않으면 " + DOLMOA_EMAIL + " 으로 직접 보내 주세요.";
+    doneMsg.textContent = who + what + extra + " 내용을 메일로 보낼 수 있게 정리했어요. '이메일로 바로 보내기'를 누르면 메일 앱에 받는 사람 " + DOLMOA_EMAIL + "과 문의 내용이 그대로 채워져 열려요. 메일 앱이 열리지 않으면 " + DOLMOA_EMAIL + "으로 직접 보내 주세요.";
     quoteForm.hidden = true;
     quoteTitle.textContent = "이메일로 문의 보내기";
     quoteModal.querySelector(".seg").hidden = true;

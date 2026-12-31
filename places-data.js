@@ -1,4 +1,4 @@
-/* 돌모아 경기 남부 돌잔치·소규모 가족모임 장소 데이터 (2026-12-30 리서치, 총 148곳) */
+/* 돌모아 경기 남부 돌잔치·소규모 가족모임 장소 데이터 (2026-12-30 기준 정리, 총 148곳) */
 window.DOLMOA_PLACES = [
  {
   "id": 1,
@@ -12,7 +12,7 @@ window.DOLMOA_PLACES = [
   "capacity": "룸 2개 연결(10~20인대)",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJQZjasidFezUR-SKjlV9AM78",
-  "note": "중식당 · 돌상 반입비 없음·최소보증 없음(2026.1 방문상담 후기) · 지도에 '동탄역로 102'로도 표기"
+  "note": "중식당 · 돌상 반입비 없음 · 최소보증 없음(2026년 1월 방문 상담 기준) · 지도에 따라 '동탄역로 102'로 보이기도 해요"
  },
  {
   "id": 2,
@@ -23,10 +23,10 @@ window.DOLMOA_PLACES = [
   "name": "거궁 동탄점",
   "address": "경기 화성시 동탄구 동탄중앙로 220",
   "phone": "031-8003-4007",
-  "capacity": "미확인",
+  "capacity": "확인 중",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/904225969",
-  "note": "한식 코스 · 소규모 돌잔치·백일·환갑·칠순 후기(메타폴리스 타임테라스 A 3층)"
+  "note": "한식 코스 · 소규모 돌잔치 · 백일 · 환갑 · 칠순 후기(메타폴리스 타임테라스 A 3층)"
  },
  {
   "id": 3,
@@ -37,10 +37,10 @@ window.DOLMOA_PLACES = [
   "name": "훈장골 동탄점",
   "address": "경기 화성시 동탄구 동탄장지천2길 27",
   "phone": "031-377-8799",
-  "capacity": "미확인",
+  "capacity": "확인 중",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/409250975",
-  "note": "한정식 · 돌잔치·환갑 가족모임(장지동 2층)"
+  "note": "한정식 · 돌잔치 · 환갑 가족모임(장지동 2층)"
  },
  {
   "id": 4,
@@ -51,10 +51,10 @@ window.DOLMOA_PLACES = [
   "name": "경복궁 동탄점",
   "address": "경기 화성시 동탄구 10용사로 358",
   "phone": "031-8003-3080",
-  "capacity": "미확인",
+  "capacity": "확인 중",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/19452444",
-  "note": "한정식 · 팔순·칠순·환갑 후기(1층, 2층 삿뽀로와 구분)"
+  "note": "한정식 · 팔순 · 칠순 · 환갑 후기(1층, 2층 삿뽀로와 다른 곳)"
  },
  {
   "id": 5,
@@ -65,10 +65,10 @@ window.DOLMOA_PLACES = [
   "name": "풀리 (풀리한정식)",
   "address": "경기 화성시 동탄구 동탄반송3길 8",
   "phone": "031-314-1004",
-  "capacity": "미확인",
+  "capacity": "확인 중",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/22836629",
-  "note": "한정식 · 칠순파티·환갑잔치 후기"
+  "note": "한정식 · 칠순파티 · 환갑잔치 후기"
  },
  {
   "id": 6,
@@ -82,7 +82,7 @@ window.DOLMOA_PLACES = [
   "capacity": "호수뷰 룸 1개",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/214794083",
-  "note": "일식(편백) · 돌상차림 10만원·최소주문 없음(2026.1 후기) · 소규모 돌·백일 단골"
+  "note": "일식(편백) · 돌상차림 10만원 · 최소주문 없음(2026년 1월 후기 기준) · 소규모 돌·백일 단골"
  },
  {
   "id": 7,
@@ -92,11 +92,11 @@ window.DOLMOA_PLACES = [
   "type": "③ 룸식당",
   "name": "청연",
   "address": "경기 화성시 동탄구 동탄대로 636-14 상가C동 2층 C201·C202호",
-  "phone": "미확인",
+  "phone": "확인 중",
   "capacity": "룸 3개 연결(10~30인대)",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJzeNOv31FezURs95nvgTyf8I",
-  "note": "중식당 · 돌상 반입비 없음·최소보증 없음·런치코스 2~3만원대(2026.1 후기) · 전화 미확인"
+  "note": "중식당 · 돌상 반입비 없음 · 최소보증 없음 · 런치코스 2~3만원대(2026년 1월 후기 기준)"
  },
  {
   "id": 8,
@@ -107,10 +107,10 @@ window.DOLMOA_PLACES = [
   "name": "몽연",
   "address": "경기 화성시 동탄구 노작로 195",
   "phone": "031-613-9991",
-  "capacity": "미확인",
+  "capacity": "확인 중",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/1876987237",
-  "note": "한정식 · 가족 돌잔치·환갑 후기(코스모타워 2층)"
+  "note": "한정식 · 가족 돌잔치 · 환갑 후기(코스모타워 2층)"
  },
  {
   "id": 9,
@@ -121,10 +121,10 @@ window.DOLMOA_PLACES = [
   "name": "들밥차반 신동탄반월점",
   "address": "경기 화성시 병점구 영통로60번길 7",
   "phone": "031-206-1005",
-  "capacity": "미확인",
+  "capacity": "확인 중",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/327206604",
-  "note": "한정식 · 돌상·환갑·고희연 후기(병점구 반월동, 지하1층)"
+  "note": "한정식 · 돌상 · 환갑 · 고희연 후기(병점구 반월동, 지하1층)"
  },
  {
   "id": 10,
@@ -135,10 +135,10 @@ window.DOLMOA_PLACES = [
   "name": "백미헌 능동점",
   "address": "경기 화성시 병점구 여울로 135",
   "phone": "031-238-8887",
-  "capacity": "미확인",
+  "capacity": "확인 중",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/1121597562",
-  "note": "한정식 · 팔순·칠순·환갑 가족모임(병점구 능동)"
+  "note": "한정식 · 팔순 · 칠순 · 환갑 가족모임(병점구 능동)"
  },
  {
   "id": 11,
@@ -149,10 +149,10 @@ window.DOLMOA_PLACES = [
   "name": "본수원갈비 병점점",
   "address": "경기 화성시 병점구 병점중앙로211번길 35",
   "phone": "031-224-8434",
-  "capacity": "미확인",
+  "capacity": "확인 중",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/7908962",
-  "note": "갈비·한정식 · 팔순 가족모임(병점구 진안동)"
+  "note": "갈비 · 한정식 · 팔순 가족모임(병점구 진안동)"
  },
  {
   "id": 12,
@@ -163,10 +163,10 @@ window.DOLMOA_PLACES = [
   "name": "화성별궁",
   "address": "경기 화성시 병점구 세자로 469",
   "phone": "031-221-6700",
-  "capacity": "미확인",
+  "capacity": "확인 중",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/10974882",
-  "note": "한정식 · 가족행사·돌잔치 후기(병점구 안녕동)"
+  "note": "한정식 · 가족행사 · 돌잔치 후기(병점구 안녕동)"
  },
  {
   "id": 13,
@@ -180,7 +180,7 @@ window.DOLMOA_PLACES = [
   "capacity": "VIP룸+단체룸 최대 50인",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/322376777",
-  "note": "중식당 · 돌잔치·상견례, 단체룸 최대 50인석 보유(만세구 향남읍)"
+  "note": "중식당 · 돌잔치 · 상견례, 단체룸 최대 50인석 보유(만세구 향남읍)"
  },
  {
   "id": 14,
@@ -191,7 +191,7 @@ window.DOLMOA_PLACES = [
   "name": "삿뽀로 동탄점",
   "address": "경기 화성시 동탄구 10용사로 358 2층",
   "phone": "031-8003-5651",
-  "capacity": "미확인",
+  "capacity": "확인 중",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJJ5TExh5EezURnAL-nbZMURs",
   "note": "일식 · 경복궁 동탄점 건물 2층"
@@ -204,11 +204,11 @@ window.DOLMOA_PLACES = [
   "type": "③ 룸식당",
   "name": "차이797 롯데백화점 동탄점",
   "address": "경기 화성시 동탄구 동탄역로 160 롯데백화점 동탄점 지하2층 애비뉴",
-  "phone": "미확인",
+  "phone": "확인 중",
   "capacity": "룸 최대 16인·16인 이상 홀 대관",
   "linkLabel": "블로그",
   "linkUrl": "https://m.blog.naver.com/happyhyun_8/224143272616",
-  "note": "중식당 · 돌상 반입비 없음, 코스 4.8만원~ (2026.1 방문상담 후기) · 지도 미등록, 전화 미확인"
+  "note": "중식당 · 돌상 반입비 없음, 코스 4.8만원~ (2026년 1월 방문 상담 기준) · 지도 검색에는 아직 안 나와요"
  },
  {
   "id": 16,
@@ -222,7 +222,7 @@ window.DOLMOA_PLACES = [
   "capacity": "룸 4~12인 / 20~30인 / 50~100인 연회룸",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/1998349174",
-  "note": "남도 한정식 · 하루 2팀 돌잔치·생신 상차림 무료 이벤트(2026.2 후기) · 대형 연회룸 보유"
+  "note": "남도 한정식 · 하루 2팀 돌잔치 · 생신 상차림 무료 이벤트(2026년 2월 후기 기준) · 대형 연회룸 보유"
  },
  {
   "id": 17,
@@ -236,7 +236,7 @@ window.DOLMOA_PLACES = [
   "capacity": "룸(개별)",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/22943477",
-  "note": "한우·갈비 한정식 · 돌잔치·칠순·환갑(봉영로 1377, 같은 주소 긴자와 구분)"
+  "note": "한우 · 갈비 한정식 · 돌잔치 · 칠순 · 환갑(봉영로 1377, 같은 주소 긴자와 다른 곳)"
  },
  {
   "id": 18,
@@ -247,10 +247,10 @@ window.DOLMOA_PLACES = [
   "name": "경복궁 수원점",
   "address": "경기 수원시 영통구 반달로 31",
   "phone": "031-205-7778",
-  "capacity": "미확인",
+  "capacity": "확인 중",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/8186248",
-  "note": "한정식 · 칠순·환갑·백일(호원빌딩 2층, 3층 삿뽀로·4층 본시그니처와 구분)"
+  "note": "한정식 · 칠순 · 환갑 · 백일(호원빌딩 2층, 3층 삿뽀로 · 4층 본시그니처와 다른 곳)"
  },
  {
   "id": 19,
@@ -261,7 +261,7 @@ window.DOLMOA_PLACES = [
   "name": "삿뽀로 수원점",
   "address": "경기 수원시 영통구 봉영로 1379 호원빌딩 3층 (영통동 1009-3)",
   "phone": "031-205-7797",
-  "capacity": "미확인",
+  "capacity": "확인 중",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJBSaZtNtEezURVCFyjemstIg",
   "note": "일식 · 호원빌딩 3층"
@@ -278,7 +278,7 @@ window.DOLMOA_PLACES = [
   "capacity": "룸(개별)",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/8018353",
-  "note": "한정식 · 팔순·칠순·백일 후기(동아프라자 202호)"
+  "note": "한정식 · 팔순 · 칠순 · 백일 후기(동아프라자 202호)"
  },
  {
   "id": 21,
@@ -289,10 +289,10 @@ window.DOLMOA_PLACES = [
   "name": "거궁 광교점",
   "address": "경기 수원시 영통구 광교중앙로 145",
   "phone": "031-215-4007",
-  "capacity": "미확인",
+  "capacity": "확인 중",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/1690811805",
-  "note": "한식 코스 · 환갑·상견례(엘포트몰 3층)"
+  "note": "한식 코스 · 환갑 · 상견례(엘포트몰 3층)"
  },
  {
   "id": 22,
@@ -306,7 +306,7 @@ window.DOLMOA_PLACES = [
   "capacity": "룸(개별)",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/2068159256",
-  "note": "일식(돈카츠) · 돌잔치·환갑 룸 후기(앨리웨이 판매C동 3층)"
+  "note": "일식(돈카츠) · 돌잔치 · 환갑 룸 후기(앨리웨이 판매C동 3층)"
  },
  {
   "id": 23,
@@ -320,7 +320,7 @@ window.DOLMOA_PLACES = [
   "capacity": "1·2층 전부 룸",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/331242061",
-  "note": "한정식 · 생신·칠순·상견례"
+  "note": "한정식 · 생신 · 칠순 · 상견례"
  },
  {
   "id": 24,
@@ -334,7 +334,7 @@ window.DOLMOA_PLACES = [
   "capacity": "룸(개별)",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/713671081",
-  "note": "일식 코스 · 생신·환갑 후기"
+  "note": "일식 코스 · 생신 · 환갑 후기"
  },
  {
   "id": 25,
@@ -348,7 +348,7 @@ window.DOLMOA_PLACES = [
   "capacity": "1~3층 방별",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/1565524739",
-  "note": "중식당 · 돌잔치·생신연·환갑"
+  "note": "중식당 · 돌잔치 · 생신연 · 환갑"
  },
  {
   "id": 26,
@@ -362,7 +362,7 @@ window.DOLMOA_PLACES = [
   "capacity": "2층",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/2028746812",
-  "note": "갈비 · 환갑·생신"
+  "note": "갈비 · 환갑 · 생신"
  },
  {
   "id": 27,
@@ -390,7 +390,7 @@ window.DOLMOA_PLACES = [
   "capacity": "단독룸",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/535712082",
-  "note": "한정식 · 칠순·환갑·돌잔치"
+  "note": "한정식 · 칠순 · 환갑 · 돌잔치"
  },
  {
   "id": 29,
@@ -404,7 +404,7 @@ window.DOLMOA_PLACES = [
   "capacity": "룸(개별)",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/560361955",
-  "note": "한식 · 저녁 칠순·돌잔치 행사"
+  "note": "한식 · 저녁 칠순 · 돌잔치 행사"
  },
  {
   "id": 30,
@@ -428,11 +428,11 @@ window.DOLMOA_PLACES = [
   "type": "① 돌잔치 홀·뷔페",
   "name": "유니크가든 수원",
   "address": "경기 수원시 영통구 영통로200번길 75 4층",
-  "phone": "미확인",
+  "phone": "확인 중",
   "capacity": "최대 18인",
   "linkLabel": "블로그",
   "linkUrl": "https://sprinkle.co.kr/blog/suwon-allinone-dol-venues",
-  "note": "소규모 돌잔치 전용 공간(4시간 단독) · 돌상·아기 의상 2벌 포함 패키지 180만원대+식사별도 · 지도 미등록, 전화 미확인"
+  "note": "소규모 돌잔치 전용 공간(4시간 단독) · 돌상 · 아기 의상 2벌 포함 패키지 180만원대 + 식사 별도 · 지도 검색에는 아직 안 나와요"
  },
  {
   "id": 32,
@@ -446,7 +446,7 @@ window.DOLMOA_PLACES = [
   "capacity": "최대 20인 (30평 단독)",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJt-zbtdpFezURw-IL78SBpZ0",
-  "note": "파티룸 단독대관 · 음식·케이터링 반입 자유 · 돌상은 직접 준비"
+  "note": "파티룸 단독대관 · 음식 · 케이터링 반입 자유 · 돌상은 직접 준비"
  },
  {
   "id": 33,
@@ -460,7 +460,7 @@ window.DOLMOA_PLACES = [
   "capacity": "룸(개별)",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/1005811545",
-  "note": "한정식 · 대관료 없음·식대 5.5만원 이상(2025.2 상담 후기)"
+  "note": "한정식 · 대관료 없음 · 식대 5.5만원 이상(2025년 2월 상담 후기 기준)"
  },
  {
   "id": 34,
@@ -474,7 +474,7 @@ window.DOLMOA_PLACES = [
   "capacity": "하루 3부 · 10인 이상",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/1371021410",
-  "note": "한옥+양식 코스 · 대관 10만원, 식대 6.5/7.5만원, 돌상·스냅 별도(제휴 있음)"
+  "note": "한옥 + 양식 코스 · 대관 10만원, 식대 6.5/7.5만원, 돌상 · 스냅 별도(제휴 있음)"
  },
  {
   "id": 35,
@@ -485,10 +485,10 @@ window.DOLMOA_PLACES = [
   "name": "호생원",
   "address": "경기 용인시 기흥구 기흥단지로 58",
   "phone": "031-284-3366",
-  "capacity": "미확인",
+  "capacity": "확인 중",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/74712711",
-  "note": "한정식 · 칠순 식사·작은 돌잔치 후기"
+  "note": "한정식 · 칠순 식사 · 작은 돌잔치 후기"
  },
  {
   "id": 36,
@@ -502,7 +502,7 @@ window.DOLMOA_PLACES = [
   "capacity": "1~3층 층별 룸",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/27219501",
-  "note": "한정식 · 칠순 가족식사·상견례"
+  "note": "한정식 · 칠순 가족식사 · 상견례"
  },
  {
   "id": 37,
@@ -516,7 +516,7 @@ window.DOLMOA_PLACES = [
   "capacity": "룸 여러 개(룸별 최소주문)",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/115917511",
-  "note": "양식 코스 · 대관 20만원, C룸 최소주문 90만·B룸 110만(2025.2 상담)"
+  "note": "양식 코스 · 대관 20만원, C룸 최소주문 90만 · B룸 110만(2025년 2월 상담 기준)"
  },
  {
   "id": 38,
@@ -530,7 +530,7 @@ window.DOLMOA_PLACES = [
   "capacity": "룸(단독 건물)",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/8727462",
-  "note": "한정식 · 칠순·팔순 생신상·상견례(하갈동)"
+  "note": "한정식 · 칠순 · 팔순 생신상 · 상견례(하갈동)"
  },
  {
   "id": 39,
@@ -544,7 +544,7 @@ window.DOLMOA_PLACES = [
   "capacity": "룸 예약 5인 이상",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/769310116",
-  "note": "갈비 · 돌상 패키지 돌잔치·생신 룸"
+  "note": "갈비 · 돌상 패키지 돌잔치 · 생신 룸"
  },
  {
   "id": 40,
@@ -555,7 +555,7 @@ window.DOLMOA_PLACES = [
   "name": "뚜르비옹",
   "address": "경기 용인시 기흥구 기흥단지로 94-15",
   "phone": "031-274-1411",
-  "capacity": "미확인",
+  "capacity": "확인 중",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/17100674",
   "note": "이탈리안 · 평일 가능한 소규모 돌잔치"
@@ -572,7 +572,7 @@ window.DOLMOA_PLACES = [
   "capacity": "룸(개별)",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/708265738",
-  "note": "갈비·한정식 · 룸 돌잔치·환갑(농서동)"
+  "note": "갈비 · 한정식 · 룸 돌잔치 · 환갑(농서동)"
  },
  {
   "id": 42,
@@ -586,7 +586,7 @@ window.DOLMOA_PLACES = [
   "capacity": "1층 룸 / 2층 단체 대관",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/838195683",
-  "note": "한옥 한정식 · 돌잔치·팔순 산수연 · 돌상·스냅 외부 준비(반입 확인)"
+  "note": "한옥 한정식 · 돌잔치 · 팔순 산수연 · 돌상 · 스냅 외부 준비(반입 확인)"
  },
  {
   "id": 43,
@@ -600,7 +600,7 @@ window.DOLMOA_PLACES = [
   "capacity": "룸(개별)",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/9245246",
-  "note": "한정식 · 팔순 잔치·생신(신봉1로 291, 미젠과 구분)"
+  "note": "한정식 · 팔순 잔치 · 생신(신봉1로 291, 미젠과 다른 곳)"
  },
  {
   "id": 44,
@@ -614,7 +614,7 @@ window.DOLMOA_PLACES = [
   "capacity": "2층 207호",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/1341320891",
-  "note": "일식 코스 · 칠순·환갑·소규모 돌잔치"
+  "note": "일식 코스 · 칠순 · 환갑 · 소규모 돌잔치"
  },
  {
   "id": 45,
@@ -628,7 +628,7 @@ window.DOLMOA_PLACES = [
   "capacity": "룸(개별)",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/821184215",
-  "note": "중식당 · 돌잔치·환갑(용인 수지구 주소)"
+  "note": "중식당 · 돌잔치 · 환갑(용인 수지구 주소)"
  },
  {
   "id": 46,
@@ -642,7 +642,7 @@ window.DOLMOA_PLACES = [
   "capacity": "2층 룸",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/1444648250",
-  "note": "한정식 · 환갑잔치·생신"
+  "note": "한정식 · 환갑잔치 · 생신"
  },
  {
   "id": 47,
@@ -670,7 +670,7 @@ window.DOLMOA_PLACES = [
   "capacity": "룸(개별)",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/1112332765",
-  "note": "한정식 · 돌잔치·환갑(구 상호 '궁')"
+  "note": "한정식 · 돌잔치 · 환갑(구 상호 '궁')"
  },
  {
   "id": 49,
@@ -695,10 +695,10 @@ window.DOLMOA_PLACES = [
   "name": "K헤밍웨이 명품갈비",
   "address": "경기 용인시 처인구 양지읍 남평로 61",
   "phone": "031-332-1001",
-  "capacity": "미확인",
+  "capacity": "확인 중",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/250208220",
-  "note": "갈비 · 칠순·환갑(양지읍)"
+  "note": "갈비 · 칠순 · 환갑(양지읍)"
  },
  {
   "id": 51,
@@ -709,7 +709,7 @@ window.DOLMOA_PLACES = [
   "name": "유담들밥 용인본점",
   "address": "경기 용인시 처인구 모현읍 갈월로 25-2 1층",
   "phone": "031-8097-3666",
-  "capacity": "미확인",
+  "capacity": "확인 중",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJq53SLgBVezURRy-CeOd8Vok",
   "note": "한정식 · 칠순 가족식사(모현읍)"
@@ -721,12 +721,12 @@ window.DOLMOA_PLACES = [
   "cat": "hotel",
   "type": "② 호텔·프라이빗 대관",
   "name": "소오재",
-  "address": "경기 용인시 처인구 예직로 24-25 1층 (한옥, 지도에는 예직로 24로 표기)",
+  "address": "경기 용인시 처인구 예직로 24-25 1층 (한옥, 지도에 따라 '예직로 24'로 보여요)",
   "phone": "010-6341-6950",
   "capacity": "8~14인 한옥 단독대관",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJreVuTQBNezURxrJLHacknv4",
-  "note": "한옥 스몰 돌잔치 · 대관 160만(생화 돌상 포함)·한식 뷔페 8만원/인·스냅·의상 외부 · 하루 2부제"
+  "note": "한옥 스몰 돌잔치 · 대관 160만(생화 돌상 포함) · 한식 뷔페 8만원/인 · 스냅 · 의상 외부 · 하루 2부제"
  },
  {
   "id": 53,
@@ -754,7 +754,7 @@ window.DOLMOA_PLACES = [
   "capacity": "보증 10인 · 한옥 단독대관",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJxfwjjSRRezURW2EWVQQiNyY",
-  "note": "한옥 올인원(스냅·의상·헤메·돌상 포함) 평일 250/주말 280만 · 한식 뷔페 6.6만"
+  "note": "한옥 올인원(스냅 · 의상 · 헤메 · 돌상 포함) 평일 250/주말 280만 · 한식 뷔페 6.6만"
  },
  {
   "id": 55,
@@ -768,7 +768,7 @@ window.DOLMOA_PLACES = [
   "capacity": "한옥 단독대관(하루 2부)",
   "linkLabel": "블로그",
   "linkUrl": "https://m.blog.naver.com/loveau/223802530733",
-  "note": "올인원(스냅·돌상·헤메·한복 포함) 야외 250/평일 140만 · 지도 미등록, 2025.3 블로그 기준"
+  "note": "올인원(스냅 · 돌상 · 헤메 · 한복 포함) 야외 250/평일 140만 · 지도 검색에는 아직 안 나와요 · 2025년 3월 블로그 기준"
  },
  {
   "id": 56,
@@ -778,11 +778,11 @@ window.DOLMOA_PLACES = [
   "type": "② 호텔·프라이빗 대관",
   "name": "혜재헌",
   "address": "경기 용인시 수지구 동천로449번길 10-4",
-  "phone": "미확인",
+  "phone": "확인 중",
   "capacity": "소수 팀 단독대관",
   "linkLabel": "블로그",
   "linkUrl": "https://m.blog.naver.com/PostView.naver?blogId=noeling_-&logNo=224249458230",
-  "note": "프리미엄 한옥 스튜디오 · 독채 대관+돌상+스냅 200~300만원대 · 전화 미확인(2026.4 블로그 기준)"
+  "note": "프리미엄 한옥 스튜디오 · 독채 대관 + 돌상 + 스냅 200~300만원대 · 2026년 4월 블로그 기준"
  },
  {
   "id": 57,
@@ -796,7 +796,7 @@ window.DOLMOA_PLACES = [
   "capacity": "전 좌석 프라이빗 룸",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJbVuS7gJHezURxfwEhvfZCRQ",
-  "note": "한우·갈비 한정식 · 돌잔치·상견례·가족모임"
+  "note": "한우 · 갈비 한정식 · 돌잔치 · 상견례 · 가족모임"
  },
  {
   "id": 58,
@@ -810,7 +810,7 @@ window.DOLMOA_PLACES = [
   "capacity": "프라이빗 룸 10~30인",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJodDmrjVBezURv-Q9j0pPRoA",
-  "note": "한정식 독채 · 돌상 세팅·돌잡이 용품 제공 · 월요일 휴무"
+  "note": "한정식 독채 · 돌상 세팅 · 돌잡이 용품 제공 · 월요일 휴무"
  },
  {
   "id": 59,
@@ -824,7 +824,7 @@ window.DOLMOA_PLACES = [
   "capacity": "개별 룸 + 단독 연회장",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJk9LfhHlFezURUTwrzB5t8TQ",
-  "note": "건강 한정식 · 돌잔치·칠순·상견례(동탄 경계)"
+  "note": "건강 한정식 · 돌잔치 · 칠순 · 상견례(동탄 경계)"
  },
  {
   "id": 60,
@@ -834,11 +834,11 @@ window.DOLMOA_PLACES = [
   "type": "① 돌잔치 홀·뷔페",
   "name": "르아미스튜디오",
   "address": "경기 오산시 서랑로 178 1층 (단독주택)",
-  "phone": "미확인",
+  "phone": "확인 중",
   "capacity": "스튜디오 대관(10인 안팎)",
   "linkLabel": "블로그",
   "linkUrl": "https://m.blog.naver.com/PostView.naver?blogId=noeling_-&logNo=224249458230",
-  "note": "하우스 파티형 스튜디오 · 대관+케이터링 150~200만원대·스냅 별도 · 전화 미확인(2026.4 블로그 기준)"
+  "note": "하우스 파티형 스튜디오 · 대관 + 케이터링 150~200만원대 · 스냅 별도 · 2026년 4월 블로그 기준"
  },
  {
   "id": 61,
@@ -852,7 +852,7 @@ window.DOLMOA_PLACES = [
   "capacity": "룸(개별)",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJH_BEcGZYezURKTjFtfQOPpM",
-  "note": "한우·갈비 한정식 · 신화푸드빌리지 3층"
+  "note": "한우 · 갈비 한정식 · 신화푸드빌리지 3층"
  },
  {
   "id": 62,
@@ -866,7 +866,7 @@ window.DOLMOA_PLACES = [
   "capacity": "8인룸·14인룸(최소 50만)",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJc6Pq5G5YezURTRo6i19z8Kw",
-  "note": "일식 코스 · 돌상·스냅 별도·11시부터 촬영 가능"
+  "note": "일식 코스 · 돌상 · 스냅 별도 · 11시부터 촬영 가능"
  },
  {
   "id": 63,
@@ -880,7 +880,7 @@ window.DOLMOA_PLACES = [
   "capacity": "룸(개별)",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJt6yOfONXezUR4wVAdZOOPeY",
-  "note": "일식 코스 · 돌상·스냅 별도"
+  "note": "일식 코스 · 돌상 · 스냅 별도"
  },
  {
   "id": 64,
@@ -894,7 +894,7 @@ window.DOLMOA_PLACES = [
   "capacity": "룸(개별)",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJ6T8tPkNYezURtWwCl5cjw7Q",
-  "note": "일식 코스 · 돌상·스냅 별도"
+  "note": "일식 코스 · 돌상 · 스냅 별도"
  },
  {
   "id": 65,
@@ -936,7 +936,7 @@ window.DOLMOA_PLACES = [
   "capacity": "10~20인 전용 · 6시간 통대관",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJyaEIo_NZezURNNjt-xU0gXs",
-  "note": "스냅·부모 헤메·3인 의상·전문 사회자·돌상 포함 390만원대 · 주류 없음 · 매장 앞 주차 12대"
+  "note": "스냅 · 부모 헤메 · 3인 의상 · 전문 사회자 · 돌상 포함 390만원대 · 주류 없음 · 매장 앞 주차 12대"
  },
  {
   "id": 68,
@@ -950,7 +950,7 @@ window.DOLMOA_PLACES = [
   "capacity": "룸 16~44인 (그레이스·아이리스 16 / 포레스트 32 / 비비아나 44)",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/1857984877",
-  "note": "돌잔치 전문 파티하우스 · 단독 뷔페·아기 수유실·내부 헤메·의상실 · 외부 스냅 연계"
+  "note": "돌잔치 전문 파티하우스 · 단독 뷔페 · 아기 수유실 · 내부 헤메 · 의상실 · 외부 스냅 연계"
  },
  {
   "id": 69,
@@ -978,7 +978,7 @@ window.DOLMOA_PLACES = [
   "capacity": "최소 6인~최대 25~32인",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJ9XVI5mJFezUR4PQVB72l-Ds",
-  "note": "남프랑스 정원 컨셉 스몰 돌잔치 · 10인 기준 약 163만원(VAT 별도) · 외부 스냅·의상·헤메 · 예약 선착순"
+  "note": "남프랑스 정원 컨셉 스몰 돌잔치 · 10인 기준 약 163만원(부가세 별도) · 외부 스냅 · 의상 · 헤메 · 예약 선착순"
  },
  {
   "id": 71,
@@ -1006,7 +1006,7 @@ window.DOLMOA_PLACES = [
   "capacity": "보증 10인~최대 36인",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJTakkL9NFezURy-saY8xaGNg",
-  "note": "60평 단독홀 · 20종 뷔페·인당 6.5만원·10인 기준 약 180만원(VAT 별도) · 외부 스냅·헤메"
+  "note": "60평 단독홀 · 20종 뷔페 · 인당 6.5만원 · 10인 기준 약 180만원(부가세 별도) · 외부 스냅 · 헤메"
  },
  {
   "id": 73,
@@ -1016,11 +1016,11 @@ window.DOLMOA_PLACES = [
   "type": "① 돌잔치 홀·뷔페",
   "name": "베이브앤",
   "address": "경기 화성시 동탄장지천2길 14-10 1층",
-  "phone": "미확인",
+  "phone": "확인 중",
   "capacity": "10~26인",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJYzZqJwBHezUR2PMu4Nk8L7k",
-  "note": "단독 파티하우스 · 대관 30만·생화 돌상 130만·식대 6.8만원(2024.4 후기) · 전화 미확인"
+  "note": "단독 파티하우스 · 대관 30만 · 생화 돌상 130만 · 식대 6.8만원(2024년 4월 후기 기준)"
  },
  {
   "id": 74,
@@ -1034,7 +1034,7 @@ window.DOLMOA_PLACES = [
   "capacity": "홀(뷔페)",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/1423742538",
-  "note": "뷔페 · 돌잔치·가족 생일 연회(라크몽 3층)"
+  "note": "뷔페 · 돌잔치 · 가족 생일 연회(라크몽 3층)"
  },
  {
   "id": 75,
@@ -1048,7 +1048,7 @@ window.DOLMOA_PLACES = [
   "capacity": "홀(뷔페)",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/2049486750",
-  "note": "뷔페 · 돌잔치 단독홀 여부 확인 필요"
+  "note": "뷔페 · 단독홀 사용 여부는 업체에 문의해 주세요"
  },
  {
   "id": 76,
@@ -1076,7 +1076,7 @@ window.DOLMOA_PLACES = [
   "capacity": "프라이빗 룸(놀이방)",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/1641922124",
-  "note": "뷔페 · 돌잔치·가족모임 룸 · 2026.9 돌상 돌잔치 후기 · 2시간 무료주차"
+  "note": "뷔페 · 돌잔치 · 가족모임 룸 · 2026년 9월 돌상 돌잔치 후기 · 2시간 무료주차"
  },
  {
   "id": 78,
@@ -1090,7 +1090,7 @@ window.DOLMOA_PLACES = [
   "capacity": "80평 단독홀 · 보증 10~30인 / 최대 70인",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/720769732",
-  "note": "돌잔치 단독홀 · 기본금 60만 안팎(돌상·성장영상·포토테이블 포함)·식대 5만원대 초반 · 일요일 2·3부 보증 10인"
+  "note": "돌잔치 단독홀 · 기본금 60만 안팎(돌상 · 성장영상 · 포토테이블 포함) · 식대 5만원대 초반 · 일요일 2·3부 보증 10인"
  },
  {
   "id": 79,
@@ -1104,7 +1104,7 @@ window.DOLMOA_PLACES = [
   "capacity": "클라인룸 10~16 / 슈네룸 15~26 / 브리제룸 20~32 / 몬트룸 35~50",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/854710041",
-  "note": "룸별 단독 뷔페 · 돌상·돌잡이 사회·성장영상 포함 · 외부 돌상 반입 불가 · 450대 주차 3시간 무료"
+  "note": "룸별 단독 뷔페 · 돌상 · 돌잡이 사회 · 성장영상 포함 · 외부 돌상 반입 불가 · 450대 주차 3시간 무료"
  },
  {
   "id": 80,
@@ -1118,7 +1118,7 @@ window.DOLMOA_PLACES = [
   "capacity": "단독룸 10~70/80인",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/1200119330",
-  "note": "한정식(수원컨벤션센터 3층) · 10인 이상 룸 예약 시 기본 돌상 무료 · 대관료 없음(1인 5.8만) · 외부 돌상 반입 가능 표기 · 주말 주차 혼잡"
+  "note": "한정식(수원컨벤션센터 3층) · 10인 이상 룸 예약 시 기본 돌상 무료 · 대관료 없음(1인 5.8만) · 외부 돌상 반입 가능(업체 안내 기준) · 주말 주차 혼잡"
  },
  {
   "id": 81,
@@ -1132,7 +1132,7 @@ window.DOLMOA_PLACES = [
   "capacity": "튤립홀 보증 40~최대 70 / 아카시아홀 보증 20~최대 44",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/10876141",
-  "note": "돌잔치 파티하우스 · 식대 5만원대·봉사료 5% 별도 · 새마을회빌딩 지하1층"
+  "note": "돌잔치 파티하우스 · 식대 5만원대 · 봉사료 5% 별도 · 새마을회빌딩 지하1층"
  },
  {
   "id": 82,
@@ -1146,7 +1146,7 @@ window.DOLMOA_PLACES = [
   "capacity": "실내+야외 정원 단독 · 보증 15~최대 50",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/1235243043",
-  "note": "실내·정원 단독대관 · 기본금 180만(돌상·사회·답례떡·초대장 포함)·식대 4.8만~ · 부가세 별도"
+  "note": "실내 · 정원 단독대관 · 기본금 180만(돌상 · 사회 · 답례떡 · 초대장 포함) · 식대 4.8만~ · 부가세 별도"
  },
  {
   "id": 83,
@@ -1156,11 +1156,11 @@ window.DOLMOA_PLACES = [
   "type": "① 돌잔치 홀·뷔페",
   "name": "루엘 파티플레이스",
   "address": "경기 수원시 영통구 웰빙타운로36번길 46-221 3층",
-  "phone": "미확인",
+  "phone": "확인 중",
   "capacity": "라일락홀 10~20 / 델피늄홀 10~28",
   "linkLabel": "블로그",
   "linkUrl": "https://sprinkle.co.kr/blog/yeongtong-gwanggyo-small-dol-15-venues",
-  "note": "통창 숲 뷰 · 기본금 110만(돌상·맘드레스·아기의상·헤메 포함)·식대 4만원대 후반 · 지도 미등록, 전화 미확인"
+  "note": "통창 숲 뷰 · 기본금 110만(돌상 · 맘드레스 · 아기의상 · 헤메 포함) · 식대 4만원대 후반 · 지도 검색에는 아직 안 나와요"
  },
  {
   "id": 84,
@@ -1174,7 +1174,7 @@ window.DOLMOA_PLACES = [
   "capacity": "최대 25인",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/1883230705",
-  "note": "소규모 돌잔치·가족연 · 보증 없음 · 20인 260만원대(헤메·아기 돌복·포토테이블 포함)"
+  "note": "소규모 돌잔치 · 가족연 · 보증 없음 · 20인 260만원대(헤메 · 아기 돌복 · 포토테이블 포함)"
  },
  {
   "id": 85,
@@ -1188,7 +1188,7 @@ window.DOLMOA_PLACES = [
   "capacity": "1~4층 층별 방",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/21554576",
-  "note": "한정식 · 칠순·팔순 산수연·돌잔치"
+  "note": "한정식 · 칠순 · 팔순 산수연 · 돌잔치"
  },
  {
   "id": 86,
@@ -1202,7 +1202,7 @@ window.DOLMOA_PLACES = [
   "capacity": "룸 6~80인",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/1740303134",
-  "note": "수제 돼지갈비·한식 코스 4만원대 · 놀이방·4시간 무료주차(장안구 송죽동)"
+  "note": "수제 돼지갈비 · 한식 코스 4만원대 · 놀이방 · 4시간 무료주차(장안구 송죽동)"
  },
  {
   "id": 87,
@@ -1216,7 +1216,7 @@ window.DOLMOA_PLACES = [
   "capacity": "연회룸",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/26522193",
-  "note": "대형 한정식(1관 장다리로 282 별도) · 팔순 가족연회·생신"
+  "note": "대형 한정식(1관 장다리로 282 별도) · 팔순 가족연회 · 생신"
  },
  {
   "id": 88,
@@ -1226,11 +1226,11 @@ window.DOLMOA_PLACES = [
   "type": "① 돌잔치 홀·뷔페",
   "name": "이화한식뷔페",
   "address": "경기 수원시 팔달구 경수대로 420",
-  "phone": "미확인",
+  "phone": "확인 중",
   "capacity": "홀(지하1층)",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/351431292",
-  "note": "한식 뷔페 · 돌잔치·단체모임 · 전화 미확인"
+  "note": "한식 뷔페 · 돌잔치 · 단체모임"
  },
  {
   "id": 89,
@@ -1244,7 +1244,7 @@ window.DOLMOA_PLACES = [
   "capacity": "홀(뷔페)",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/1898136333",
-  "note": "뷔페 · 키넥스빌딩 5층 · 돌잔치 단독홀 여부 확인 필요"
+  "note": "뷔페 · 키넥스빌딩 5층 · 단독홀 사용 여부는 업체에 문의해 주세요"
  },
  {
   "id": 90,
@@ -1258,7 +1258,7 @@ window.DOLMOA_PLACES = [
   "capacity": "파티하우스",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJtfeGhGdDezURWu4nmO7ZJY0",
-  "note": "인계동 파티하우스 · 전화번호가 02(서울)로 등록돼 있어 확인 필요"
+  "note": "인계동 파티하우스 · 전화번호는 확인 중이에요(02 지역번호로 등록)"
  },
  {
   "id": 91,
@@ -1272,7 +1272,7 @@ window.DOLMOA_PLACES = [
   "capacity": "영빈관 12~36 / 하람관 10~12 / 평일 전체 10~44",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJP6LVZJlbezURM2S_Gy3fKEo",
-  "note": "한옥 올인원(스냅·의상·헤메·돌상·사회 포함) · 영빈관 270만·하람관 240만 · 식대 6만원 · 외부 스냅 불가 · 화·수 휴무"
+  "note": "한옥 올인원(스냅 · 의상 · 헤메 · 돌상 · 사회 포함) · 영빈관 270만 · 하람관 240만 · 식대 6만원 · 외부 스냅 불가 · 화·수 휴무"
  },
  {
   "id": 92,
@@ -1282,11 +1282,11 @@ window.DOLMOA_PLACES = [
   "type": "① 돌잔치 홀·뷔페",
   "name": "시그니처파티플레이스 용인점",
   "address": "경기 용인시 기흥구 동백중앙로 219 2층 203호",
-  "phone": "미확인",
+  "phone": "확인 중",
   "capacity": "12인 룸 등 룸별",
   "linkLabel": "블로그",
   "linkUrl": "https://blog.naver.com/PostView.naver?blogId=0604bhy&logNo=223529801728",
-  "note": "돌상·포토테이블·직원 사회 진행 · 지도 미등록, 전화 미확인(2024.7 후기)"
+  "note": "돌상 · 포토테이블 · 직원 사회 진행 · 지도 검색에는 아직 안 나와요(2024년 7월 후기 기준)"
  },
  {
   "id": 93,
@@ -1300,7 +1300,7 @@ window.DOLMOA_PLACES = [
   "capacity": "룸(단독)",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJIUyNDgZRezURT9NMNeLsIwc",
-  "note": "한옥형 돌잔치 공간(동백동) · 1인 식대 7만·총 235만 중앙값(후기 58건)"
+  "note": "한옥형 돌잔치 공간(동백동) · 1인 식대 7만 원 · 총 235만 원 정도(후기 58건 기준)"
  },
  {
   "id": 94,
@@ -1310,11 +1310,11 @@ window.DOLMOA_PLACES = [
   "type": "① 돌잔치 홀·뷔페",
   "name": "다이닝원 동백직영점",
   "address": "경기 용인시 기흥구 동백죽전대로 444 6층",
-  "phone": "미확인",
+  "phone": "확인 중",
   "capacity": "홀(뷔페)",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJz3-XegBRezURUg6oK2KO-L8",
-  "note": "뷔페 · 동백역 인근 6층 · 전화 미확인"
+  "note": "뷔페 · 동백역 인근 6층"
  },
  {
   "id": 95,
@@ -1342,7 +1342,7 @@ window.DOLMOA_PLACES = [
   "capacity": "대관(연회·펜션)",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/8547535",
-  "note": "양지읍 · 칠순·팔순·돌잔치 대관"
+  "note": "양지읍 · 칠순 · 팔순 · 돌잔치 대관"
  },
  {
   "id": 97,
@@ -1352,11 +1352,11 @@ window.DOLMOA_PLACES = [
   "type": "① 돌잔치 홀·뷔페",
   "name": "엠마맨션",
   "address": "경기 용인시 처인구 양지면 새실로75번길 2-8",
-  "phone": "미확인",
+  "phone": "확인 중",
   "capacity": "돌잔치 스튜디오형",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJwbjRawCtZDURG8GDGs77FmE",
-  "note": "양지읍 · 총액 150만 중앙값·후기 81건 · 식사 대접 없는 촬영형 패키지도 운영"
+  "note": "양지읍 · 총액 150만 원 정도(후기 81건 기준) · 식사 대접 없는 촬영형 패키지도 운영"
  },
  {
   "id": 98,
@@ -1366,11 +1366,11 @@ window.DOLMOA_PLACES = [
   "type": "① 돌잔치 홀·뷔페",
   "name": "듀듀그래피",
   "address": "경기 용인시 기흥구 중부대로681번길",
-  "phone": "미확인",
+  "phone": "확인 중",
   "capacity": "스튜디오",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJ-_aZaABRezURP3G1Wxfjik0",
-  "note": "기흥구 · 돌잔치 스튜디오 · 후기 16건 · 전화 미확인"
+  "note": "기흥구 · 돌잔치 스튜디오 · 후기 16건"
  },
  {
   "id": 99,
@@ -1381,10 +1381,10 @@ window.DOLMOA_PLACES = [
   "name": "수지의 정원",
   "address": "경기 용인시 수지구 성복2로 408",
   "phone": "031-889-6667",
-  "capacity": "미확인",
+  "capacity": "확인 중",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJk1G0OgBbezURRVX5X0l-kTQ",
-  "note": "성복동 · 돌잔치 장소 · 후기 70건·1인 7.5만 중앙값"
+  "note": "성복동 · 돌잔치 장소 · 1인 7.5만 원 정도(후기 70건 기준)"
  },
  {
   "id": 100,
@@ -1398,7 +1398,7 @@ window.DOLMOA_PLACES = [
   "capacity": "미술관 대관",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJi8sZibOsZDURZngMLhZXHcg",
-  "note": "양지면 · 후기 26건·1인 5.8만·총 144만 중앙값"
+  "note": "양지면 · 1인 5.8만 원 · 총 144만 원 정도(후기 26건 기준)"
  },
  {
   "id": 101,
@@ -1412,7 +1412,7 @@ window.DOLMOA_PLACES = [
   "capacity": "프라이빗 파티룸",
   "linkLabel": "공식",
   "linkUrl": "https://partyforet.imweb.me/",
-  "note": "마이어스 뷔페 메뉴 · 돌잔치·생신연 · 월요일 휴무(공식 홈페이지 기준)"
+  "note": "마이어스 뷔페 메뉴 · 돌잔치 · 생신연 · 월요일 휴무(공식 홈페이지 기준)"
  },
  {
   "id": 102,
@@ -1426,7 +1426,7 @@ window.DOLMOA_PLACES = [
   "capacity": "VIP홀 15~32인 / 가든·파티홀 100석(보증 50)",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJlXPJKfanfDURB-L-oCaMy08",
-  "note": "돌상·1:1 사회·성장영상·포토테이블 기본 포함 · VIP 20인 220만 안팎·식대 6만원대 중반"
+  "note": "돌상 · 1:1 사회 · 성장영상 · 포토테이블 기본 포함 · VIP 20인 220만 안팎 · 식대 6만원대 중반"
  },
  {
   "id": 103,
@@ -1440,7 +1440,7 @@ window.DOLMOA_PLACES = [
   "capacity": "룸 5개 · 6~60인 (24인룸 보증 18)",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJJ6a_ZQNYezURuV9_F2M7yIo",
-  "note": "호텔 지하1층 뷔페 · 대관료·보증 없음 · 평일 점심 5만원대 후반/주말 7만원대 중반 · 돌상은 지정 2개 업체만"
+  "note": "호텔 지하1층 뷔페 · 대관료 · 보증 없음 · 평일 점심 5만원대 후반/주말 7만원대 중반 · 돌상은 지정 2개 업체만"
  },
  {
   "id": 104,
@@ -1454,7 +1454,7 @@ window.DOLMOA_PLACES = [
   "capacity": "12~22인 · 한 타임 한 팀",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJB-odiG5YezUR7td9VluJAjg",
-  "note": "돌상·전문 사회·성장영상·음료·주류 무료 포함 · 기본금 90만·식대 6만원대 후반"
+  "note": "돌상 · 전문 사회 · 성장영상 · 음료 · 주류 무료 포함 · 기본금 90만 · 식대 6만원대 후반"
  },
  {
   "id": 105,
@@ -1468,7 +1468,7 @@ window.DOLMOA_PLACES = [
   "capacity": "L룸 16석 / R룸 24석 / 전체 40석",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJK3DyT_lXezURIyYgGLJ4ob8",
-  "note": "L 보증 12·R 보증 16·전체 24 · 기본금 90만(전체 140만)"
+  "note": "L 보증 12 · R 보증 16 · 전체 24 · 기본금 90만(전체 140만)"
  },
  {
   "id": 106,
@@ -1482,7 +1482,7 @@ window.DOLMOA_PLACES = [
   "capacity": "10~80인 · 타임당 한 팀",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJXzFsLDJZezURwucVVwP8rd8",
-  "note": "온실형 공간 · 기본금 200만(돌상·게스트 테이블 생화·사회·4시간 대관)·식대 6만원대 후반(부가세 별도) · 외부 돌상 불가"
+  "note": "온실형 공간 · 기본금 200만(돌상 · 게스트 테이블 생화 · 사회 · 4시간 대관) · 식대 6만원대 후반(부가세 별도) · 외부 돌상 불가"
  },
  {
   "id": 107,
@@ -1496,7 +1496,7 @@ window.DOLMOA_PLACES = [
   "capacity": "작은룸(PDR1) 10~16 / 큰룸 15~24 / 합실 25~40",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/24163080",
-  "note": "호텔 7층 · 외부 돌상 반입 가능·환복실·뷔페 오픈 전 스냅 촬영 · 2시간 30분"
+  "note": "호텔 7층 · 외부 돌상 반입 가능 · 환복실 · 뷔페 오픈 전 스냅 촬영 · 2시간 30분"
  },
  {
   "id": 108,
@@ -1510,7 +1510,7 @@ window.DOLMOA_PLACES = [
   "capacity": "그랜드볼룸 보증 250~400 / 토파즈·오닉스·사파이어홀 보증 50~150",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/27359609",
-  "note": "호텔 연회(병점구) · 뷔페 7만원·주차 400대 · 돌잔치/연회 운영"
+  "note": "호텔 연회(병점구) · 뷔페 7만원 · 주차 400대 · 돌잔치/연회 운영"
  },
  {
   "id": 109,
@@ -1521,10 +1521,10 @@ window.DOLMOA_PLACES = [
   "name": "라마다 바이 윈덤 동탄",
   "address": "경기 화성시 노작로 199",
   "phone": "031-8003-9200",
-  "capacity": "호텔 연회(규모 미확인)",
+  "capacity": "호텔 연회(규모 확인 중)",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJoUj9VC5EezURDhLEaCrYkos",
-  "note": "호텔(노작로 199) · 돌잔치 운영 여부 미확인"
+  "note": "호텔(노작로 199) · 돌잔치 운영 여부는 업체에 문의해 주세요"
  },
  {
   "id": 110,
@@ -1552,7 +1552,7 @@ window.DOLMOA_PLACES = [
   "capacity": "컨벤션 연회",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/611872357",
-  "note": "송산엔터타워 7층(새솔동) · 웨딩·연회"
+  "note": "송산엔터타워 7층(새솔동) · 웨딩 · 연회"
  },
  {
   "id": 112,
@@ -1576,11 +1576,11 @@ window.DOLMOA_PLACES = [
   "type": "② 호텔·프라이빗 대관",
   "name": "호텔 라뷔포레",
   "address": "경기 수원시 팔달구 권광로134번길 44-11",
-  "phone": "미확인",
+  "phone": "확인 중",
   "capacity": "가든 5번방 보증 20~25 / 가든 3번홀 최소 40~최대 70",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/1397534731",
-  "note": "호텔(구 호텔리츠, 수원시청역) · 식대 6만원대·대관료 없음 · 돌상 유료(55만)·외부 돌상 불가"
+  "note": "호텔(구 호텔리츠, 수원시청역) · 식대 6만원대 · 대관료 없음 · 돌상 유료(55만) · 외부 돌상 불가"
  },
  {
   "id": 114,
@@ -1594,7 +1594,7 @@ window.DOLMOA_PLACES = [
   "capacity": "소규모룸(소) 보증 8 / 56인룸 / 연회홀 70석",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/588342177",
-  "note": "호텔 연회(팔달구) · 식대 9만원대 후반·대관료 5만원 · 외부 돌상 반입 가능"
+  "note": "호텔 연회(팔달구) · 식대 9만원대 후반 · 대관료 5만원 · 외부 돌상 반입 가능"
  },
  {
   "id": 115,
@@ -1608,7 +1608,7 @@ window.DOLMOA_PLACES = [
   "capacity": "리옹 2·3홀 보증 15~최대 40 / 리옹 1홀 보증 40~최대 80",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/8038728",
-  "note": "호텔 6층(수원시청역) · 식대 8만원대·대관료 30만원대 · 외부 돌상 반입(제휴 면제)·수유실"
+  "note": "호텔 6층(수원시청역) · 식대 8만원대 · 대관료 30만원대 · 외부 돌상 반입(제휴 면제) · 수유실"
  },
  {
   "id": 116,
@@ -1622,7 +1622,7 @@ window.DOLMOA_PLACES = [
   "capacity": "2층 샴페인홀",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/27315730",
-  "note": "호텔 연회(수원역 앞) · 웨딩·연회 홀"
+  "note": "호텔 연회(수원역 앞) · 웨딩 · 연회 홀"
  },
  {
   "id": 117,
@@ -1636,7 +1636,7 @@ window.DOLMOA_PLACES = [
   "capacity": "PDR 1~4 보증 8~최대 45 / The SKY 18층 25~45",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/102290829",
-  "note": "호텔 16층 레스토랑 · 외부 돌상 반입비 30만원 · PDR4 40인 360만원·대관료 20만원"
+  "note": "호텔 16층 레스토랑 · 외부 돌상 반입비 30만원 · PDR4 40인 360만원 · 대관료 20만원"
  },
  {
   "id": 118,
@@ -1678,7 +1678,7 @@ window.DOLMOA_PLACES = [
   "capacity": "웨딩·파티홀(8~9층)",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/129186393",
-  "note": "화서역 앞 상가 8~9층 · 돌잔치·연회 문의"
+  "note": "화서역 앞 상가 8~9층 · 돌잔치 · 연회 문의"
  },
  {
   "id": 121,
@@ -1734,7 +1734,7 @@ window.DOLMOA_PLACES = [
   "capacity": "버스터미널 3~4층 연회·뷔페",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/621952280",
-  "note": "수원버스터미널 · 웨딩·연회"
+  "note": "수원버스터미널 · 웨딩 · 연회"
  },
  {
   "id": 125,
@@ -1748,7 +1748,7 @@ window.DOLMOA_PLACES = [
   "capacity": "보보스프라자 9~10층",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/1574920035",
-  "note": "영통역 · 웨딩·연회"
+  "note": "영통역 · 웨딩 · 연회"
  },
  {
   "id": 126,
@@ -1762,7 +1762,7 @@ window.DOLMOA_PLACES = [
   "capacity": "단독홀 100석",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJdS7y5RVRezURLJl5uQ23YqI",
-  "note": "처인구 광장프라자 6층 · 돌잔치 전문·야외 테라스 스냅·실물 돌상 패키지"
+  "note": "처인구 광장프라자 6층 · 돌잔치 전문 · 야외 테라스 스냅 · 실물 돌상 패키지"
  },
  {
   "id": 127,
@@ -1776,7 +1776,7 @@ window.DOLMOA_PLACES = [
   "capacity": "컨벤션 연회",
   "linkLabel": "지도",
   "linkUrl": "https://place.map.kakao.com/1000434675",
-  "note": "리빙파워센터 3층(기흥) · 칠순·돌잔치"
+  "note": "리빙파워센터 3층(기흥) · 칠순 · 돌잔치"
  },
  {
   "id": 128,
@@ -1818,7 +1818,7 @@ window.DOLMOA_PLACES = [
   "capacity": "150인 수용",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJ52mBYwBTezURFMwOWWosLcs",
-  "note": "양지면 · 대관 100만원·한상 7.8만/뷔페 8.5만 · 하루 1부(12시)"
+  "note": "양지면 · 대관 100만원 · 한상 7.8만/뷔페 8.5만 · 하루 1부(12시)"
  },
  {
   "id": 131,
@@ -1944,7 +1944,7 @@ window.DOLMOA_PLACES = [
   "capacity": "룸 8종 10~60인 (PDR 3+4·모모룸 20~22인)",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJwaNM6glYezURz83EKwJUnLk",
-  "note": "호텔 · 식대 11만원·보증 충족 시 대관비 면제 · 외부 돌상 가능 · 4시간 무료주차"
+  "note": "호텔 · 식대 11만원 · 보증 충족 시 대관비 면제 · 외부 돌상 가능 · 4시간 무료주차"
  },
  {
   "id": 140,
@@ -1958,7 +1958,7 @@ window.DOLMOA_PLACES = [
   "capacity": "10·20·60인 돌 패키지",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJSdaCThNZezUR8LNhHXmKqK0",
-  "note": "호텔 · 20인(루나홀) 380만원·초과 1인 13만원 · 19층 루프탑 촬영"
+  "note": "호텔 · 20인(루나홀) 380만원 · 초과 1인 13만원 · 19층 루프탑 촬영"
  },
  {
   "id": 141,
@@ -1972,7 +1972,7 @@ window.DOLMOA_PLACES = [
   "capacity": "뷔페홀 구역(10~100인)·미팅룸 20인",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJ72q6K8SnfDURklTIsLElpw4",
-  "note": "호텔 뷔페 · 식대 8만원대 후반·대관비 없음 · 외부 돌상 반입비 없음"
+  "note": "호텔 뷔페 · 식대 8만원대 후반 · 대관비 없음 · 외부 돌상 반입비 없음"
  },
  {
   "id": 142,
@@ -1986,7 +1986,7 @@ window.DOLMOA_PLACES = [
   "capacity": "그랜드볼룸 78~357 / 오크홀 42~81",
   "linkLabel": "지도",
   "linkUrl": "https://www.google.com/maps/place/?q=place_id:ChIJ53fg2B1ZezURls9v7RNaVtA",
-  "note": "호텔 연회(백현로 26) · 돌잔치 운영 여부 확인 필요"
+  "note": "호텔 연회(백현로 26) · 돌잔치 운영 여부는 업체에 문의해 주세요"
  },
  {
   "id": 143,
