@@ -149,7 +149,11 @@ footer { margin-top: 88px; border-top: 1px solid var(--line); padding: 34px 0 44
 .foot-links a:hover { color: var(--rose-deep); }
 .foot-note { max-width: 560px; font-size: 12px; color: var(--faint); line-height: 1.7; text-align: right; }
 .foot-note b { color: var(--ink-2); font-weight: 600; }
+.foot-contact { margin-top: 12px; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+.foot-contact a { color: var(--rose-deep); font-weight: 600; border-bottom: 1px solid var(--line-strong); padding-bottom: 1px; }
+.foot-contact a:hover { border-color: var(--rose-deep); }
 .foot-copy { margin-top: 18px; font-size: 11.5px; color: var(--faint); letter-spacing: 0.02em; }
+.form-note a, .alert-hint a, .cm-note a, .cert-hint a { color: var(--rose-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1020px) {
