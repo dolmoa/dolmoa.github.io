@@ -1,4 +1,4 @@
-/* 돌모아 v4 공통 스타일 — 화이트 + 더스티 로즈(#b4737f) 매거진 톤 · Gowun Batang */
+/* 돌모아 공통 스타일 — 화이트 + 더스티 로즈(#b4737f) 매거진 톤 · Gowun Batang */
 @font-face { font-family: "Gowun Batang"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/GowunBatang-Regular.ttf") format("truetype"); }
 @font-face { font-family: "Gowun Batang"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/GowunBatang-Bold.ttf") format("truetype"); }
 
@@ -57,6 +57,7 @@ nav.main-nav a::after { content: ""; position: absolute; left: 0; right: 100%; b
 nav.main-nav a:hover { color: var(--ink); }
 nav.main-nav a:hover::after, nav.main-nav a.active::after { right: 0; }
 nav.main-nav a.active { color: var(--ink); font-weight: 700; }
+nav.main-nav .nav-short { display: none; }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -165,7 +166,7 @@ footer { margin-top: 88px; border-top: 1px solid var(--line); padding: 34px 0 44
   .sec { padding-top: 44px; }
 }
 @media (max-width: 760px) {
-  :root { --nav-h: 86px; }
+  :root { --nav-h: 96px; }
   .wrap { padding: 0 20px; }
   .brand-name { font-size: 22px; }
   .brand-sub { display: none; }
@@ -174,11 +175,16 @@ footer { margin-top: 88px; border-top: 1px solid var(--line); padding: 34px 0 44
   .top-inner > .btn { order: 2; margin-left: auto; height: 36px; padding: 0 14px; font-size: 13px; }
   nav.main-nav {
     display: flex; order: 3; flex: 1 0 100%; width: 100%; min-width: 0;
-    margin: 2px 0 0; gap: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch;
-    scrollbar-width: none; border-top: 1px solid var(--line); padding: 1px 0 2px;
+    margin: 2px 0 0; gap: 12px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent;
+    border-top: 1px solid var(--line); padding: 4px 0 4px;
   }
-  nav.main-nav::-webkit-scrollbar { display: none; }
-  nav.main-nav a { flex: 0 0 auto; font-size: 12.5px; padding: 8px 0; letter-spacing: -0.02em; }
+  nav.main-nav::-webkit-scrollbar { height: 3px; }
+  nav.main-nav::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 999px; }
+  nav.main-nav::-webkit-scrollbar-track { background: transparent; }
+  nav.main-nav a { flex: 0 0 auto; font-size: 12px; padding: 8px 0; letter-spacing: -0.02em; }
+  nav.main-nav .nav-full { display: none; }
+  nav.main-nav .nav-short { display: inline; }
   .page-hero h1 { font-size: 27px; letter-spacing: -0.045em; }
   .page-hero .lead { font-size: 14.5px; }
   .field-grid { grid-template-columns: 1fr; }

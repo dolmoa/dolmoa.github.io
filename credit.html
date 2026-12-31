@@ -66,13 +66,28 @@
   .rule b em { font-style: normal; color: var(--rose-deep); }
   .rule span { display: block; margin-top: 3px; font-size: 13px; color: var(--muted); line-height: 1.65; }
 
-  /* ---------- 05 Extend ---------- */
-  .extend-card { border: 1px solid var(--line-strong); border-radius: 22px; padding: 30px 30px 28px; background: #fff; box-shadow: var(--shadow); }
-  .extend-card h2 { font-size: clamp(22px, 2.6vw, 30px); line-height: 1.4; }
-  .extend-card p { margin-top: 12px; font-size: 14.5px; color: var(--muted); line-height: 1.75; }
-  .extend-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-  .extend-chips li { display: inline-flex; align-items: center; height: 40px; padding: 0 17px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--rose-soft); color: var(--rose-deep); font-family: var(--serif); font-size: 14.5px; font-weight: 700; letter-spacing: -0.01em; }
-  .extend-chips li.soon { background: #fff; color: var(--faint); border-style: dashed; font-weight: 400; }
+  /* ---------- 05 Extend (돌잔치 끝나도 계속 쓰는 곳) ---------- */
+  .ext-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .ext-item { border: 1px solid var(--line); border-radius: 16px; padding: 22px 20px 20px; background: #fff; box-shadow: var(--shadow); min-width: 0; }
+  .ext-no { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-strong); font-family: var(--serif); font-size: 12px; color: var(--rose-deep); }
+  .ext-item h3 { margin-top: 14px; font-size: 17px; line-height: 1.4; }
+  .ext-item p { margin-top: 5px; font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+  .ext-studio { margin-top: 16px; border: 1px solid var(--line-strong); border-radius: 22px; padding: 26px 28px 24px; background: linear-gradient(180deg, #fdfafb 0%, #f9f0f2 100%); box-shadow: var(--shadow); }
+  .ext-studio-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .ext-soon { display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 999px; border: 1px dashed var(--line-strong); background: #fff; color: var(--rose-deep); font-size: 11.5px; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; }
+  .ext-studio h3 { font-size: clamp(19px, 2.2vw, 24px); line-height: 1.4; }
+  .ext-studio p { margin-top: 12px; font-size: 14px; color: var(--muted); line-height: 1.75; }
+  .ext-studio p b { color: var(--rose-deep); font-weight: 600; }
+  .ext-studio-cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+
+  .ext-gift { margin-top: 16px; border: 1px solid var(--line); border-radius: 22px; padding: 26px 28px 24px; background: #fff; }
+  .ext-gift .eyebrow { margin-bottom: 8px; }
+  .ext-gift h3 { font-size: clamp(19px, 2.2vw, 24px); line-height: 1.4; }
+  .ext-gift-list { margin-top: 16px; border-top: 1px solid var(--line); }
+  .ext-gift-list li { display: grid; grid-template-columns: 220px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .ext-gift-list b { font-size: 14px; color: var(--ink); font-weight: 700; line-height: 1.55; }
+  .ext-gift-list span { font-size: 13px; color: var(--muted); line-height: 1.65; }
   .extend-note { margin-top: 16px; font-size: 12px; color: var(--faint); }
 
   .end-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 8px; }
@@ -90,8 +105,14 @@
     .perk-strip li:nth-child(odd) { padding-left: 0; border-left: 0; }
     .perk-strip li:nth-child(n+3) { border-top: 1px solid var(--line); }
   }
+  @media (max-width: 900px) {
+    .ext-grid { grid-template-columns: 1fr; gap: 10px; }
+  }
   @media (max-width: 760px) {
-    .double-card, .extend-card { padding: 22px 16px 20px; border-radius: 18px; }
+    .double-card { padding: 22px 16px 20px; border-radius: 18px; }
+    .ext-studio, .ext-gift { padding: 22px 16px 18px; border-radius: 18px; }
+    .ext-gift-list li { grid-template-columns: 1fr; gap: 4px; }
+    .ext-studio-cta .btn { flex: 1 1 auto; }
     .double-grid { grid-template-columns: 1fr; gap: 12px; }
     .evt { padding: 18px 16px 16px; }
     .perk-strip { grid-template-columns: 1fr; }
@@ -117,11 +138,13 @@
       <span class="brand-sub">DOLMOA</span>
     </a>
     <nav class="main-nav" aria-label="주요 페이지">
-      <a href="index.html#calculator">10초 계산기</a>
-      <a href="places.html">장소 148곳</a>
-      <a href="deals.html">빈자리 특가</a>
-      <a href="credit.html" class="active" aria-current="page">크레딧 혜택</a>
-      <a href="checklist.html">체크리스트</a>
+      <a href="index.html#calculator"><span class="nav-full">10초 계산기</span><span class="nav-short">계산기</span></a>
+      <a href="places.html"><span class="nav-full">장소 148곳</span><span class="nav-short">장소 148</span></a>
+      <a href="deals.html"><span class="nav-full">빈자리 특가</span><span class="nav-short">특가</span></a>
+      <a href="credit.html" class="active" aria-current="page"><span class="nav-full">크레딧 혜택</span><span class="nav-short">크레딧</span></a>
+      <a href="checklist.html"><span class="nav-full">체크리스트</span><span class="nav-short">체크리스트</span></a>
+      <a href="vote.html"><span class="nav-full">1초 투표</span><span class="nav-short">1초 투표</span></a>
+      <a href="reviews.html"><span class="nav-full">후기</span><span class="nav-short">후기</span></a>
     </nav>
     <a class="btn primary sm" href="index.html#partner">입점 문의</a>
   </div>
@@ -137,7 +160,8 @@
         <span class="hero-pill">친구 추천 예약 확정 <b>+6만</b></span>
         <span class="hero-pill">행사 완료+솔직 후기 <b>+3~4만</b></span>
         <span class="hero-pill">맘카페 글 <b>+3,000</b></span>
-        <span class="hero-pill">현금 출금 불가 · 돌모아 예약·결제에만 사용</span>
+        <span class="hero-pill">돌잔치 끝난 뒤 <b>사용처 확장</b></span>
+        <span class="hero-pill">현금 출금 불가 · 돌모아 예약·결제에 사용</span>
       </div>
     </div>
   </section>
@@ -270,8 +294,8 @@
         <li class="rule">
           <svg class="rule-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2.5"/><path d="M4 10h16"/><path d="M8 15h3"/></svg>
           <div>
-            <b><em>현금 출금 불가</em> · 돌모아 예약·결제에만 사용</b>
-            <span>크레딧은 돌모아에서 예약·결제할 때만 쓸 수 있어요.</span>
+            <b><em>현금 출금 불가</em> · 돌모아 예약·결제에 사용</b>
+            <span>크레딧은 현금으로 출금할 수 없어요. 돌모아 예약·결제에 쓰고, 큰 기여로 모은 크레딧은 모바일 기프티콘으로도 교환할 수 있어요.</span>
           </div>
         </li>
       </ul>
@@ -280,17 +304,50 @@
 
   <section class="sec" aria-labelledby="extTitle">
     <div class="wrap">
-      <div class="extend-card">
-        <p class="eyebrow"><span class="num">05</span> — 앞으로의 사용처</p>
-        <h2 id="extTitle">돌잔치가 끝나도 계속 쓸 수 있어요</h2>
-        <p>돌모아 크레딧은 돌잔치에서 끝나지 않아요. 돌잔치 이후에도 <b>가족 스냅 · 답례품 · 생일 케이크</b>로도 쓸 수 있게 넓혀 갈게요.</p>
-        <ul class="extend-chips" aria-label="확장 예정 사용처">
-          <li>가족 스냅</li>
-          <li>답례품</li>
-          <li>생일 케이크</li>
-          <li class="soon">두돌 · 파티 (준비 중)</li>
+      <div class="sec-head">
+        <p class="eyebrow"><span class="num">05</span> — 돌잔치가 끝난 뒤에도</p>
+        <h2 id="extTitle">돌잔치 끝나도 계속 쓰는 곳</h2>
+        <p class="sec-lead">돌모아 크레딧은 돌잔치로 끝나지 않아요. 아기가 자라는 동안 이어지는 모임과 촬영에서도 그대로 쓸 수 있게 넓혀 가요.</p>
+      </div>
+
+      <ul class="ext-grid" aria-label="돌잔치 이후 사용처">
+        <li class="ext-item">
+          <span class="ext-no">01</span>
+          <h3>두 돌 · 세 돌 파티</h3>
+          <p>돌잔치에 이어 두 돌·세 돌 생일 파티 공간과 상차림까지.</p>
+        </li>
+        <li class="ext-item">
+          <span class="ext-no">02</span>
+          <h3>주니어 · 가족 스냅</h3>
+          <p>아기가 자란 뒤에도 남기는 주니어·가족 스냅 촬영.</p>
+        </li>
+        <li class="ext-item">
+          <span class="ext-no">03</span>
+          <h3>부모님 환갑 · 칠순 모임</h3>
+          <p>가족이 모이는 환갑·칠순 모임 장소와 식사까지.</p>
+        </li>
+      </ul>
+
+      <div class="ext-studio">
+        <div class="ext-studio-head">
+          <span class="ext-soon">제휴 오픈 예정</span>
+          <h3>베이비 · 주니어 스튜디오 제휴</h3>
+        </div>
+        <p>경기 남부(동탄·화성 · 수원·광교 · 용인)의 <b>베이비·주니어·가족 스튜디오</b>도 돌모아 입점을 준비하고 있어요. 제휴가 열리면 돌잔치가 끝난 뒤 받은 크레딧도 그대로 쓸 수 있어요. 사진관 사장님의 입점 문의도 환영합니다.</p>
+        <div class="ext-studio-cta">
+          <a class="btn ghost sm" href="index.html#partner">스튜디오 입점 문의</a>
+          <a class="btn ghost sm" href="reviews.html">돌잔치 후기 보기</a>
+        </div>
+      </div>
+
+      <div class="ext-gift">
+        <p class="eyebrow">큰 기여 리워드</p>
+        <h3>후기 · 추천으로 모은 크레딧은 기프티콘으로도</h3>
+        <ul class="ext-gift-list">
+          <li><b>실제 사진 후기 · 친구 추천 예약 확정</b><span>큰 기여로 모은 크레딧은 모바일 기프티콘으로 교환할 수 있어요. 5,000 크레딧부터 교환할 수 있고, 친구에게 선물 쿠폰으로 양도하는 방법도 함께 준비하고 있어요.</span></li>
+          <li><b>투표 · 댓글 같은 가벼운 활동</b><span>가볍게 참여해 모은 크레딧은 돌모아 예약·결제에 쓸 수 있어요.</span></li>
         </ul>
-        <p class="extend-note">※ 새로운 사용처는 정식 오픈 후 차례로 열어요.</p>
+        <p class="extend-note">※ 교환 조건과 방법은 정식 오픈 때 확정돼요. 새로운 사용처도 차례로 열려요.</p>
       </div>
     </div>
   </section>
@@ -318,10 +375,12 @@
           <a href="deals.html">빈자리 특가</a>
           <a href="credit.html">크레딧 혜택</a>
           <a href="checklist.html">체크리스트</a>
+          <a href="vote.html">1초 투표</a>
+          <a href="reviews.html">후기</a>
         </nav>
         <p class="foot-contact">문의 · <a href="mailto:dolmoa2027@gmail.com">dolmoa2027@gmail.com</a> · 카카오톡 채널 오픈 준비 중</p>
       </div>
-      <p class="foot-note">지금은 오픈을 준비 중이며, 크레딧 금액과 조건은 정식 오픈 때 확정돼요. 크레딧은 현금으로 출금할 수 없고, 돌모아 예약·결제에만 쓸 수 있어요.</p>
+      <p class="foot-note">지금은 오픈을 준비 중이며, 크레딧 금액과 조건은 정식 오픈 때 확정돼요. 크레딧은 현금으로 출금할 수 없고, 돌모아 예약·결제와 큰 기여 크레딧의 기프티콘 교환에만 쓸 수 있어요.</p>
     </div>
     <p class="foot-copy">© 2026 돌모아</p>
   </div>

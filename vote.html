@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>1초 투표 — 돌잔치 준비맘 선택 | 돌모아</title>
+<meta name="description" content="돌잔치 준비맘들이 가장 고민하는 질문 5가지에 버튼 하나로 1초 만에 참여하는 돌모아 1초 투표. 답례품·한복·초대 범위·돌상·스냅, 다른 준비맘들의 선택 비율을 바로 확인해 보세요.">
+<link rel="stylesheet" href="dolmoa-common.css">
+<style>
+  /* ---------- Hero note ---------- */
+  .vote-notice { display: flex; align-items: flex-start; gap: 10px; margin-top: 24px; padding: 14px 18px; border: 1px dashed var(--line-strong); border-radius: 14px; background: var(--surface); font-size: 13px; color: var(--muted); line-height: 1.65; }
+  .vote-notice b { color: var(--rose-deep); font-weight: 700; }
+  .vote-notice .dot { flex: 0 0 auto; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: var(--rose); opacity: .6; }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .hero-pill { display: inline-flex; align-items: baseline; gap: 7px; height: 38px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .hero-pill b { font-family: var(--serif); font-size: 15px; color: var(--rose-deep); letter-spacing: -0.02em; }
+
+  /* ---------- Vote cards ---------- */
+  .vote-list { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .vote-card { border: 1px solid var(--line); border-radius: 20px; background: #fff; padding: 24px 24px 20px; box-shadow: var(--shadow); min-width: 0; }
+  .vc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .vc-no { font-family: var(--serif); font-size: 13px; color: var(--faint); letter-spacing: 0.08em; }
+  .vc-badge { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 11px; border-radius: 999px; border: 1px dashed var(--line-strong); background: var(--surface); color: var(--muted); font-size: 11.5px; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; }
+  .vc-badge i { width: 6px; height: 6px; border-radius: 50%; background: var(--rose); opacity: .55; }
+  .vc-q { margin-top: 10px; font-size: clamp(20px, 2.4vw, 24px); line-height: 1.4; letter-spacing: -0.03em; }
+  .vc-sub { margin-top: 5px; font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+  .vc-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .vc-opt { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-width: 0; min-height: 66px; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; text-align: left; overflow: hidden; transition: border-color .18s ease, background-color .18s ease; }
+  .vc-opt:hover { border-color: var(--line-strong); }
+  .vc-opt:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+  .vc-opt[aria-pressed="true"] { border-color: var(--rose-deep); }
+  .vc-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; background: linear-gradient(90deg, rgba(180, 115, 127, .13), rgba(180, 115, 127, .06)); transition: width .55s cubic-bezier(.22, .8, .3, 1); pointer-events: none; }
+  .vc-opt[aria-pressed="true"] .vc-fill { background: linear-gradient(90deg, rgba(180, 115, 127, .24), rgba(180, 115, 127, .10)); }
+  .vc-label { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .vc-label b { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 15.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; line-height: 1.4; }
+  .vc-label small { font-size: 12px; color: var(--muted); line-height: 1.5; font-weight: 400; }
+  .vc-mine { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 999px; background: var(--rose-deep); color: #fff; font-size: 10.5px; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; }
+  .vc-pct { position: relative; z-index: 1; flex: 0 0 auto; font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--rose-deep); letter-spacing: -0.02em; opacity: 0; transition: opacity .25s ease; white-space: nowrap; }
+  .vc-opt[aria-pressed="true"] .vc-pct { color: var(--rose-deep); }
+  .vote-card.voted .vc-pct { opacity: 1; }
+  .vote-card.voted .vc-opt[aria-pressed="false"] .vc-pct { color: var(--muted); font-weight: 400; }
+  .vc-foot { margin-top: 14px; font-size: 12px; color: var(--faint); line-height: 1.6; }
+
+  .vote-foot-cta { display: flex; justify-content: center; margin-top: 28px; }
+
+  /* ---------- Suggest (투표 주제 제보) ---------- */
+  .suggest-card { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 32px; align-items: start; border: 1px solid var(--line-strong); border-radius: 22px; padding: 32px 30px 30px; background: linear-gradient(180deg, #fdfafb 0%, #f9f0f2 100%); box-shadow: var(--shadow); }
+  .suggest-card h2 { font-size: clamp(23px, 2.7vw, 31px); line-height: 1.4; letter-spacing: -0.03em; }
+  .suggest-card .sec-lead { margin-top: 12px; font-size: 14.5px; }
+  .suggest-form { display: grid; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 20px 18px; }
+  .suggest-form .field-grid { gap: 10px; }
+  .suggest-form label { display: grid; gap: 5px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); min-width: 0; }
+  .suggest-form .lb { display: block; }
+  .suggest-form .req { color: var(--rose-deep); }
+  .suggest-form .opt { color: var(--faint); font-weight: 400; }
+  .suggest-form .btn { margin-top: 4px; height: 50px; font-size: 15px; }
+  .suggest-err { font-size: 12px; color: #b04a5a; font-weight: 600; }
+  .suggest-hint { font-size: 11.5px; color: var(--faint); line-height: 1.6; }
+  .suggest-done { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px 22px 20px; text-align: center; }
+  .suggest-done .done-ic { width: 54px; height: 54px; border-radius: 50%; background: var(--rose-soft); margin: 0 auto; display: flex; align-items: center; justify-content: center; }
+  .suggest-done .done-ic svg { width: 24px; height: 24px; stroke: var(--rose-deep); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .suggest-done h3 { margin-top: 14px; font-size: 20px; }
+  .suggest-done p { margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .suggest-done p b { color: var(--ink-2); }
+  .suggest-done .btn { margin-top: 16px; }
+
+  @media (max-width: 900px) {
+    .suggest-card { grid-template-columns: 1fr; gap: 22px; padding: 26px 20px 22px; }
+  }
+  @media (max-width: 760px) {
+    .vote-card { padding: 18px 16px 16px; border-radius: 18px; }
+    .vc-q { font-size: 19px; }
+    .vc-sub { font-size: 13px; }
+    .vote-notice { padding: 13px 14px; }
+    .vote-notice .dot { display: none; }
+    .hero-pill { height: 34px; padding: 0 12px; font-size: 12px; }
+    .hero-pill b { font-size: 13.5px; }
+    .suggest-card { padding: 22px 16px 18px; border-radius: 18px; }
+    .suggest-form { padding: 16px 14px 14px; }
+    .suggest-form .field-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .vc-opts { grid-template-columns: 1fr; gap: 10px; }
+    .vc-opt { min-height: 60px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="index.html" aria-label="돌모아 홈">
+      <span class="brand-name">돌모아<span class="brand-dot">.</span></span>
+      <span class="brand-sub">DOLMOA</span>
+    </a>
+    <nav class="main-nav" aria-label="주요 페이지">
+      <a href="index.html#calculator"><span class="nav-full">10초 계산기</span><span class="nav-short">계산기</span></a>
+      <a href="places.html"><span class="nav-full">장소 148곳</span><span class="nav-short">장소 148</span></a>
+      <a href="deals.html"><span class="nav-full">빈자리 특가</span><span class="nav-short">특가</span></a>
+      <a href="credit.html"><span class="nav-full">크레딧 혜택</span><span class="nav-short">크레딧</span></a>
+      <a href="checklist.html"><span class="nav-full">체크리스트</span><span class="nav-short">체크리스트</span></a>
+      <a href="vote.html" class="active" aria-current="page"><span class="nav-full">1초 투표</span><span class="nav-short">1초 투표</span></a>
+      <a href="reviews.html"><span class="nav-full">후기</span><span class="nav-short">후기</span></a>
+    </nav>
+    <a class="btn primary sm" href="index.html#partner">입점 문의</a>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero" aria-labelledby="voteTitle">
+    <div class="wrap">
+      <p class="eyebrow">돌모아 1초 투표 · 버튼 하나로 참여</p>
+      <h1 id="voteTitle">준비맘들은<br><em>이렇게 고르고 있어요</em></h1>
+      <p class="lead">돌잔치 준비에서 가장 고민되는 질문 5가지예요. 선택지를 누르면 <b>1초 만에 내 선택</b>이 남고, 다른 준비맘들의 선택 비율이 바로 보여요.</p>
+      <div class="hero-pills" aria-label="1초 투표 안내">
+        <span class="hero-pill">질문 <b>5가지</b></span>
+        <span class="hero-pill">버튼 하나로 <b>1초 참여</b></span>
+        <span class="hero-pill">내 선택은 <b>이 기기에 저장</b></span>
+      </div>
+      <div class="vote-notice" role="note">
+        <span class="dot" aria-hidden="true"></span>
+        <p><b>예시 집계 안내</b> · 지금은 실제 참여가 쌓이기 전이라 <b>예시 집계</b>로 비율을 보여 드려요. 내가 누른 선택은 이 기기에만 저장되고, 실제 참여가 모이면 실제 비율로 바뀌어요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="voteListTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="num">01</span> — 오늘의 질문 5</p>
+        <h2 id="voteListTitle">눌러서 내 선택을 남겨 보세요</h2>
+        <p class="sec-lead">한 질문에 하나만 고를 수 있고, <b>다른 선택지를 다시 누르면 언제든 바꿀 수 있어요</b>. 고른 내용은 이 기기에만 저장돼요.</p>
+      </div>
+
+      <div class="vote-list" id="voteList">
+        <article class="vote-card" data-vote="v1" data-a="12" data-b="9">
+          <div class="vc-top">
+            <span class="vc-no">01</span>
+            <span class="vc-badge"><i></i>예시 집계</span>
+          </div>
+          <h3 class="vc-q">답례품, 수건 vs 꿀·잡곡?</h3>
+          <p class="vc-sub">손님께 드릴 돌잔치 답례품, 더 마음이 가는 쪽은?</p>
+          <div class="vc-opts" role="group" aria-label="01 답례품 선택">
+            <button class="vc-opt" type="button" data-opt="0" aria-pressed="false">
+              <span class="vc-fill" aria-hidden="true"></span>
+              <span class="vc-label"><b><span class="vc-name">수건</span><span class="vc-mine" hidden>내 선택</span></b><small>실용적이고 무난한 기본 답례품</small></span>
+              <span class="vc-pct" aria-hidden="true"></span>
+            </button>
+            <button class="vc-opt" type="button" data-opt="1" aria-pressed="false">
+              <span class="vc-fill" aria-hidden="true"></span>
+              <span class="vc-label"><b><span class="vc-name">꿀 · 잡곡</span><span class="vc-mine" hidden>내 선택</span></b><small>받는 분이 바로 쓸 수 있는 먹거리</small></span>
+              <span class="vc-pct" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="vc-foot" aria-live="polite">선택지를 누르면 비율이 바로 보여요 · 지금은 예시 집계예요</p>
+        </article>
+
+        <article class="vote-card" data-vote="v2" data-a="14" data-b="11">
+          <div class="vc-top">
+            <span class="vc-no">02</span>
+            <span class="vc-badge"><i></i>예시 집계</span>
+          </div>
+          <h3 class="vc-q">아기 한복, 화이트 vs 파스텔·색동?</h3>
+          <p class="vc-sub">돌사진에 입힐 돌복, 어떤 분위기가 좋으세요?</p>
+          <div class="vc-opts" role="group" aria-label="02 한복 선택">
+            <button class="vc-opt" type="button" data-opt="0" aria-pressed="false">
+              <span class="vc-fill" aria-hidden="true"></span>
+              <span class="vc-label"><b><span class="vc-name">화이트</span><span class="vc-mine" hidden>내 선택</span></b><small>어떤 배경에도 어울리는 깔끔한 기본</small></span>
+              <span class="vc-pct" aria-hidden="true"></span>
+            </button>
+            <button class="vc-opt" type="button" data-opt="1" aria-pressed="false">
+              <span class="vc-fill" aria-hidden="true"></span>
+              <span class="vc-label"><b><span class="vc-name">파스텔 · 색동</span><span class="vc-mine" hidden>내 선택</span></b><small>화사하고 돌답게 눈에 띄는 색</small></span>
+              <span class="vc-pct" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="vc-foot" aria-live="polite">선택지를 누르면 비율이 바로 보여요 · 지금은 예시 집계예요</p>
+        </article>
+
+        <article class="vote-card" data-vote="v3" data-a="13" data-b="8">
+          <div class="vc-top">
+            <span class="vc-no">03</span>
+            <span class="vc-badge"><i></i>예시 집계</span>
+          </div>
+          <h3 class="vc-q">초대 범위, 가족끼리 vs 지인까지?</h3>
+          <p class="vc-sub">돌잔치 손님, 어디까지 모시고 싶으세요?</p>
+          <div class="vc-opts" role="group" aria-label="03 초대 범위 선택">
+            <button class="vc-opt" type="button" data-opt="0" aria-pressed="false">
+              <span class="vc-fill" aria-hidden="true"></span>
+              <span class="vc-label"><b><span class="vc-name">가족끼리 10~15명</span><span class="vc-mine" hidden>내 선택</span></b><small>양가 가족 중심으로 조용하고 편하게</small></span>
+              <span class="vc-pct" aria-hidden="true"></span>
+            </button>
+            <button class="vc-opt" type="button" data-opt="1" aria-pressed="false">
+              <span class="vc-fill" aria-hidden="true"></span>
+              <span class="vc-label"><b><span class="vc-name">지인 포함 30명+</span><span class="vc-mine" hidden>내 선택</span></b><small>친구·지인까지 함께, 더 북적이게</small></span>
+              <span class="vc-pct" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="vc-foot" aria-live="polite">선택지를 누르면 비율이 바로 보여요 · 지금은 예시 집계예요</p>
+        </article>
+
+        <article class="vote-card" data-vote="v4" data-a="9" data-b="12">
+          <div class="vc-top">
+            <span class="vc-no">04</span>
+            <span class="vc-badge"><i></i>예시 집계</span>
+          </div>
+          <h3 class="vc-q">돌상, 전통 vs 현대 미니멀?</h3>
+          <p class="vc-sub">돌상은 어떤 분위기로 차리고 싶으세요?</p>
+          <div class="vc-opts" role="group" aria-label="04 돌상 선택">
+            <button class="vc-opt" type="button" data-opt="0" aria-pressed="false">
+              <span class="vc-fill" aria-hidden="true"></span>
+              <span class="vc-label"><b><span class="vc-name">전통 돌상</span><span class="vc-mine" hidden>내 선택</span></b><small>쌀·떡·과일 가득, 정겨운 상차림</small></span>
+              <span class="vc-pct" aria-hidden="true"></span>
+            </button>
+            <button class="vc-opt" type="button" data-opt="1" aria-pressed="false">
+              <span class="vc-fill" aria-hidden="true"></span>
+              <span class="vc-label"><b><span class="vc-name">현대 미니멀</span><span class="vc-mine" hidden>내 선택</span></b><small>풍선·데코 중심, 사진에 담기 좋게</small></span>
+              <span class="vc-pct" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="vc-foot" aria-live="polite">선택지를 누르면 비율이 바로 보여요 · 지금은 예시 집계예요</p>
+        </article>
+
+        <article class="vote-card" data-vote="v5" data-a="15" data-b="6">
+          <div class="vc-top">
+            <span class="vc-no">05</span>
+            <span class="vc-badge"><i></i>예시 집계</span>
+          </div>
+          <h3 class="vc-q">돌스냅 결과물, 데이터형 vs 앨범형?</h3>
+          <p class="vc-sub">촬영 결과물, 어떤 형태로 받고 싶으세요?</p>
+          <div class="vc-opts" role="group" aria-label="05 스냅 결과물 선택">
+            <button class="vc-opt" type="button" data-opt="0" aria-pressed="false">
+              <span class="vc-fill" aria-hidden="true"></span>
+              <span class="vc-label"><b><span class="vc-name">데이터형</span><span class="vc-mine" hidden>내 선택</span></b><small>보정 원본 파일을 받아 직접 인화</small></span>
+              <span class="vc-pct" aria-hidden="true"></span>
+            </button>
+            <button class="vc-opt" type="button" data-opt="1" aria-pressed="false">
+              <span class="vc-fill" aria-hidden="true"></span>
+              <span class="vc-label"><b><span class="vc-name">앨범형</span><span class="vc-mine" hidden>내 선택</span></b><small>실물 앨범·액자까지 받는 패키지</small></span>
+              <span class="vc-pct" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="vc-foot" aria-live="polite">선택지를 누르면 비율이 바로 보여요 · 지금은 예시 집계예요</p>
+        </article>
+      </div>
+
+      <div class="vote-foot-cta">
+        <a class="btn ghost" href="#suggest">+ 나도 투표 주제 올리기</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="suggest" aria-labelledby="suggestTitle">
+    <div class="wrap">
+      <div class="suggest-card">
+        <div>
+          <p class="eyebrow"><span class="num">02</span> — 투표 주제 제보</p>
+          <h2 id="suggestTitle">+ 나도 투표 주제 올리기</h2>
+          <p class="sec-lead">궁금한 질문이 있으면 <b>질문과 선택지</b>를 적어서 보내 주세요. 채택된 주제는 1초 투표에 올라가요.</p>
+        </div>
+
+        <form class="suggest-form" id="suggestFormEl" novalidate>
+          <label><span class="lb">질문 <span class="req">*</span></span>
+            <input name="question" id="suggestQuestion" type="text" placeholder="예: 돌잡이 상은 무엇으로 차리나요?" maxlength="80" autocomplete="off">
+          </label>
+          <div class="field-grid">
+            <label><span class="lb">선택지 1 <span class="opt">(선택)</span></span>
+              <input name="opt1" id="suggestOpt1" type="text" placeholder="예: 전통 과일·떡" maxlength="40" autocomplete="off">
+            </label>
+            <label><span class="lb">선택지 2 <span class="opt">(선택)</span></span>
+              <input name="opt2" id="suggestOpt2" type="text" placeholder="예: 미니멀 풍선 데코" maxlength="40" autocomplete="off">
+            </label>
+          </div>
+          <label><span class="lb">닉네임 <span class="opt">(선택)</span></span>
+            <input name="nick" id="suggestNick" type="text" placeholder="예: 동탄 9월맘" maxlength="20" autocomplete="off">
+          </label>
+          <p class="suggest-err" id="suggestErr" hidden>궁금한 질문을 한 줄 적어 주세요.</p>
+          <p class="suggest-hint">※ 지금은 이메일(<a href="mailto:dolmoa2027@gmail.com">dolmoa2027@gmail.com</a>)로 주제를 받고 있어요. '주제 제보 보내기'를 누르면 질문과 선택지가 메일에 그대로 담겨요.</p>
+          <button class="btn primary wide" type="submit">주제 제보 보내기</button>
+        </form>
+
+        <div class="suggest-done" id="suggestDone" hidden>
+          <div class="done-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h3>메일 앱으로 제보 보내기</h3>
+          <p id="suggestDoneMsg">—</p>
+          <p style="margin-top:6px">'이메일로 바로 보내기'를 누르면 메일 앱에 받는 사람 <b>dolmoa2027@gmail.com</b>과 질문이 그대로 채워져 열려요. 메일 앱이 열리지 않으면 dolmoa2027@gmail.com으로 직접 보내 주세요.</p>
+          <a class="btn primary wide" id="suggestMail" href="mailto:dolmoa2027@gmail.com">이메일로 바로 보내기</a>
+          <button class="btn ghost sm" type="button" id="suggestAgain">다시 쓰기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="다음 단계">
+    <div class="wrap">
+      <div class="cta-row" style="justify-content:center">
+        <a class="btn primary" href="reviews.html">돌잔치 후기 보기</a>
+        <a class="btn ghost" href="index.html#calculator">10초 계산기로 예산 잡기</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <div>
+        <div class="foot-brand"><span class="brand-name">돌모아<span class="brand-dot">.</span></span></div>
+        <p class="foot-tag">경기 남부 돌잔치 매칭 플랫폼 · 준비 중</p>
+        <nav class="foot-links" aria-label="페이지 바로가기">
+          <a href="index.html#calculator">10초 계산기</a>
+          <a href="places.html">장소 148곳</a>
+          <a href="deals.html">빈자리 특가</a>
+          <a href="credit.html">크레딧 혜택</a>
+          <a href="checklist.html">체크리스트</a>
+          <a href="vote.html">1초 투표</a>
+          <a href="reviews.html">후기</a>
+        </nav>
+        <p class="foot-contact">문의 · <a href="mailto:dolmoa2027@gmail.com">dolmoa2027@gmail.com</a> · 카카오톡 채널 오픈 준비 중</p>
+      </div>
+      <p class="foot-note">지금은 오픈을 준비 중이에요. 1초 투표의 비율은 실제 참여가 모이기 전까지 예시 집계로 보여 드리고, 내가 누른 선택은 이 기기에만 저장돼요.</p>
+    </div>
+    <p class="foot-copy">© 2026 돌모아</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var KEY = "dolmoa_votes_v1";
+  var DOLMOA_EMAIL = "dolmoa2027@gmail.com";
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".vote-card"));
+  var state = load();
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return {};
+      var data = JSON.parse(raw);
+      return (data && typeof data === "object") ? data : {};
+    } catch (e) { return {}; }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* 저장 불가 환경은 조용히 무시 */ }
+  }
+
+  function renderCard(card) {
+    var id = card.getAttribute("data-vote");
+    var counts = [parseInt(card.getAttribute("data-a"), 10) || 0, parseInt(card.getAttribute("data-b"), 10) || 0];
+    var sel = state[id];
+    var has = (sel === 0 || sel === 1);
+    if (has) counts[sel] += 1;
+    var total = counts[0] + counts[1];
+    var pct0 = total ? Math.round(counts[0] / total * 100) : 0;
+    var pct = [pct0, 100 - pct0];
+    var opts = Array.prototype.slice.call(card.querySelectorAll(".vc-opt"));
+    var pickedName = "";
+    opts.forEach(function (btn, i) {
+      var pressed = has && sel === i;
+      btn.setAttribute("aria-pressed", pressed ? "true" : "false");
+      var fill = btn.querySelector(".vc-fill");
+      var pctEl = btn.querySelector(".vc-pct");
+      var mine = btn.querySelector(".vc-mine");
+      if (has) {
+        fill.style.width = pct[i] + "%";
+        pctEl.textContent = pct[i] + "%";
+        if (mine) mine.hidden = !pressed;
+        if (pressed) {
+          var nm = btn.querySelector(".vc-name");
+          pickedName = nm ? nm.textContent.trim() : "";
+        }
+      } else {
+        fill.style.width = "0%";
+        pctEl.textContent = "";
+        if (mine) mine.hidden = true;
+      }
+    });
+    card.classList.toggle("voted", has);
+    var foot = card.querySelector(".vc-foot");
+    if (foot) {
+      foot.textContent = has
+        ? "예시 집계 기준 비율이에요 · 내 선택: " + pickedName + " (다른 선택지를 누르면 바꿀 수 있어요)"
+        : "선택지를 누르면 비율이 바로 보여요 · 지금은 예시 집계예요";
+    }
+  }
+
+  cards.forEach(function (card) {
+    var id = card.getAttribute("data-vote");
+    var opts = Array.prototype.slice.call(card.querySelectorAll(".vc-opt"));
+    opts.forEach(function (btn, i) {
+      btn.addEventListener("click", function () {
+        state[id] = i;
+        save();
+        renderCard(card);
+      });
+    });
+    renderCard(card);
+  });
+
+  /* --- 투표 주제 제보 폼 --- */
+  var form = document.getElementById("suggestFormEl");
+  var done = document.getElementById("suggestDone");
+  var doneMsg = document.getElementById("suggestDoneMsg");
+  var err = document.getElementById("suggestErr");
+  var mailBtn = document.getElementById("suggestMail");
+  var againBtn = document.getElementById("suggestAgain");
+  var qEl = document.getElementById("suggestQuestion");
+  var opt1El = document.getElementById("suggestOpt1");
+  var opt2El = document.getElementById("suggestOpt2");
+  var nickEl = document.getElementById("suggestNick");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var q = (qEl.value || "").trim();
+    if (!q) {
+      err.hidden = false;
+      qEl.focus();
+      return;
+    }
+    err.hidden = true;
+    var o1 = (opt1El.value || "").trim();
+    var o2 = (opt2El.value || "").trim();
+    var nick = (nickEl.value || "").trim();
+    doneMsg.innerHTML = "투표 주제 <b>" + escapeHtml(q) + "</b> 제보를 메일로 보낼 수 있게 정리했어요.";
+    var lines = [
+      "1초 투표 주제를 제보합니다.",
+      "",
+      "· 질문: " + q,
+      "· 선택지 1: " + (o1 || "미입력"),
+      "· 선택지 2: " + (o2 || "미입력"),
+      "· 닉네임: " + (nick || "미입력"),
+      "",
+      "채택되면 1초 투표에 올려 주세요!"
+    ];
+    var subject = "[돌모아] 1초 투표 주제 제보 - " + (q.length > 30 ? q.slice(0, 30) + "…" : q);
+    mailBtn.setAttribute("href", "mailto:" + DOLMOA_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\r\n")));
+    form.hidden = true;
+    done.hidden = false;
+  });
+
+  qEl.addEventListener("input", function () { err.hidden = true; });
+
+  againBtn.addEventListener("click", function () {
+    done.hidden = true;
+    form.hidden = false;
+    qEl.focus();
+  });
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+})();
+</script>
+</body>
+</html>

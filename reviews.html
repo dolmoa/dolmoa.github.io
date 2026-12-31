@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>돌잔치 후기 — 3줄 솔직 후기 | 돌모아</title>
+<meta name="description" content="돌모아 돌잔치 후기 — 어디서·몇 명·실제 총액, 아기 컨디션·수유실·유모차·주차, 딱 하나 아쉬운 점까지 3줄로 정리한 솔직 후기. 동탄·화성 / 수원·광교 / 용인 권역별로 골라 보고 같은 조건으로 견적 문의하세요.">
+<link rel="stylesheet" href="dolmoa-common.css">
+<style>
+  /* ---------- Hero note ---------- */
+  .rv-notice { display: flex; align-items: flex-start; gap: 10px; margin-top: 24px; padding: 14px 18px; border: 1px dashed var(--line-strong); border-radius: 14px; background: var(--surface); font-size: 13px; color: var(--muted); line-height: 1.65; }
+  .rv-notice b { color: var(--rose-deep); font-weight: 700; }
+  .rv-notice .dot { flex: 0 0 auto; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: var(--rose); opacity: .6; }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .hero-pill { display: inline-flex; align-items: baseline; gap: 7px; height: 38px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .hero-pill b { font-family: var(--serif); font-size: 15px; color: var(--rose-deep); letter-spacing: -0.02em; }
+
+  /* ---------- Filter bar ---------- */
+  .rv-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+  .rv-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rv-filter { display: inline-flex; align-items: center; gap: 7px; height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 13.5px; font-weight: 500; letter-spacing: -0.01em; transition: all .16s ease; }
+  .rv-filter:hover { border-color: var(--line-strong); color: var(--ink); }
+  .rv-filter .cnt { font-size: 11.5px; color: var(--faint); font-weight: 600; }
+  .rv-filter.active { background: var(--rose-soft); border-color: var(--line-strong); color: var(--rose-deep); font-weight: 700; }
+  .rv-filter.active .cnt { color: var(--rose-deep); opacity: .75; }
+  .rv-count { font-size: 13px; color: var(--muted); }
+  .rv-count b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Review cards ---------- */
+  .rv-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  .review-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 20px; background: #fff; padding: 24px 24px 20px; box-shadow: var(--shadow); }
+  .rv-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .rv-badge { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 11px; border-radius: 999px; border: 1px dashed var(--line-strong); background: var(--surface); color: var(--muted); font-size: 11.5px; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; }
+  .rv-badge i { width: 6px; height: 6px; border-radius: 50%; background: var(--rose); opacity: .55; }
+  .rv-area { display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 999px; background: var(--rose-soft); color: var(--rose-deep); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  .rv-no { margin-left: auto; font-family: var(--serif); font-size: 12px; color: var(--faint); letter-spacing: 0.08em; }
+  .rv-title { margin-top: 14px; font-size: 22px; line-height: 1.4; letter-spacing: -0.03em; }
+  .rv-title span { margin-left: 2px; font-family: var(--sans); font-size: 0.72em; font-weight: 400; color: var(--faint); }
+  .rv-lines { margin-top: 14px; border-top: 1px solid var(--line); }
+  .rv-line { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .rv-n { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%; border: 1px solid var(--line-strong); font-family: var(--serif); font-size: 11.5px; color: var(--rose-deep); }
+  .rv-key { display: block; font-size: 11.5px; font-weight: 700; color: var(--rose-deep); letter-spacing: 0.01em; }
+  .rv-txt { min-width: 0; }
+  .rv-txt p { margin-top: 3px; font-size: 14px; color: var(--ink-2); line-height: 1.65; }
+  .rv-txt p b { color: var(--ink); font-weight: 700; }
+  .rv-small { display: block; margin-top: 2px; font-size: 12px; color: var(--faint); line-height: 1.55; }
+  .rv-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+  .rv-foot-note { font-size: 12.5px; color: var(--muted); }
+  .rv-disclaimer { margin-top: 16px; font-size: 12px; color: var(--faint); line-height: 1.65; }
+
+  /* ---------- Write review / quote CTA ---------- */
+  .rv-write-card { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; align-items: start; border: 1px solid var(--line-strong); border-radius: 22px; padding: 32px 30px 30px; background: linear-gradient(180deg, #fdfafb 0%, #f9f0f2 100%); box-shadow: var(--shadow); }
+  .rv-write-card h2 { font-size: clamp(23px, 2.7vw, 31px); line-height: 1.4; letter-spacing: -0.03em; }
+  .rv-write-card .sec-lead { margin-top: 12px; font-size: 14.5px; }
+  .rv-steps { margin-top: 20px; display: grid; gap: 10px; }
+  .rv-steps li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; }
+  .rv-steps em { font-style: normal; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line-strong); background: #fff; font-family: var(--serif); font-size: 12px; color: var(--rose-deep); }
+  .rv-steps b { display: block; font-size: 14px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; line-height: 1.5; }
+  .rv-steps span { display: block; margin-top: 1px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+  .rv-write-actions { display: grid; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 20px 18px; }
+  .rv-write-actions .btn { height: 50px; font-size: 15px; }
+  .rv-write-note { font-size: 11.5px; color: var(--faint); line-height: 1.6; }
+  .rv-write-note a { color: var(--rose-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+  /* ---------- Modals ---------- */
+  #quoteForm, #reviewForm { margin-top: 16px; display: grid; gap: 12px; }
+  #quoteForm label, #reviewForm label { display: grid; gap: 5px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); min-width: 0; }
+  #quoteForm .lb, #reviewForm .lb { display: block; }
+  .req { color: var(--rose-deep); }
+  .opt { color: var(--faint); font-weight: 400; }
+  .form-err { font-size: 12px; color: #b04a5a; font-weight: 600; }
+  .qs-list dt { flex: 0 0 58px; }
+  .rv-modal-lead { margin-top: 10px; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+  .rv-modal-lead b { color: var(--rose-deep); font-weight: 600; }
+  .rv-credit-note { padding: 11px 14px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--rose-soft); font-size: 12.5px; color: var(--ink-2); line-height: 1.65; }
+  .rv-credit-note b { color: var(--rose-deep); font-weight: 700; }
+
+  @media (max-width: 900px) {
+    .rv-write-card { grid-template-columns: 1fr; gap: 22px; padding: 26px 20px 22px; }
+  }
+  @media (max-width: 760px) {
+    .review-card { padding: 18px 16px 16px; border-radius: 18px; }
+    .rv-title { font-size: 19px; }
+    .rv-txt p { font-size: 13.5px; }
+    .rv-notice { padding: 13px 14px; }
+    .rv-notice .dot { display: none; }
+    .hero-pill { height: 34px; padding: 0 12px; font-size: 12px; }
+    .hero-pill b { font-size: 13.5px; }
+    .rv-filter { height: 40px; padding: 0 14px; font-size: 13px; }
+    .rv-write-card { padding: 22px 16px 18px; border-radius: 18px; }
+    .rv-write-actions { padding: 16px 14px 14px; }
+    .rv-foot .btn { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="index.html" aria-label="돌모아 홈">
+      <span class="brand-name">돌모아<span class="brand-dot">.</span></span>
+      <span class="brand-sub">DOLMOA</span>
+    </a>
+    <nav class="main-nav" aria-label="주요 페이지">
+      <a href="index.html#calculator"><span class="nav-full">10초 계산기</span><span class="nav-short">계산기</span></a>
+      <a href="places.html"><span class="nav-full">장소 148곳</span><span class="nav-short">장소 148</span></a>
+      <a href="deals.html"><span class="nav-full">빈자리 특가</span><span class="nav-short">특가</span></a>
+      <a href="credit.html"><span class="nav-full">크레딧 혜택</span><span class="nav-short">크레딧</span></a>
+      <a href="checklist.html"><span class="nav-full">체크리스트</span><span class="nav-short">체크리스트</span></a>
+      <a href="vote.html"><span class="nav-full">1초 투표</span><span class="nav-short">1초 투표</span></a>
+      <a href="reviews.html" class="active" aria-current="page"><span class="nav-full">후기</span><span class="nav-short">후기</span></a>
+    </nav>
+    <a class="btn primary sm" href="index.html#partner">입점 문의</a>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero" aria-labelledby="reviewsTitle">
+    <div class="wrap">
+      <p class="eyebrow">돌모아 돌잔치 후기 · 3줄 솔직 후기</p>
+      <h1 id="reviewsTitle">광고 뺀,<br><em>3줄 솔직 후기</em></h1>
+      <p class="lead">어디서 · 몇 명 · <b>실제 총액</b>부터 아기 컨디션, 수유실·유모차·주차 같은 팩트, 그리고 '딱 하나 아쉬운 점'까지. 같은 조건으로 준비하는 분께 진짜 도움이 되는 3줄 후기만 모아요.</p>
+      <div class="hero-pills" aria-label="후기 안내">
+        <span class="hero-pill">권역별로 <b>골라 보기</b></span>
+        <span class="hero-pill">3줄 요약 <b>솔직 후기</b></span>
+        <span class="hero-pill">후기 남기면 <b>크레딧 적립</b></span>
+      </div>
+      <div class="rv-notice" role="note">
+        <span class="dot" aria-hidden="true"></span>
+        <p><b>예시 양식 안내</b> · 지금은 실제 후기가 모이기 전이라 아래 후기 3장은 실제 사용자 후기가 아닌 <b>3줄 후기 양식</b>을 보여 드리는 <b>예시</b>예요. 실제 후기가 등록되면 이 자리에 차례로 올라와요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="rvListTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="num">01</span> — 권역별 돌잔치 후기</p>
+        <h2 id="rvListTitle">동네별로 골라 보세요</h2>
+        <p class="sec-lead">후기 카드는 <b>① 어디서 · 몇 명 · 실제 총액 ② 아기 컨디션 · 수유실 · 유모차 · 주차 ③ 딱 하나 아쉬운 점 · 다시 준비한다면</b> 세 줄로 정리돼 있어요.</p>
+      </div>
+
+      <div class="rv-bar">
+        <div class="rv-filters" role="group" aria-label="권역 필터">
+          <button class="rv-filter active" type="button" data-area="all" aria-pressed="true">전체 <span class="cnt">3</span></button>
+          <button class="rv-filter" type="button" data-area="동탄·화성" aria-pressed="false">동탄·화성 <span class="cnt">1</span></button>
+          <button class="rv-filter" type="button" data-area="수원·광교" aria-pressed="false">수원·광교 <span class="cnt">1</span></button>
+          <button class="rv-filter" type="button" data-area="용인" aria-pressed="false">용인 <span class="cnt">1</span></button>
+        </div>
+        <p class="rv-count" id="rvCount" aria-live="polite">전체 <b>3장</b> · 지금은 예시 양식</p>
+      </div>
+
+      <div class="rv-grid" id="rvGrid">
+        <article class="review-card" data-area="동탄·화성" data-people="20명" data-total="280만 원" data-ref="동탄 한정식 룸 (예시)">
+          <div class="rv-top">
+            <span class="rv-badge"><i></i>예시 양식</span>
+            <span class="rv-area">동탄·화성</span>
+            <span class="rv-no">01</span>
+          </div>
+          <h3 class="rv-title">동탄 한정식 룸 <span>(예시)</span></h3>
+          <ol class="rv-lines">
+            <li class="rv-line">
+              <span class="rv-n" aria-hidden="true">1</span>
+              <div class="rv-txt">
+                <span class="rv-key">어디서 · 몇 명 · 실제 총액</span>
+                <p><b>동탄 한정식 룸</b> · 20명 · 실제 총액 <b>280만 원</b></p>
+                <span class="rv-small">식대 · 돌상 · 돌스냅 · 헤어메이크업 · MC 포함</span>
+              </div>
+            </li>
+            <li class="rv-line">
+              <span class="rv-n" aria-hidden="true">2</span>
+              <div class="rv-txt">
+                <span class="rv-key">아기 컨디션 · 수유실 · 유모차 · 주차</span>
+                <p>룸이라 아기가 울어도 부담이 없었어요. 수유실이 따로 있고 유모차는 룸 안에 세울 수 있었어요. 주차는 건물 지하 2시간 무료였어요.</p>
+              </div>
+            </li>
+            <li class="rv-line">
+              <span class="rv-n" aria-hidden="true">3</span>
+              <div class="rv-txt">
+                <span class="rv-key">딱 하나 아쉬운 점 · 다시 준비한다면</span>
+                <p>주차장에서 룸까지 엘리베이터가 멀었어요. 다시 준비한다면 아기 낮잠 시간에 맞춰 11시 타임으로 잡을래요.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="rv-foot">
+            <span class="rv-foot-note">같은 조건이 궁금하다면</span>
+            <button class="btn ghost sm rv-quote" type="button">이 조건으로 견적 문의</button>
+          </div>
+        </article>
+
+        <article class="review-card" data-area="수원·광교" data-people="30명" data-total="420만 원" data-ref="수원 호텔 룸 (예시)">
+          <div class="rv-top">
+            <span class="rv-badge"><i></i>예시 양식</span>
+            <span class="rv-area">수원·광교</span>
+            <span class="rv-no">02</span>
+          </div>
+          <h3 class="rv-title">수원 호텔 룸 <span>(예시)</span></h3>
+          <ol class="rv-lines">
+            <li class="rv-line">
+              <span class="rv-n" aria-hidden="true">1</span>
+              <div class="rv-txt">
+                <span class="rv-key">어디서 · 몇 명 · 실제 총액</span>
+                <p><b>수원 호텔 룸</b> · 30명 · 실제 총액 <b>420만 원</b></p>
+                <span class="rv-small">식대 · 대관 · 돌상 · 돌스냅 · 헤어메이크업 · MC 포함</span>
+              </div>
+            </li>
+            <li class="rv-line">
+              <span class="rv-n" aria-hidden="true">2</span>
+              <div class="rv-txt">
+                <span class="rv-key">아기 컨디션 · 수유실 · 유모차 · 주차</span>
+                <p>호텔이라 수유실과 기저귀 갈이대가 깨끗했어요. 유모차도 편하게 다녔어요. 주차는 발렛 3시간 무료였어요.</p>
+              </div>
+            </li>
+            <li class="rv-line">
+              <span class="rv-n" aria-hidden="true">3</span>
+              <div class="rv-txt">
+                <span class="rv-key">딱 하나 아쉬운 점 · 다시 준비한다면</span>
+                <p>룸이 조금 좁아 30명은 꽉 차 보였어요. 다시 준비한다면 25명으로 줄이고 아이폰 스냅을 추가할래요.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="rv-foot">
+            <span class="rv-foot-note">같은 조건이 궁금하다면</span>
+            <button class="btn ghost sm rv-quote" type="button">이 조건으로 견적 문의</button>
+          </div>
+        </article>
+
+        <article class="review-card" data-area="용인" data-people="15명" data-total="210만 원" data-ref="용인 중식 룸 (예시)">
+          <div class="rv-top">
+            <span class="rv-badge"><i></i>예시 양식</span>
+            <span class="rv-area">용인</span>
+            <span class="rv-no">03</span>
+          </div>
+          <h3 class="rv-title">용인 중식 룸 <span>(예시)</span></h3>
+          <ol class="rv-lines">
+            <li class="rv-line">
+              <span class="rv-n" aria-hidden="true">1</span>
+              <div class="rv-txt">
+                <span class="rv-key">어디서 · 몇 명 · 실제 총액</span>
+                <p><b>용인 중식 룸</b> · 15명 · 실제 총액 <b>210만 원</b></p>
+                <span class="rv-small">식대 · 돌상 · 돌스냅 · 의상 포함</span>
+              </div>
+            </li>
+            <li class="rv-line">
+              <span class="rv-n" aria-hidden="true">2</span>
+              <div class="rv-txt">
+                <span class="rv-key">아기 컨디션 · 수유실 · 유모차 · 주차</span>
+                <p>소규모라 아기가 낯을 가릴 틈이 없었어요. 수유실은 따로 없어 룸에서 수유했고, 유모차는 접어서 두었어요. 주차는 무료였어요.</p>
+              </div>
+            </li>
+            <li class="rv-line">
+              <span class="rv-n" aria-hidden="true">3</span>
+              <div class="rv-txt">
+                <span class="rv-key">딱 하나 아쉬운 점 · 다시 준비한다면</span>
+                <p>수유실이 따로 없었던 점이 딱 하나 아쉬웠어요. 다시 준비한다면 조용한 단독 룸이 있는 곳으로 잡을래요.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="rv-foot">
+            <span class="rv-foot-note">같은 조건이 궁금하다면</span>
+            <button class="btn ghost sm rv-quote" type="button">이 조건으로 견적 문의</button>
+          </div>
+        </article>
+      </div>
+
+      <p class="rv-disclaimer">※ 위 3장은 실제 업체 후기가 아니라 3줄 후기 양식을 보여 드리는 예시예요. 실제 후기가 등록되면 이 자리에 차례로 올라와요.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="write" aria-labelledby="writeTitle">
+    <div class="wrap">
+      <div class="rv-write-card">
+        <div>
+          <p class="eyebrow"><span class="num">02</span> — 후기 · 견적 문의</p>
+          <h2 id="writeTitle">내 돌잔치 후기도<br>들려주세요</h2>
+          <p class="sec-lead">실제로 다녀오신 돌잔치가 있으면 <b>3줄</b>만 적어 주세요. 후기를 남겨 주시면 <b>돌모아 크레딧</b>을 드리고, 같은 조건으로 준비하는 분들께 큰 도움이 돼요.</p>
+          <ul class="rv-steps">
+            <li><em>1</em><div><b>어디서 · 몇 명 · 실제 총액</b><span>업체명·인원·실제로 낸 총액을 적어요.</span></div></li>
+            <li><em>2</em><div><b>아기 컨디션 · 수유실 · 유모차 · 주차</b><span>아기와 함께 가서 궁금했던 사실을 적어요.</span></div></li>
+            <li><em>3</em><div><b>딱 하나 아쉬운 점 · 다시 준비한다면</b><span>솔직한 한 줄이 다른 준비맘에게 제일 도움이 돼요.</span></div></li>
+          </ul>
+        </div>
+        <div class="rv-write-actions">
+          <button class="btn primary wide" id="quoteBtn" type="button">이 조건으로 견적 문의</button>
+          <button class="btn ghost wide" id="reviewBtn" type="button">+ 내 돌잔치 후기 남기기</button>
+          <p class="rv-write-note">※ 지금은 이메일(<a href="mailto:dolmoa2027@gmail.com">dolmoa2027@gmail.com</a>)로 문의와 후기를 받고 있어요. 버튼을 누르면 내용을 메일로 보낼 수 있게 정리해 드려요.</p>
+        </div>
+      </div>
+      <div class="cta-row" style="justify-content:center">
+        <a class="btn ghost" href="vote.html">1초 투표 보러 가기</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <div>
+        <div class="foot-brand"><span class="brand-name">돌모아<span class="brand-dot">.</span></span></div>
+        <p class="foot-tag">경기 남부 돌잔치 매칭 플랫폼 · 준비 중</p>
+        <nav class="foot-links" aria-label="페이지 바로가기">
+          <a href="index.html#calculator">10초 계산기</a>
+          <a href="places.html">장소 148곳</a>
+          <a href="deals.html">빈자리 특가</a>
+          <a href="credit.html">크레딧 혜택</a>
+          <a href="checklist.html">체크리스트</a>
+          <a href="vote.html">1초 투표</a>
+          <a href="reviews.html">후기</a>
+        </nav>
+        <p class="foot-contact">문의 · <a href="mailto:dolmoa2027@gmail.com">dolmoa2027@gmail.com</a> · 카카오톡 채널 오픈 준비 중</p>
+      </div>
+      <p class="foot-note">지금은 오픈을 준비 중이에요. 돌잔치 후기 3장은 3줄 후기 양식을 보여 드리는 예시이고, 실제 후기가 등록되면 차례로 바뀌어요.</p>
+    </div>
+    <p class="foot-copy">© 2026 돌모아</p>
+  </div>
+</footer>
+
+<!-- ============ 견적 문의 모달 ============ -->
+<div class="modal-backdrop" id="quoteModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="quoteTitle">
+    <button class="modal-x" type="button" data-close-quote aria-label="닫기">×</button>
+    <p class="eyebrow">돌모아 문의</p>
+    <h3 id="quoteTitle">이 조건으로 견적 문의</h3>
+    <div class="quote-summary" id="quoteSummary">
+      <p class="qs-kicker">문의 조건</p>
+      <dl class="qs-list">
+        <div data-qrow="area"><dt>권역</dt><dd id="qsArea">—</dd></div>
+        <div data-qrow="people"><dt>인원</dt><dd id="qsPeople">—</dd></div>
+        <div data-qrow="total"><dt>참고 총액</dt><dd id="qsTotal">—</dd></div>
+        <div data-qrow="ref"><dt>참고 후기</dt><dd id="qsRef">—</dd></div>
+      </dl>
+    </div>
+    <form id="quoteForm" novalidate>
+      <div class="field-grid">
+        <label>성함 <input name="name" type="text" placeholder="홍길동" autocomplete="name"></label>
+        <label>연락처 <input name="phone" type="tel" placeholder="010-0000-0000" autocomplete="tel"></label>
+      </div>
+      <div class="field-grid">
+        <label>지역 <select name="area">
+          <option>동탄·화성</option><option>수원·광교</option><option>용인</option><option>인접(오산·성남)</option><option>아직 미정</option>
+        </select></label>
+        <label>예상 인원 <select name="size">
+          <option>소규모 (10~15인)</option><option>소규모 (15~20인)</option><option>중간급 (20~30인)</option><option>중간급 (30~50인)</option><option>호텔·대형 (50인+)</option><option>아직 미정</option>
+        </select></label>
+      </div>
+      <label>문의 내용 <textarea name="msg" rows="4" placeholder="예: 비슷한 조건으로 3월 중순에 준비 중입니다."></textarea></label>
+      <p class="form-note">※ 지금은 이메일(<a href="mailto:dolmoa2027@gmail.com">dolmoa2027@gmail.com</a>)로 문의를 받고 있어요. '이메일로 문의 보내기'를 누르면 아래 내용을 그대로 메일에 담을 수 있어요.</p>
+      <button class="btn primary wide" type="submit">이메일로 문의 보내기</button>
+    </form>
+    <div class="done" id="quoteDone" hidden>
+      <div class="done-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h4>메일 앱으로 문의 보내기</h4>
+      <p id="quoteDoneMsg">—</p>
+      <a class="btn primary wide" id="quoteMail" href="mailto:dolmoa2027@gmail.com">이메일로 바로 보내기</a>
+      <button class="btn ghost sm" type="button" data-close-quote style="margin-top:10px">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 후기 작성 모달 ============ -->
+<div class="modal-backdrop" id="reviewModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+    <button class="modal-x" type="button" data-close-review aria-label="닫기">×</button>
+    <p class="eyebrow">돌모아 후기</p>
+    <h3 id="reviewTitle">내 돌잔치 후기 남기기</h3>
+    <p class="rv-modal-lead">아래 ①~③을 3줄로 적어 주세요. 광고나 홍보 문구 없이 <b>실제로 겪은 내용</b>만이면 충분해요.</p>
+    <form id="reviewForm" novalidate>
+      <div class="field-grid">
+        <label>권역 <select name="area">
+          <option>동탄·화성</option><option>수원·광교</option><option>용인</option><option>인접(오산·성남)</option><option>기타</option>
+        </select></label>
+        <label><span class="lb">닉네임 <span class="opt">(선택)</span></span>
+          <input name="nick" type="text" placeholder="예: 동탄 9월맘" maxlength="20" autocomplete="off">
+        </label>
+      </div>
+      <label><span class="lb">① 어디서 · 몇 명 · 실제 총액 <span class="req">*</span></span>
+        <input name="line1" id="rvLine1" type="text" placeholder="예: 동탄 한정식 룸 · 20명 · 실제 총액 280만 원" maxlength="80">
+      </label>
+      <label><span class="lb">② 아기 컨디션 · 수유실 · 유모차 · 주차 <span class="req">*</span></span>
+        <textarea name="line2" id="rvLine2" rows="2" placeholder="예: 룸이라 아기가 울어도 괜찮았어요. 수유실 있고 유모차도 룸에 세울 수 있었어요. 주차는 2시간 무료였어요."></textarea>
+      </label>
+      <label><span class="lb">③ 딱 하나 아쉬운 점 · 다시 준비한다면 <span class="req">*</span></span>
+        <textarea name="line3" id="rvLine3" rows="2" placeholder="예: 주차장에서 룸까지 엘리베이터가 멀었어요. 다시 준비한다면 아기 낮잠 시간에 맞춰 11시 타임으로 잡을래요."></textarea>
+      </label>
+      <label><span class="lb">휴대폰 뒷자리 4개 <span class="opt">(선택 · 크레딧 적립 확인용)</span></span>
+        <input name="phone4" type="text" inputmode="numeric" maxlength="4" placeholder="예: 5678" autocomplete="off">
+      </label>
+      <p class="rv-credit-note"><b>후기 크레딧 안내</b> · 후기를 남겨 주시면 돌모아 크레딧을 드려요. 행사 완료 + 솔직 후기 적립은 오픈 기념 기간 동안 <b>+30,000~40,000 크레딧</b>이에요. 사진 후기는 메일에 첨부해 주세요.</p>
+      <p class="form-err" id="reviewErr" hidden>①·②·③ 세 줄을 모두 적어 주세요.</p>
+      <p class="form-note">※ 지금은 이메일(<a href="mailto:dolmoa2027@gmail.com">dolmoa2027@gmail.com</a>)로 후기를 받고 있어요. '후기 메일로 보내기'를 누르면 적은 내용이 그대로 담겨요.</p>
+      <button class="btn primary wide" type="submit">후기 메일로 보내기</button>
+    </form>
+    <div class="done" id="reviewDone" hidden>
+      <div class="done-ic"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h4>메일 앱으로 후기 보내기</h4>
+      <p id="reviewDoneMsg">—</p>
+      <a class="btn primary wide" id="reviewMail" href="mailto:dolmoa2027@gmail.com">이메일로 바로 보내기</a>
+      <button class="btn ghost sm" type="button" data-close-review style="margin-top:10px">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var DOLMOA_EMAIL = "dolmoa2027@gmail.com";
+  var AREAS = ["동탄·화성", "수원·광교", "용인", "인접(오산·성남)", "아직 미정"];
+
+  function byId(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function mailtoUrl(subject, lines) {
+    return "mailto:" + DOLMOA_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\r\n"));
+  }
+
+  /* ---------- 권역 필터 ---------- */
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll(".rv-filter"));
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".review-card"));
+  var countEl = byId("rvCount");
+  var curArea = "all";
+
+  function setFilter(area) {
+    curArea = area;
+    var shown = 0;
+    filterBtns.forEach(function (b) {
+      var on = b.getAttribute("data-area") === area;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    cards.forEach(function (c) {
+      var ok = (area === "all" || c.getAttribute("data-area") === area);
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    var label = (area === "all") ? "전체" : area;
+    countEl.innerHTML = label + " <b>" + shown + "장</b> · 지금은 예시 양식";
+  }
+  filterBtns.forEach(function (b) {
+    b.addEventListener("click", function () { setFilter(b.getAttribute("data-area")); });
+  });
+
+  /* ---------- 견적 문의 모달 ---------- */
+  var quoteModal = byId("quoteModal");
+  var quoteForm = byId("quoteForm");
+  var quoteDone = byId("quoteDone");
+  var quoteDoneMsg = byId("quoteDoneMsg");
+  var quoteMail = byId("quoteMail");
+  var lastFocus = null;
+
+  function sizeFromPeople(p) {
+    var n = parseInt(String(p || "").replace(/[^0-9]/g, ""), 10);
+    if (!n) return "아직 미정";
+    if (n <= 15) return "소규모 (10~15인)";
+    if (n <= 20) return "소규모 (15~20인)";
+    if (n <= 30) return "중간급 (20~30인)";
+    if (n <= 50) return "중간급 (30~50인)";
+    return "호텔·대형 (50인+)";
+  }
+  function areaOption(area) {
+    if (AREAS.indexOf(area) >= 0) return area;
+    if (/동탄|화성/.test(area)) return "동탄·화성";
+    if (/수원|광교/.test(area)) return "수원·광교";
+    if (/용인/.test(area)) return "용인";
+    return "아직 미정";
+  }
+
+  function setRow(name, show, text) {
+    var row = quoteModal.querySelector('[data-qrow="' + name + '"]');
+    if (!row) return;
+    row.hidden = !show;
+    if (show) {
+      var dd = row.querySelector("dd");
+      if (dd) dd.textContent = text;
+    }
+  }
+
+  function openQuote(ctx, trigger) {
+    lastFocus = trigger || null;
+    var area = ctx ? areaOption(ctx.area) : (curArea === "all" ? "아직 미정" : curArea);
+    setRow("area", true, ctx ? ctx.area : area);
+    setRow("people", !!ctx, ctx ? ctx.people : "");
+    setRow("total", !!ctx, ctx ? ctx.total : "");
+    setRow("ref", !!ctx, ctx ? ctx.ref : "");
+
+    var areaSel = quoteForm.querySelector('select[name="area"]');
+    var sizeSel = quoteForm.querySelector('select[name="size"]');
+    var msgEl = quoteForm.querySelector('textarea[name="msg"]');
+    if (areaSel) areaSel.value = area;
+    if (sizeSel) sizeSel.value = ctx ? sizeFromPeople(ctx.people) : "아직 미정";
+    if (msgEl) {
+      if (ctx) {
+        msgEl.value = "후기와 비슷한 조건으로 견적 문의드립니다.\n· 권역: " + ctx.area + "\n· 인원: " + ctx.people + "\n· 참고한 실제 총액: " + ctx.total;
+      } else {
+        msgEl.value = (curArea !== "all" ? curArea + " 권역으로 " : "") + "비슷한 조건으로 견적 문의드립니다.";
+      }
+    }
+    quoteForm.hidden = false;
+    quoteDone.hidden = true;
+    quoteModal.hidden = false;
+    document.body.classList.add("no-scroll");
+    setTimeout(function () { var n = quoteForm.querySelector('input[name="name"]'); if (n) n.focus(); }, 40);
+  }
+  function closeQuote() {
+    quoteModal.hidden = true;
+    if (reviewModal.hidden) document.body.classList.remove("no-scroll");
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".rv-quote"), function (b) {
+    b.addEventListener("click", function () {
+      var card = b.closest(".review-card");
+      if (!card) return;
+      openQuote({
+        area: card.getAttribute("data-area") || "",
+        people: card.getAttribute("data-people") || "",
+        total: card.getAttribute("data-total") || "",
+        ref: card.getAttribute("data-ref") || ""
+      }, b);
+    });
+  });
+  byId("quoteBtn").addEventListener("click", function () { openQuote(null, this); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-close-quote]"), function (b) {
+    b.addEventListener("click", closeQuote);
+  });
+  quoteModal.addEventListener("click", function (e) { if (e.target === quoteModal) closeQuote(); });
+
+  quoteForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var val = function (n) { var el = quoteForm.querySelector('[name="' + n + '"]'); return el ? (el.value || "").trim() : ""; };
+    var name = val("name");
+    var area = val("area");
+    var lines = [
+      "돌잔치 견적 문의드립니다.",
+      "",
+      "· 성함: " + (name || "미입력"),
+      "· 연락처: " + (val("phone") || "미입력"),
+      "· 지역: " + area,
+      "· 예상 인원: " + val("size"),
+      "· 문의 내용: " + (val("msg") || "미입력")
+    ];
+    var subject = "[돌모아] 견적 문의 - " + area + (name ? " · " + name + "님" : "");
+    quoteMail.setAttribute("href", mailtoUrl(subject, lines));
+    quoteDoneMsg.innerHTML = (name ? "<b>" + esc(name) + "</b>님의 " : "") + "견적 문의 내용을 메일로 보낼 수 있게 정리했어요. '이메일로 바로 보내기'를 누르면 메일 앱에 받는 사람 " + DOLMOA_EMAIL + "과 문의 내용이 그대로 채워져 열려요. 메일 앱이 열리지 않으면 " + DOLMOA_EMAIL + "으로 직접 보내 주세요.";
+    quoteForm.hidden = true;
+    quoteDone.hidden = false;
+  });
+
+  /* ---------- 후기 작성 모달 ---------- */
+  var reviewModal = byId("reviewModal");
+  var reviewForm = byId("reviewForm");
+  var reviewDone = byId("reviewDone");
+  var reviewDoneMsg = byId("reviewDoneMsg");
+  var reviewMail = byId("reviewMail");
+  var reviewErr = byId("reviewErr");
+  var line1 = byId("rvLine1");
+  var line2 = byId("rvLine2");
+  var line3 = byId("rvLine3");
+
+  function openReview(trigger) {
+    lastFocus = trigger || null;
+    reviewForm.hidden = false;
+    reviewDone.hidden = true;
+    reviewErr.hidden = true;
+    reviewModal.hidden = false;
+    document.body.classList.add("no-scroll");
+    setTimeout(function () { line1.focus(); }, 40);
+  }
+  function closeReview() {
+    reviewModal.hidden = true;
+    if (quoteModal.hidden) document.body.classList.remove("no-scroll");
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+  }
+  byId("reviewBtn").addEventListener("click", function () { openReview(this); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-close-review]"), function (b) {
+    b.addEventListener("click", closeReview);
+  });
+  reviewModal.addEventListener("click", function (e) { if (e.target === reviewModal) closeReview(); });
+
+  [line1, line2, line3].forEach(function (el) {
+    el.addEventListener("input", function () { reviewErr.hidden = true; });
+  });
+
+  reviewForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v1 = (line1.value || "").trim();
+    var v2 = (line2.value || "").trim();
+    var v3 = (line3.value || "").trim();
+    if (!v1 || !v2 || !v3) {
+      reviewErr.hidden = false;
+      if (!v1) line1.focus(); else if (!v2) line2.focus(); else line3.focus();
+      return;
+    }
+    reviewErr.hidden = true;
+    var area = reviewForm.querySelector('select[name="area"]').value;
+    var nick = (reviewForm.querySelector('input[name="nick"]').value || "").trim();
+    var phone4 = (reviewForm.querySelector('input[name="phone4"]').value || "").trim();
+    var lines = [
+      "돌잔치 3줄 후기를 남깁니다.",
+      "",
+      "· 권역: " + area,
+      "· 닉네임: " + (nick || "미입력"),
+      "· ① 어디서 · 몇 명 · 실제 총액: " + v1,
+      "· ② 아기 컨디션 · 수유실 · 유모차 · 주차: " + v2,
+      "· ③ 딱 하나 아쉬운 점 · 다시 준비한다면: " + v3,
+      "· 휴대폰 뒷자리 4개: " + (phone4 || "미입력"),
+      "",
+      "사진 후기는 이 메일에 첨부해 주세요."
+    ];
+    var subject = "[돌모아] 돌잔치 3줄 후기 - " + area + (nick ? " · " + nick : "");
+    reviewMail.setAttribute("href", mailtoUrl(subject, lines));
+    reviewDoneMsg.innerHTML = "<b>" + esc(area) + "</b> 돌잔치 후기를 메일로 보낼 수 있게 정리했어요. '이메일로 바로 보내기'를 누르면 메일 앱에 받는 사람 " + DOLMOA_EMAIL + "과 3줄 후기가 그대로 채워져 열려요. 후기를 확인한 뒤 크레딧을 적립해 드려요.";
+    reviewForm.hidden = true;
+    reviewDone.hidden = false;
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (!quoteModal.hidden) { closeQuote(); return; }
+    if (!reviewModal.hidden) closeReview();
+  });
+
+  setFilter("all");
+})();
+</script>
+</body>
+</html>
