@@ -3,87 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>돌잔치 장소 — 경기 남부 148곳 · 수도권 5대 권역 | 돌모아</title>
-<meta name="description" content="돌모아 — 수도권 5대 권역(서울·인천·경기 남부·경기 북부·경기 동부) 돌잔치·소규모 가족모임 장소를 권역별로 찾아보세요. 지금은 경기 남부 148곳을 규모·유형·지역으로 골라 보고, 카드를 눌러 주소·전화·수용 인원·돌상 반입·외부 스냅 같은 공개 정보를 확인할 수 있어요.">
+<title>돌잔치 장소 — 수도권 5대 권역 · 창립 파트너 입점 준비 중 | 돌모아</title>
+<meta name="description" content="돌모아 — 수도권 5대 권역(서울·인천·경기 남부·경기 북부·경기 동부) 중심, 전국 출장·택배 매칭. 실제 입점이 확정된 돌잔치 장소 파트너부터 차례로 공개해요. 권역별 주요 지역과 유형별 예시 구성을 먼저 확인하고, 희망 지역 알림·장소 요청을 남겨 보세요.">
 <link rel="stylesheet" href="dolmoa-common.css">
 <style>
   /* ---------- Hero stats ---------- */
-  .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 32px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .hero-stats li { padding: 16px 14px 14px 0; min-width: 0; }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 32px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .hero-stats li { padding: 16px 14px 14px 0; min-width: 0; list-style: none; }
   .hero-stats li + li { padding-left: 18px; border-left: 1px solid var(--line); }
   .hero-stats b { display: block; font-family: var(--serif); font-size: 28px; line-height: 1.1; letter-spacing: -0.03em; color: var(--ink); }
   .hero-stats b i { font-style: normal; font-size: 13.5px; color: var(--rose-deep); margin-left: 2px; }
   .hero-stats span { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); line-height: 1.45; }
-  .hero-stats span b { display: inline; font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: 0; }
-
-  /* ---------- Controls ---------- */
-  .place-controls { border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px 18px; background: var(--surface); box-shadow: var(--shadow); }
-  .search-box { position: relative; display: flex; align-items: center; }
-  .search-ic { position: absolute; left: 15px; width: 18px; height: 18px; stroke: var(--muted); fill: none; stroke-width: 1.7; stroke-linecap: round; pointer-events: none; }
-  .search-box input.search-input { height: 50px; padding: 0 44px 0 44px; border-radius: 14px; border: 1px solid var(--line-strong); background: #fff; font-size: 15px; }
-  .search-box input.search-input:focus { border-color: var(--rose); }
-  .search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
-  .q-clear { position: absolute; right: 10px; width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--fill); color: var(--muted); font-size: 18px; line-height: 1; display: flex; align-items: center; justify-content: center; }
-  .q-clear:hover { color: var(--ink); }
-  .quick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
-  .quick-lb { font-size: 11.5px; color: var(--faint); margin-right: 2px; }
-  .quick-chip { height: 28px; padding: 0 11px; border-radius: 999px; border: 1px dashed var(--line-strong); background: #fff; font-size: 12px; color: var(--muted); }
-  .quick-chip:hover { border-color: var(--rose); color: var(--rose-deep); }
-  .quick-chip[aria-pressed="true"] { border-style: solid; border-color: var(--rose); background: var(--rose-soft); color: var(--rose-deep); font-weight: 700; }
-  .filters-wrap { display: grid; gap: 10px; margin-top: 16px; }
-  .fgroup { display: grid; grid-template-columns: 44px 1fr; align-items: start; gap: 10px; }
-  .fgroup-lb { font-size: 12px; font-weight: 700; color: var(--rose-deep); letter-spacing: 0.02em; padding-top: 9px; }
-  .fchips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
-  .fchip { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 13px; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap; transition: all .15s ease; }
-  .fchip:hover { border-color: var(--line-strong); color: var(--ink); }
-  .fchip .cnt { font-size: 11px; color: var(--faint); font-weight: 600; }
-  .fchip.active { background: var(--rose-soft); border-color: var(--rose); color: var(--rose-deep); font-weight: 700; }
-  .fchip.active .cnt { color: var(--rose-deep); opacity: .75; }
-
-  .result-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 22px 0 14px; flex-wrap: wrap; }
-  .result-count { font-size: 13.5px; color: var(--muted); }
-  .result-count b { color: var(--ink); font-weight: 700; font-size: 15px; }
-  .result-count span { color: var(--faint); }
-  .reset-link { border: 0; background: none; padding: 4px 0; font-size: 12.5px; color: var(--rose-deep); text-decoration: underline; text-underline-offset: 3px; }
-  .blind-note { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 18px; padding: 11px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 12.5px; color: var(--muted); line-height: 1.6; }
-  .blind-note b { flex: 0 0 auto; color: var(--rose-deep); font-weight: 600; }
-
-  /* ---------- Cards ---------- */
-  .place-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .place-card { position: relative; display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 16px; background: #fff; padding: 18px 18px 14px; cursor: pointer; transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
-  .place-card:hover { border-color: var(--line-strong); box-shadow: var(--shadow); transform: translateY(-1px); }
-  .place-card:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
-  .plc-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .tier-chip { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; background: var(--rose-soft); color: var(--rose-deep); font-size: 11px; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; }
-  .tier-chip.t2 { background: #f6e9ec; }
-  .tier-chip.t3 { background: #efe0e3; }
-  .plc-area { font-size: 12px; color: var(--muted); white-space: nowrap; }
-  .plc-no { margin-left: auto; font-family: var(--serif); font-size: 11.5px; color: var(--faint); letter-spacing: 0.06em; }
-  .plc-name { margin-top: 10px; font-size: 19px; line-height: 1.36; letter-spacing: -0.03em; }
-  .plc-type { margin-top: 3px; font-size: 12px; color: var(--faint); }
-  .plc-cap { margin-top: 8px; font-size: 12.5px; color: var(--ink-2); line-height: 1.55; font-weight: 600; }
-  .plc-cap span { display: inline-block; margin-right: 6px; font-size: 11px; font-weight: 700; color: var(--rose-deep); }
-  .plc-note { margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .plc-foot { margin-top: auto; padding-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .plc-addr { min-width: 0; font-size: 11.5px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .plc-more { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--rose-deep); white-space: nowrap; }
-
-  .empty-state { border: 1px dashed var(--line-strong); border-radius: 16px; padding: 44px 20px; text-align: center; color: var(--muted); font-size: 14px; line-height: 1.7; }
-  .empty-state strong { display: block; font-family: var(--serif); font-size: 19px; color: var(--ink); margin-bottom: 6px; }
-  .empty-state .btn { margin-top: 16px; }
-
-  /* ---------- Detail modal ---------- */
-  .detail-modal { position: relative; width: 100%; max-width: 560px; background: #fff; border-radius: 22px; padding: 30px 30px 26px; box-shadow: 0 24px 70px rgba(42, 34, 36, 0.22); max-height: calc(100vh - 32px); overflow-y: auto; }
-  .pm-name { font-size: 25px; line-height: 1.3; padding-right: 34px; }
-  .pm-type { margin-top: 6px; font-size: 13px; color: var(--muted); }
-  .pm-facts { margin: 20px 0 0; padding: 0; border-top: 1px solid var(--line); }
-  .pm-facts > div { display: grid; grid-template-columns: 78px 1fr; gap: 12px; padding: 11px 2px; border-bottom: 1px solid var(--line); align-items: baseline; }
-  .pm-facts dt { font-size: 12px; font-weight: 700; color: var(--rose-deep); letter-spacing: 0.01em; }
-  .pm-facts dd { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.65; min-width: 0; }
-  .pm-facts dd.unknown { color: var(--faint); }
-  .pm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
-  .pm-actions .btn { height: 48px; padding: 0 14px; font-size: 14px; }
-  .pm-note { margin-top: 14px; font-size: 11.5px; color: var(--faint); line-height: 1.65; }
 
   /* ---------- 권역 탭 (수도권 5대 권역 + 전국) ---------- */
   .region-tabs-wrap { margin: 0 0 14px; }
@@ -91,18 +21,37 @@
   .region-tabs::-webkit-scrollbar { display: none; }
   .region-tab { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 14px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; transition: border-color .15s ease, color .15s ease, background-color .15s ease; }
   .region-tab:hover { border-color: var(--line-strong); color: var(--ink); }
-  .region-tab .rcnt { font-size: 11.5px; font-weight: 700; color: var(--rose-deep); opacity: .8; }
   .region-tab.active { background: var(--rose-soft); border-color: var(--rose); color: var(--rose-deep); font-weight: 700; }
 
-  /* ---------- 오픈 준비 중 권역 패널 ---------- */
+  /* ---------- 권역 패널 (창립 파트너 입점 준비 중) ---------- */
   .region-panel { border: 1px solid var(--line); border-radius: 20px; background: var(--surface); padding: 30px 28px 26px; box-shadow: var(--shadow); }
   .rp-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--rose-deep); }
   .rp-title { margin-top: 8px; font-size: clamp(24px, 3vw, 32px); line-height: 1.35; letter-spacing: -0.03em; }
-  .rp-lead { margin-top: 12px; font-size: 15px; color: var(--ink-2); line-height: 1.75; max-width: 660px; }
+  .rp-lead { margin-top: 12px; font-size: 15px; color: var(--ink-2); line-height: 1.75; max-width: 680px; }
   .rp-areas { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
   .rp-areas-lb { display: block; font-size: 12.5px; font-weight: 700; color: var(--rose-deep); }
   .rp-area-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .rp-area-list li { padding: 8px 13px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 13.5px; color: var(--ink-2); font-weight: 500; line-height: 1.4; }
+
+  /* ---------- 유형별 예시 구성 쇼케이스 ---------- */
+  .rp-showcase { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .rp-showcase-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; }
+  .rp-showcase-lb { display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 999px; background: var(--rose-soft); border: 1px solid var(--rose); color: var(--rose-deep); font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+  .rp-showcase-note { font-size: 12px; color: var(--faint); }
+  .show-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+  .show-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 16px; background: #fff; padding: 16px 16px 14px; }
+  .sc-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .sc-exbadge { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .01em; white-space: nowrap; }
+  .sc-tier { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; background: var(--rose-soft); color: var(--rose-deep); font-size: 11px; font-weight: 700; letter-spacing: .01em; white-space: nowrap; }
+  .sc-kind { display: block; margin-top: 10px; font-size: 12px; color: var(--faint); }
+  .sc-name { margin-top: 3px; font-size: 17px; line-height: 1.4; letter-spacing: -.02em; }
+  .sc-list { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+  .sc-list li { position: relative; padding-left: 11px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .sc-list li::before { content: ""; position: absolute; left: 0; top: 7px; width: 4px; height: 4px; border-radius: 50%; background: var(--rose); }
+  .show-note { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+  .show-note b { color: var(--rose-deep); font-weight: 600; }
+
+  /* ---------- 입점 안내 박스 ---------- */
   .rp-box { margin-top: 22px; border: 1px dashed var(--line-strong); border-radius: 16px; background: #fff; padding: 20px 20px 18px; }
   .rp-box h3 { font-size: 17px; line-height: 1.4; letter-spacing: -0.02em; }
   .rp-box p { margin-top: 6px; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
@@ -116,30 +65,18 @@
   .rp-mail a { color: var(--rose-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
   @media (max-width: 1020px) {
-    .place-grid { grid-template-columns: repeat(2, 1fr); }
+    .show-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 760px) {
-    .hero-stats { grid-template-columns: repeat(2, 1fr); }
-    .hero-stats li { padding: 14px 10px 12px 0; }
-    .hero-stats li + li { padding-left: 0; border-left: 0; }
-    .hero-stats li:nth-child(even) { padding-left: 14px; border-left: 1px solid var(--line); }
-    .hero-stats li:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .hero-stats { grid-template-columns: 1fr; }
+    .hero-stats li { padding: 12px 0; }
+    .hero-stats li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
     .hero-stats b { font-size: 24px; }
-    .place-controls { padding: 16px 14px 14px; }
-    .search-box input.search-input { font-size: 14px; padding: 0 40px 0 40px; }
-    .search-ic { left: 13px; }
-    .fgroup { grid-template-columns: 1fr; gap: 4px; }
-    .fgroup-lb { padding-top: 0; }
-    .fchip { height: 34px; padding: 0 11px; font-size: 12.5px; }
-    .place-grid { grid-template-columns: 1fr; gap: 12px; }
-    .detail-modal { max-width: none; border-radius: 22px 22px 0 0; max-height: 92vh; padding: 24px 20px calc(20px + env(safe-area-inset-bottom)); }
-    .pm-name { font-size: 22px; }
-    .pm-facts > div { grid-template-columns: 66px 1fr; gap: 10px; }
-    .pm-actions { grid-template-columns: 1fr; }
     .region-tab { min-height: 44px; padding: 0 14px; font-size: 13.5px; }
     .region-panel { padding: 22px 16px 20px; border-radius: 18px; }
     .rp-actions { flex-direction: column; }
     .rp-actions .btn { width: 100%; }
+    .show-grid { grid-template-columns: 1fr; }
   }
 </style>
 <link rel="stylesheet" href="dolmoa-nav.css">
@@ -168,24 +105,23 @@
 <main>
   <section class="page-hero" aria-labelledby="placesTitle">
     <div class="wrap">
-      <p class="eyebrow">수도권 5대 권역 중심 · 경기 남부 148곳 우선 오픈 + 전국 확장</p>
-      <h1 id="placesTitle">수도권 5대 권역 돌잔치 장소,<br><em>경기 남부 148곳</em> 우선 오픈</h1>
-      <p class="lead">서울 · 인천 · 경기 남부 · 경기 북부 · 경기 동부 5대 권역과 그 외 전국 출장·택배 매칭을 한곳에서. 지금은 <b>경기 남부 148곳</b>을 지역·규모·유형으로 골라 보고, <b>장소명·동네·특징</b>으로 바로 검색할 수 있어요. 카드를 누르면 주소·전화·수용 인원·돌상 반입·외부 스냅 같은 공개 정보를 한눈에 볼 수 있어요.</p>
-      <ul class="hero-stats" role="list" aria-label="장소 148곳 요약">
-        <li><b>148<i>곳</i></b><span>경기 남부 돌잔치 장소 우선 오픈</span></li>
-        <li><b>67<i>곳</i></b><span><b>실속형</b> · 1단계 소규모 (10~20인)</span></li>
-        <li><b>39<i>곳</i></b><span><b>스탠다드</b> · 2단계 중간급 (20~50인)</span></li>
-        <li><b>42<i>곳</i></b><span><b>프리미엄</b> · 3단계 호텔·대형 (50인+)</span></li>
+      <p class="eyebrow">수도권 5대 권역 중심 · 전국 출장·택배 매칭 · 창립 파트너 모집 중</p>
+      <h1 id="placesTitle">수도권 5대 권역 돌잔치 장소,<br><em>창립 파트너</em> 입점 준비 중</h1>
+      <p class="lead">서울 · 인천 · 경기 남부 · 경기 북부 · 경기 동부 5대 권역과 그 외 전국 출장·택배 매칭을 한곳에서. <b>실제 입점이 확정된 파트너부터 차례로 공개</b>해요. 아래에서 권역별 주요 지역과 유형별 <b>예시 구성</b>을 먼저 확인하고, 원하는 지역을 남겨 주시면 준비가 되는 대로 가장 먼저 알려 드려요.</p>
+      <ul class="hero-stats" role="list" aria-label="돌모아 장소 안내 요약">
+        <li><b>5<i>대 권역</i></b><span>서울 · 인천 · 경기 남부 · 경기 북부 · 경기 동부</span></li>
+        <li><b>3<i>단계</i></b><span>실속형 · 스탠다드 · 프리미엄 유형별 구성</span></li>
+        <li><b>0<i>원</i></b><span>창립 파트너 초기 입점비 · 고정 광고비</span></li>
       </ul>
     </div>
   </section>
 
-  <section class="sec" aria-label="권역별 장소 검색과 목록">
+  <section class="sec" aria-label="권역별 장소 안내">
     <div class="wrap">
       <div class="region-tabs-wrap">
         <div class="region-tabs" id="regionTabs" role="tablist" aria-label="권역 선택">
           <button class="region-tab active" type="button" role="tab" aria-selected="true" data-region="all">전체</button>
-          <button class="region-tab" type="button" role="tab" aria-selected="false" data-region="gs">경기 남부 <span class="rcnt">148</span></button>
+          <button class="region-tab" type="button" role="tab" aria-selected="false" data-region="gs">경기 남부</button>
           <button class="region-tab" type="button" role="tab" aria-selected="false" data-region="seoul">서울</button>
           <button class="region-tab" type="button" role="tab" aria-selected="false" data-region="incheon">인천</button>
           <button class="region-tab" type="button" role="tab" aria-selected="false" data-region="gn">경기 북부</button>
@@ -194,80 +130,26 @@
         </div>
       </div>
 
-      <div id="placesListPane">
-      <div class="place-controls">
-        <div class="search-box">
-          <svg class="search-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-          <input class="search-input" id="q" type="search" placeholder="장소명 · 동네 · 특징 검색 (예: 돌상, 외부 스냅, 한옥, 동탄역)" aria-label="장소 검색" autocomplete="off" enterkeyhint="search">
-          <button class="q-clear" id="qClear" type="button" aria-label="검색어 지우기" hidden>×</button>
-        </div>
-        <div class="quick-row" aria-label="빠른 검색어">
-          <span class="quick-lb">빠른 검색</span>
-          <button class="quick-chip" type="button" data-quick="돌상" aria-pressed="false">돌상</button>
-          <button class="quick-chip" type="button" data-quick="외부 스냅" aria-pressed="false">외부 스냅</button>
-          <button class="quick-chip" type="button" data-quick="한옥" aria-pressed="false">한옥</button>
-          <button class="quick-chip" type="button" data-quick="동탄역" aria-pressed="false">동탄역</button>
-          <button class="quick-chip" type="button" data-quick="단독홀" aria-pressed="false">단독홀</button>
-          <button class="quick-chip" type="button" data-quick="루프탑" aria-pressed="false">루프탑</button>
-        </div>
-
-        <div class="filters-wrap">
-          <div class="fgroup">
-            <span class="fgroup-lb">지역</span>
-            <div class="fchips" data-group="area" role="group" aria-label="지역 필터">
-              <button class="fchip active" type="button" data-val="all" aria-pressed="true">전체 <span class="cnt">148</span></button>
-              <button class="fchip" type="button" data-val="동탄·화성" aria-pressed="false">동탄·화성 <span class="cnt">31</span></button>
-              <button class="fchip" type="button" data-val="수원·광교" aria-pressed="false">수원·광교 <span class="cnt">43</span></button>
-              <button class="fchip" type="button" data-val="용인" aria-pressed="false">용인 <span class="cnt">45</span></button>
-              <button class="fchip" type="button" data-val="인접(오산·성남)" aria-pressed="false">인접(오산·성남) <span class="cnt">29</span></button>
-            </div>
-          </div>
-          <div class="fgroup">
-            <span class="fgroup-lb">규모</span>
-            <div class="fchips" data-group="tier" role="group" aria-label="규모·가격대 필터">
-              <button class="fchip active" type="button" data-val="all" aria-pressed="true">전체 <span class="cnt">148</span></button>
-              <button class="fchip" type="button" data-val="1" aria-pressed="false">실속형 · 1단계 <span class="cnt">67</span></button>
-              <button class="fchip" type="button" data-val="2" aria-pressed="false">스탠다드 · 2단계 <span class="cnt">39</span></button>
-              <button class="fchip" type="button" data-val="3" aria-pressed="false">프리미엄 · 3단계 <span class="cnt">42</span></button>
-            </div>
-          </div>
-          <div class="fgroup">
-            <span class="fgroup-lb">유형</span>
-            <div class="fchips" data-group="cat" role="group" aria-label="유형 필터">
-              <button class="fchip active" type="button" data-val="all" aria-pressed="true">전체 <span class="cnt">148</span></button>
-              <button class="fchip" type="button" data-val="hall" aria-pressed="false">① 홀·뷔페 <span class="cnt">66</span></button>
-              <button class="fchip" type="button" data-val="hotel" aria-pressed="false">② 호텔·프라이빗 <span class="cnt">20</span></button>
-              <button class="fchip" type="button" data-val="room" aria-pressed="false">③ 룸식당 <span class="cnt">62</span></button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="result-row">
-        <p class="result-count" aria-live="polite"><b id="resultCount">148</b>곳 표시 중 <span id="resultTotal">· 전체 148곳</span></p>
-        <button class="reset-link" id="resetFilters" type="button" hidden>필터 초기화</button>
-      </div>
-
-      <p class="blind-note"><b>장소 정보 안내</b> · 지금은 경기 남부 148곳이 먼저 열려 있어요. 2026년 12월 30일 기준 카카오맵·구글맵·공개 후기로 확인해 정리한 목록이고, 서울·인천·경기 북부·경기 동부·그 외 전국은 위 권역 탭에서 확인할 수 있어요. 제휴는 차례로 넓혀 가고 있고, 확정 견적을 요청하시면 조건에 맞는 업체를 안내해 드려요.</p>
-
-      <div class="place-grid" id="placeGrid"></div>
-      <div class="empty-state" id="emptyState" hidden>
-        <strong>검색 결과가 없어요</strong>
-        다른 단어로 검색하거나 필터를 초기화해 보세요.
-        <div><button class="btn ghost sm" id="emptyReset" type="button">필터 초기화</button></div>
-      </div>
-      </div><!-- /placesListPane -->
-
-      <div class="region-panel" id="regionPanel" role="tabpanel" aria-live="polite" hidden>
-        <p class="rp-kicker" id="rpKicker">오픈 준비 중</p>
-        <h2 class="rp-title" id="rpTitle">오픈 준비 중이에요</h2>
+      <div class="region-panel" id="regionPanel" role="tabpanel" aria-live="polite">
+        <p class="rp-kicker" id="rpKicker">입점 준비 중</p>
+        <h2 class="rp-title" id="rpTitle">창립 파트너 입점 준비 중이에요</h2>
         <p class="rp-lead" id="rpLead"></p>
         <div class="rp-areas">
           <span class="rp-areas-lb" id="rpAreasLb">주요 지역</span>
           <ul class="rp-area-list" id="rpAreaList"></ul>
         </div>
+
+        <div class="rp-showcase" id="rpShowcase">
+          <div class="rp-showcase-head">
+            <span class="rp-showcase-lb" id="rpShowcaseLb">유형별 예시 구성</span>
+            <span class="rp-showcase-note" id="rpShowcaseNote">장소 유형별 예시예요</span>
+          </div>
+          <div class="show-grid" id="showGrid"></div>
+          <p class="show-note" id="showNote"><b>실제 입점 확정 업체부터 차례로 교체됩니다</b> · 아래 카드는 특정 업체가 아닌 유형별 예시 구성이에요.</p>
+        </div>
+
         <div class="rp-box">
-          <h3 id="rpBoxTitle">오픈 준비 중 · 희망 지역 알림 / 장소 요청</h3>
+          <h3 id="rpBoxTitle">입점 준비 중 · 희망 지역 알림 / 장소 요청</h3>
           <p id="rpBoxDesc"></p>
           <div class="rp-actions">
             <button class="btn primary" type="button" id="rpNotify">희망 지역 알림 · 장소 요청하기</button>
@@ -289,7 +171,7 @@
         <p class="foot-tag">수도권 5대 권역 중심 · 전국 출장·택배 매칭 · 준비 중</p>
         <nav class="foot-links" aria-label="페이지 바로가기">
           <a href="index.html#calculator">10초 계산기</a>
-          <a href="places.html">장소 148곳</a>
+          <a href="places.html">장소 찾기</a>
           <a href="deals.html">빈자리 특가</a>
           <a href="credit.html">크레딧 혜택</a>
           <a href="checklist.html">체크리스트</a>
@@ -298,34 +180,11 @@
         </nav>
         <p class="foot-contact">문의 · <a href="mailto:dolmoa2027@gmail.com">dolmoa2027@gmail.com</a> · 카카오톡 채널 오픈 준비 중</p>
       </div>
-      <p class="foot-note">지금은 오픈을 준비 중이며, 장소 정보는 2026년 12월 30일 기준 카카오맵·구글맵·공개 후기로 확인해 정리했어요. 표시된 장소·금액·연락처는 제휴가 확정되는 대로 업데이트해요. 전화·수용 인원이 확인되지 않은 곳은 ‘확인 중’으로 표시해요.</p>
+      <p class="foot-note">지금은 오픈을 준비 중이에요. 장소 카드는 유형별 예시 구성이고, 실제 입점이 확정된 파트너부터 차례로 공개·교체돼요. 표시된 금액·조건은 정식 오픈 때 확정돼요.</p>
     </div>
     <p class="foot-copy">© 2026 돌모아</p>
   </div>
 </footer>
-
-<!-- ============ 장소 상세 창 (모달 / 모바일 드로어) ============ -->
-<div class="modal-backdrop" id="placeModal" hidden>
-  <div class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
-    <button class="modal-x" type="button" id="pmClose" aria-label="닫기">×</button>
-    <p class="eyebrow" id="pmKicker">—</p>
-    <h2 class="pm-name" id="pmTitle">—</h2>
-    <p class="pm-type" id="pmType">—</p>
-    <dl class="pm-facts">
-      <div><dt>지역</dt><dd id="pmArea">—</dd></div>
-      <div><dt>가격대 · 규모</dt><dd id="pmTier">—</dd></div>
-      <div><dt>주소</dt><dd id="pmAddr">—</dd></div>
-      <div><dt>전화</dt><dd id="pmPhone">—</dd></div>
-      <div><dt>수용 인원</dt><dd id="pmCap">—</dd></div>
-      <div><dt>특징</dt><dd id="pmNote">—</dd></div>
-    </dl>
-    <div class="pm-actions">
-      <a class="btn ghost" id="pmMap" href="#" target="_blank" rel="noopener">지도 열기 ↗</a>
-      <button class="btn primary" id="pmQuote" type="button">이 장소로 확정 견적 받기</button>
-    </div>
-    <p class="pm-note">아직 돌모아 제휴가 마무리되지 않은 곳이에요. 확정 견적을 요청하시면 이 장소·권역·규모에 맞는 업체를 안내해 드려요.</p>
-  </div>
-</div>
 
 <!-- ============ 확정 견적 · 입점 문의 모달 ============ -->
 <div class="modal-backdrop" id="quoteModal" hidden>
@@ -338,17 +197,6 @@
       <button class="seg-btn" type="button" role="tab" aria-selected="false" data-kind="partner">제휴 입점 문의</button>
     </div>
 
-    <div class="quote-summary" id="quoteSummary" hidden>
-      <p class="qs-kicker">선택한 장소의 문의 조건</p>
-      <dl class="qs-list">
-        <div><dt>장소</dt><dd id="qsPlace">—</dd></div>
-        <div><dt>지역</dt><dd id="qsArea">—</dd></div>
-        <div><dt>규모</dt><dd id="qsTier">—</dd></div>
-        <div><dt>유형</dt><dd id="qsType">—</dd></div>
-        <div><dt>주소</dt><dd id="qsAddr">—</dd></div>
-      </dl>
-    </div>
-
     <form id="quoteForm" novalidate>
       <div class="field-grid">
         <label>성함 <input name="name" type="text" placeholder="홍길동" autocomplete="name"></label>
@@ -356,7 +204,7 @@
       </div>
       <div class="field-grid" data-for="parent">
         <label>지역 <select name="area">
-          <optgroup label="경기 남부 (우선 오픈)">
+          <optgroup label="경기 남부">
             <option>동탄·화성</option><option>수원·광교</option><option>용인</option><option>인접(오산·성남)</option>
           </optgroup>
           <optgroup label="수도권 5대 권역 · 그 외 전국">
@@ -389,219 +237,228 @@
   </div>
 </div>
 
-<script src="places-data.js"></script>
 <script>
+/* ============================================================
+   돌모아 장소 페이지 — 권역별 "창립 파트너 입점 준비 중" 패널
+   ------------------------------------------------------------
+   · 실제 입점이 확정된 업체가 생기면 아래 REGIONS[key].partners
+     배열에 아래 형태로 넣기만 하면, 그 권역의 예시 카드 3장이
+     실제 파트너 카드로 자동 교체됩니다. (JS 수정 불필요)
+
+     partners: [
+       { tier: 1, area: "동탄·화성", name: "업체명", capacity: "10~20인",
+         note: "한 줄 특징", address: "주소" }
+     ]
+
+   · key: all(전체) · gs(경기 남부) · seoul · incheon · gn · ge · nation
+   · partners 가 비어 있는 권역은 자동으로 "예시 구성" 카드 3장 표시.
+   ============================================================ */
 (function () {
   "use strict";
 
-  var PLACES = window.DOLMOA_PLACES || [];
-  var TOTAL = PLACES.length;
-  var TIERS = {
-    1: { label: "실속형", sub: "1단계 소규모", full: "실속형 · 1단계 소규모 (10~20인 내외)", chip: "실속형 · 1단계", sizeOpt: "소규모 (10~20인)" },
-    2: { label: "스탠다드", sub: "2단계 중간급", full: "스탠다드 · 2단계 중간급 (20~50인 내외)", chip: "스탠다드 · 2단계", sizeOpt: "중간급 (20~50인)" },
-    3: { label: "프리미엄", sub: "3단계 호텔·대형", full: "프리미엄 · 3단계 호텔·대형 (50인+)", chip: "프리미엄 · 3단계", sizeOpt: "호텔·대형 (50인+)" }
+  var DOLMOA_EMAIL = "dolmoa2027@gmail.com";
+
+  /* ---------- 유형별 예시 구성 카드 3장 (공통) ---------- */
+  var SHOWCASE_EXAMPLES = [
+    {
+      tier: 1, tierLabel: "실속형 · 1단계",
+      kind: "① 소규모 룸식당 예시",
+      name: "예: ○○ 한정식 룸 (10~20인)",
+      points: ["룸 1~2개 · 10~20인 규모", "돌상 반입·대관 조건 확인", "점심·오후 시간대"]
+    },
+    {
+      tier: 2, tierLabel: "스탠다드 · 2단계",
+      kind: "② 스탠다드 전문홀 예시",
+      name: "예: ○○ 돌잔치 전문홀 (20~50인)",
+      points: ["단독 홀 · 뷔페", "돌상·사회 포함 구성", "외부 스냅 연계 가능"]
+    },
+    {
+      tier: 3, tierLabel: "프리미엄 · 3단계",
+      kind: "③ 프리미엄 호텔·대형 연회장 예시",
+      name: "예: ○○ 호텔 연회장 (50인+)",
+      points: ["호텔 연회장 · 대관", "주차 · 수유실 완비", "호텔 뷔페 · 연회 메뉴"]
+    }
+  ];
+  var TIER_CHIP = { 1: "실속형 · 1단계", 2: "스탠다드 · 2단계", 3: "프리미엄 · 3단계" };
+
+  /* ---------- 권역 데이터 ---------- */
+  var REGIONS = {
+    all: {
+      name: "수도권 5대 권역 + 전국", selectValue: "아직 미정",
+      kicker: "수도권 5대 권역 + 전국 · 입점 준비 중",
+      title: "창립 파트너 입점 준비 중이에요",
+      lead: "서울 · 인천 · 경기 남부 · 경기 북부 · 경기 동부 수도권 5대 권역과 그 외 전국 출장·택배 매칭. 실제 입점이 확정된 파트너부터 차례로 공개해요. 위 권역 탭에서 권역별 주요 지역과 유형별 예시 구성을 확인해 보세요.",
+      areasLabel: "수도권 5대 권역 + 전국",
+      areas: ["서울", "인천", "경기 남부", "경기 북부", "경기 동부", "그 외 전국"],
+      boxTitle: "입점 준비 중 · 희망 지역 알림 / 장소 요청",
+      boxDesc: "원하는 권역과 동네, 돌잔치 시기를 남겨 주시면 입점이 확정되는 대로 가장 먼저 알려 드려요. 잘 아시는 장소도 추천받고 있어요.",
+      partners: []
+    },
+    gs: {
+      name: "경기 남부", selectValue: "동탄·화성",
+      kicker: "경기 남부 · 창립 파트너 입점 준비 중",
+      title: "경기 남부 돌잔치 장소, 창립 파트너 입점 준비 중이에요",
+      lead: "동탄·화성, 수원·광교, 용인, 인접(오산·성남) 지역의 돌잔치 홀·호텔 연회장·룸식당 파트너를 모으고 있어요. 실제 입점이 확정된 곳부터 차례로 공개되고, 원하는 동네를 남겨 주시면 준비가 되는 대로 가장 먼저 알려 드려요.",
+      areasLabel: "주요 지역",
+      areas: ["동탄·화성", "수원·광교", "용인", "인접(오산·성남)"],
+      boxTitle: "입점 준비 중 · 희망 지역 알림 / 장소 요청",
+      boxDesc: "경기 남부에서 돌잔치를 준비 중이시라면 원하는 동네와 시기를 남겨 주세요. 입점이 확정되는 대로 가장 먼저 알려 드리고, 잘 아시는 장소도 추천받고 있어요.",
+      partners: []
+    },
+    seoul: {
+      name: "서울", selectValue: "서울",
+      kicker: "서울 · 창립 파트너 입점 준비 중",
+      title: "서울 돌잔치 장소, 창립 파트너 입점 준비 중이에요",
+      lead: "강남·서초·송파부터 성동·용산·마포, 영등포·강서, 강북·노원까지 서울 전역의 돌잔치 홀·호텔 연회장·룸식당 파트너를 모으고 있어요. 실제 입점이 확정된 곳부터 차례로 공개되고, 원하는 동네를 남겨 주시면 가장 먼저 알려 드려요.",
+      areasLabel: "주요 지역",
+      areas: ["강남·서초·송파", "성동·용산·마포", "영등포·강서", "강북·노원 등 전역"],
+      boxTitle: "입점 준비 중 · 희망 지역 알림 / 장소 요청",
+      boxDesc: "서울에서 돌잔치를 준비 중이시라면 원하는 동네와 시기를 남겨 주세요. 입점이 확정되는 대로 가장 먼저 알려 드리고, 잘 아시는 장소도 추천받고 있어요.",
+      partners: []
+    },
+    incheon: {
+      name: "인천", selectValue: "인천",
+      kicker: "인천 · 창립 파트너 입점 준비 중",
+      title: "인천 돌잔치 장소, 창립 파트너 입점 준비 중이에요",
+      lead: "송도·연수부터 청라·부평·영종까지 인천 전역의 돌잔치 홀·호텔 연회장·룸식당 파트너를 모으고 있어요. 실제 입점이 확정된 곳부터 차례로 공개되고, 원하는 동네를 남겨 주시면 가장 먼저 알려 드려요.",
+      areasLabel: "주요 지역",
+      areas: ["송도·연수", "청라·서구", "부평·남동(구월)", "영종"],
+      boxTitle: "입점 준비 중 · 희망 지역 알림 / 장소 요청",
+      boxDesc: "인천에서 돌잔치를 준비 중이시라면 원하는 동네와 시기를 남겨 주세요. 입점이 확정되는 대로 가장 먼저 알려 드리고, 잘 아시는 장소도 추천받고 있어요.",
+      partners: []
+    },
+    gn: {
+      name: "경기 북부", selectValue: "경기 북부",
+      kicker: "경기 북부 · 창립 파트너 입점 준비 중",
+      title: "경기 북부 돌잔치 장소, 창립 파트너 입점 준비 중이에요",
+      lead: "고양(일산)·파주·의정부·양주·김포의 돌잔치 홀·호텔 연회장·룸식당 파트너를 모으고 있어요. 실제 입점이 확정된 곳부터 차례로 공개되고, 원하는 동네를 남겨 주시면 가장 먼저 알려 드려요.",
+      areasLabel: "주요 지역",
+      areas: ["고양(일산)", "파주", "의정부", "양주", "김포"],
+      boxTitle: "입점 준비 중 · 희망 지역 알림 / 장소 요청",
+      boxDesc: "경기 북부에서 돌잔치를 준비 중이시라면 원하는 동네와 시기를 남겨 주세요. 입점이 확정되는 대로 가장 먼저 알려 드리고, 잘 아시는 장소도 추천받고 있어요.",
+      partners: []
+    },
+    ge: {
+      name: "경기 동부", selectValue: "경기 동부",
+      kicker: "경기 동부 · 창립 파트너 입점 준비 중",
+      title: "경기 동부 돌잔치 장소, 창립 파트너 입점 준비 중이에요",
+      lead: "하남(미사)·구리·남양주(다산·별내)·광주·양평·이천의 돌잔치 홀·호텔 연회장·룸식당 파트너를 모으고 있어요. 실제 입점이 확정된 곳부터 차례로 공개되고, 원하는 동네를 남겨 주시면 가장 먼저 알려 드려요.",
+      areasLabel: "주요 지역",
+      areas: ["하남(미사)", "구리", "남양주(다산·별내)", "광주·양평·이천"],
+      boxTitle: "입점 준비 중 · 희망 지역 알림 / 장소 요청",
+      boxDesc: "경기 동부에서 돌잔치를 준비 중이시라면 원하는 동네와 시기를 남겨 주세요. 입점이 확정되는 대로 가장 먼저 알려 드리고, 잘 아시는 장소도 추천받고 있어요.",
+      partners: []
+    },
+    nation: {
+      name: "그 외 전국", selectValue: "그 외 전국",
+      kicker: "그 외 전국 · 출장·택배 매칭",
+      title: "전국 출장·택배 업체, 바로 연결해 드려요",
+      lead: "지역과 상관없이 돌스냅·아이폰 스냅·출장 헤어·메이크업·돌상·테이블 데코·의상·MC·사회자·답례품·떡·케이크는 출장·택배 업체로 매칭해 드려요. 장소도 요청이 많은 지역부터 차례로 파트너를 모아 열어요.",
+      areasLabel: "바로 연결되는 업체",
+      areas: ["돌스냅·영상", "아이폰 스냅", "헤어·메이크업", "돌상·테이블 데코", "의상", "MC·사회자", "답례품·떡·케이크"],
+      boxTitle: "출장·택배 가능 지역 · 희망 지역 알림 / 장소 요청",
+      boxDesc: "어느 지역에서 준비하시든 조건을 남겨 주시면 출장·택배 가능한 업체를 직접 안내해 드려요. 장소는 요청이 많은 지역부터 순차적으로 오픈해요.",
+      partners: []
+    }
   };
-  var CAT_LABEL = { hall: "① 돌잔치 홀·뷔페", hotel: "② 호텔·프라이빗 대관", room: "③ 룸식당" };
 
   function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function pad3(n) { return ("00" + n).slice(-3); }
   function byId(id) { return document.getElementById(id); }
 
-  var grid = byId("placeGrid");
-  var emptyState = byId("emptyState");
-  var resultCount = byId("resultCount");
-  var resultTotal = byId("resultTotal");
-  var resetBtn = byId("resetFilters");
-  var emptyReset = byId("emptyReset");
-  var qInput = byId("q");
-  var qClear = byId("qClear");
-  var quickChips = Array.prototype.slice.call(document.querySelectorAll(".quick-chip"));
-  var state = { q: "", area: "all", tier: "all", cat: "all" };
-
-  /* --- 칩 카운트 채우기 (데이터 기준) --- */
-  var chipGroups = Array.prototype.slice.call(document.querySelectorAll(".fchips"));
-  chipGroups.forEach(function (group) {
-    var key = group.getAttribute("data-group");
-    group.addEventListener("click", function (e) {
-      var btn = e.target.closest(".fchip");
-      if (!btn) return;
-      state[key] = btn.getAttribute("data-val");
-      Array.prototype.slice.call(group.querySelectorAll(".fchip")).forEach(function (b) {
-        var on = (b === btn);
-        b.classList.toggle("active", on);
-        b.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-      render();
-    });
-    Array.prototype.slice.call(group.querySelectorAll(".fchip")).forEach(function (b) {
-      var val = b.getAttribute("data-val");
-      var n = 0;
-      PLACES.forEach(function (p) {
-        if (val === "all") { n++; return; }
-        if (key === "area" && p.area === val) n++;
-        else if (key === "tier" && String(p.tier) === val) n++;
-        else if (key === "cat" && p.cat === val) n++;
-      });
-      var cnt = b.querySelector(".cnt");
-      if (cnt) cnt.textContent = n;
-    });
-  });
-
-  function matches(p) {
-    if (state.area !== "all" && p.area !== state.area) return false;
-    if (state.tier !== "all" && String(p.tier) !== state.tier) return false;
-    if (state.cat !== "all" && p.cat !== state.cat) return false;
-    var q = state.q.trim().toLowerCase();
-    if (!q) return true;
-    var hay = [p.name, p.area, p.type, p.address, p.capacity, p.note, p.phone, CAT_LABEL[p.cat] || ""].join(" ").toLowerCase();
-    return q.split(/\s+/).every(function (t) { return hay.indexOf(t) !== -1; });
-  }
-
-  function cardHtml(p) {
-    var t = TIERS[p.tier];
-    return '<article class="place-card" data-id="' + p.id + '" tabindex="0" role="button" aria-label="' + esc(p.name) + ' 상세 보기">' +
-      '<div class="plc-top">' +
-        '<span class="tier-chip t' + p.tier + '">' + esc(t.chip) + '</span>' +
-        '<span class="plc-area">' + esc(p.area) + '</span>' +
-        '<span class="plc-no">No.' + pad3(p.id) + '</span>' +
+  /* ---------- 카드 렌더링 ---------- */
+  function exampleCardHtml(e) {
+    return '<article class="show-card" data-example="true">' +
+      '<div class="sc-top">' +
+        '<span class="sc-exbadge">예시 구성</span>' +
+        '<span class="sc-tier">' + esc(e.tierLabel) + '</span>' +
       '</div>' +
-      '<h3 class="plc-name">' + esc(p.name) + '</h3>' +
-      '<p class="plc-type">' + esc(p.type) + '</p>' +
-      '<p class="plc-cap"><span>규모</span>' + esc(p.capacity) + '</p>' +
-      '<p class="plc-note">' + esc(p.note) + '</p>' +
-      '<div class="plc-foot"><span class="plc-addr">' + esc(p.address) + '</span><span class="plc-more">상세 보기 →</span></div>' +
+      '<span class="sc-kind">' + esc(e.kind) + '</span>' +
+      '<h3 class="sc-name">' + esc(e.name) + '</h3>' +
+      '<ul class="sc-list">' + e.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' +
     '</article>';
   }
 
-  function render() {
-    var list = [];
-    for (var i = 0; i < PLACES.length; i++) if (matches(PLACES[i])) list.push(PLACES[i]);
-    grid.innerHTML = list.map(cardHtml).join("");
-    grid.hidden = list.length === 0;
-    emptyState.hidden = list.length !== 0;
-    resultCount.textContent = list.length;
-    resultTotal.textContent = "· 전체 " + TOTAL + "곳";
-    var active = state.q.trim() !== "" || state.area !== "all" || state.tier !== "all" || state.cat !== "all";
-    resetBtn.hidden = !active;
-    qClear.hidden = state.q === "";
-    quickChips.forEach(function (c) {
-      c.setAttribute("aria-pressed", state.q === c.getAttribute("data-quick") ? "true" : "false");
-    });
+  function partnerCardHtml(p, idx) {
+    return '<article class="show-card" data-partner="true">' +
+      '<div class="sc-top">' +
+        '<span class="sc-tier">' + esc(TIER_CHIP[p.tier] || "돌잔치 장소") + '</span>' +
+        (p.area ? '<span class="sc-kind" style="margin-top:0">' + esc(p.area) + '</span>' : '') +
+      '</div>' +
+      '<h3 class="sc-name">' + esc(p.name || ("입점 파트너 " + (idx + 1))) + '</h3>' +
+      '<ul class="sc-list">' +
+        (p.capacity ? '<li>규모 · ' + esc(p.capacity) + '</li>' : '') +
+        (p.note ? '<li>' + esc(p.note) + '</li>' : '') +
+        (p.address ? '<li>' + esc(p.address) + '</li>' : '') +
+      '</ul>' +
+    '</article>';
   }
 
-  function resetAll() {
-    state = { q: "", area: "all", tier: "all", cat: "all" };
-    qInput.value = "";
-    chipGroups.forEach(function (group) {
-      Array.prototype.slice.call(group.querySelectorAll(".fchip")).forEach(function (b) {
-        var on = b.getAttribute("data-val") === "all";
-        b.classList.toggle("active", on);
-        b.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-    });
-    render();
+  var regionTabs = Array.prototype.slice.call(document.querySelectorAll(".region-tab"));
+  var currentRegion = "all";
+
+  function renderRegion(key) {
+    var r = REGIONS[key] || REGIONS.all;
+    byId("rpKicker").textContent = r.kicker;
+    byId("rpTitle").textContent = r.title;
+    byId("rpLead").textContent = r.lead;
+    byId("rpAreasLb").textContent = r.areasLabel;
+    byId("rpAreaList").innerHTML = r.areas.map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("");
+    byId("rpBoxTitle").textContent = r.boxTitle;
+    byId("rpBoxDesc").textContent = r.boxDesc;
+
+    var hasPartners = r.partners && r.partners.length > 0;
+    var gridEl = byId("showGrid");
+    if (hasPartners) {
+      gridEl.innerHTML = r.partners.map(partnerCardHtml).join("");
+      byId("rpShowcaseLb").textContent = "입점 파트너";
+      byId("rpShowcaseNote").textContent = "실제 입점이 확정된 파트너예요";
+      byId("showNote").innerHTML = "<b>실제 입점 확정 업체만 표시합니다</b> · 입점이 확정되는 대로 권역별로 차례로 추가돼요.";
+    } else {
+      gridEl.innerHTML = SHOWCASE_EXAMPLES.map(exampleCardHtml).join("");
+      byId("rpShowcaseLb").textContent = "유형별 예시 구성";
+      byId("rpShowcaseNote").textContent = "장소 유형별 예시예요";
+      byId("showNote").innerHTML = "<b>실제 입점 확정 업체부터 차례로 교체됩니다</b> · 아래 카드는 특정 업체가 아닌 유형별 예시 구성이에요.";
+    }
   }
 
-  qInput.addEventListener("input", function () { state.q = qInput.value; render(); });
-  qClear.addEventListener("click", function () { qInput.value = ""; state.q = ""; render(); qInput.focus(); });
-  resetBtn.addEventListener("click", resetAll);
-  emptyReset.addEventListener("click", function () { resetAll(); qInput.focus(); });
-  quickChips.forEach(function (c) {
-    c.addEventListener("click", function () {
-      var kw = c.getAttribute("data-quick");
-      if (state.q === kw) { state.q = ""; qInput.value = ""; }
-      else { state.q = kw; qInput.value = kw; }
-      render();
+  function selectRegion(key) {
+    if (!REGIONS[key]) key = "all";
+    currentRegion = key;
+    regionTabs.forEach(function (b) {
+      var on = b.getAttribute("data-region") === key;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
     });
+    renderRegion(key);
+  }
+
+  regionTabs.forEach(function (b) {
+    b.addEventListener("click", function () { selectRegion(b.getAttribute("data-region")); });
   });
 
-  /* --- 장소 상세 창 --- */
-  var placeModal = byId("placeModal");
-  var pmKicker = byId("pmKicker"), pmTitle = byId("pmTitle"), pmType = byId("pmType");
-  var pmArea = byId("pmArea"), pmTier = byId("pmTier"), pmAddr = byId("pmAddr");
-  var pmPhone = byId("pmPhone"), pmCap = byId("pmCap"), pmNote = byId("pmNote");
-  var pmMap = byId("pmMap"), pmQuote = byId("pmQuote"), pmClose = byId("pmClose");
-  var currentPlace = null;
-  var lastFocus = null;
-
-  function mapLabel(linkLabel) {
-    if (linkLabel === "지도") return "지도 열기";
-    if (linkLabel === "블로그") return "블로그 원문 열기";
-    return "공식 홈페이지 열기";
-  }
-
-  function findPlace(id) {
-    for (var i = 0; i < PLACES.length; i++) if (PLACES[i].id === id) return PLACES[i];
-    return null;
-  }
-
-  function openPlace(id, trigger) {
-    var p = findPlace(id);
-    if (!p) return;
-    currentPlace = p;
-    lastFocus = trigger || document.activeElement;
-    var t = TIERS[p.tier];
-    pmKicker.textContent = "No." + pad3(p.id) + " · " + p.area + " · " + t.chip;
-    pmTitle.textContent = p.name;
-    pmType.textContent = p.type;
-    pmArea.textContent = p.area;
-    pmTier.textContent = t.full;
-    pmAddr.textContent = p.address;
-    pmPhone.textContent = p.phone;
-    pmPhone.classList.toggle("unknown", p.phone === "확인 중");
-    pmCap.textContent = p.capacity;
-    pmCap.classList.toggle("unknown", p.capacity === "확인 중");
-    pmNote.textContent = p.note;
-    pmMap.textContent = mapLabel(p.linkLabel) + " ↗";
-    pmMap.href = p.linkUrl;
-    placeModal.hidden = false;
-    document.body.classList.add("no-scroll");
-  }
-
-  function closePlace(restoreFocus) {
-    placeModal.hidden = true;
-    if (quoteModal.hidden) document.body.classList.remove("no-scroll");
-    if (restoreFocus !== false && lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
-  }
-
-  grid.addEventListener("click", function (e) {
-    var card = e.target.closest(".place-card");
-    if (card) openPlace(parseInt(card.getAttribute("data-id"), 10), card);
-  });
-  grid.addEventListener("keydown", function (e) {
-    if (e.key !== "Enter" && e.key !== " ") return;
-    var card = e.target.closest(".place-card");
-    if (!card) return;
-    e.preventDefault();
-    openPlace(parseInt(card.getAttribute("data-id"), 10), card);
-  });
-  pmClose.addEventListener("click", function () { closePlace(true); });
-  placeModal.addEventListener("click", function (e) { if (e.target === placeModal) closePlace(true); });
-
-  /* --- 확정 견적 · 입점 문의 모달 --- */
+  /* ---------- 희망 지역 알림 · 창립 파트너 입점 문의 모달 ---------- */
   var quoteModal = byId("quoteModal");
   var quoteForm = byId("quoteForm");
   var quoteTitle = byId("quoteTitle");
-  var quoteSummary = byId("quoteSummary");
-  var qsPlace = byId("qsPlace"), qsArea = byId("qsArea"), qsTier = byId("qsTier"), qsType = byId("qsType"), qsAddr = byId("qsAddr");
   var doneBox = byId("doneBox"), doneMsg = byId("doneMsg"), doneMail = byId("doneMail");
-  var DOLMOA_EMAIL = "dolmoa2027@gmail.com";
   var segBtns = Array.prototype.slice.call(document.querySelectorAll(".seg-btn"));
   var qKind = "parent";
   var quoteCtx = null;
+  var lastFocus = null;
 
-  function placeQuoteContext(p) {
-    var t = TIERS[p.tier];
-    var msg = "「" + p.name + "」 장소로 확정 견적 문의드립니다.\n" +
-      "· 장소: " + p.name + " (" + p.area + " · " + t.full + " · " + p.type + ")\n" +
-      "· 주소: " + p.address + "\n" +
-      "· 수용 인원: " + p.capacity + "\n" +
-      "· 규모: " + t.label + " (" + t.sub + ")";
-    return { place: p, message: msg };
+  function regionQuoteText(key, r, kind) {
+    if (kind === "partner") {
+      if (key === "nation") return "전국 출장·택배 업체 창립 파트너 입점 문의드립니다.\n· 업체명: \n· 소재지·출장 가능 지역: \n· 창립 파트너 조건(예약 성사 15% 고정) 안내를 받고 싶습니다.";
+      if (key === "all") return "돌모아 창립 파트너 입점 문의드립니다.\n· 업체명: \n· 업종·소재 지역: \n· 창립 파트너 조건(장소 수수료 0% · 예약 성사 15% 고정) 안내를 받고 싶습니다.";
+      return "「" + r.name + "」 권역 창립 파트너 입점 문의드립니다.\n· 업체명: \n· 소재 지역: \n· 창립 파트너 조건(장소 수수료 0% · 예약 성사 15% 고정) 안내를 받고 싶습니다.";
+    }
+    if (key === "nation") return "그 외 전국 출장·택배 업체 매칭을 문의드립니다.\n· 지역: \n· 필요한 항목(돌스냅·아이폰 스냅·헤메·돌상·의상·MC·답례품 등): \n· 돌잔치 시기: ";
+    if (key === "all") return "돌모아 장소 입점 알림·장소 요청을 신청합니다.\n· 희망 권역: \n· 희망 지역: \n· 돌잔치 시기: \n· 궁금한 점: ";
+    return "「" + r.name + "」 권역 입점 알림·장소 요청을 신청합니다.\n· 희망 지역: \n· 돌잔치 시기: \n· 궁금한 점: ";
   }
 
   function setQKind(k) {
@@ -615,70 +472,38 @@
       if (el.getAttribute("data-for") === k) el.removeAttribute("hidden"); else el.setAttribute("hidden", "");
     });
     var msgEl = quoteForm.querySelector('textarea[name="msg"]');
-    if (quoteCtx && quoteCtx.place && k === "parent") {
-      quoteSummary.hidden = false;
-      if (msgEl && !msgEl.value.trim()) msgEl.value = quoteCtx.message;
-    } else if (quoteCtx && !quoteCtx.place) {
-      quoteSummary.hidden = true;
+    if (quoteCtx && msgEl) {
       quoteTitle.textContent = (k === "partner") ? "창립 파트너 입점 안내" : "희망 지역 알림 신청";
-      if (msgEl) {
-        if (k === "partner" && msgEl.value === quoteCtx.message) msgEl.value = quoteCtx.partnerMessage;
-        else if (k === "parent" && msgEl.value === quoteCtx.partnerMessage) msgEl.value = quoteCtx.message;
-      }
-    } else {
-      quoteSummary.hidden = true;
-      if (k !== "parent" && quoteCtx && msgEl && msgEl.value === quoteCtx.message) msgEl.value = "";
+      msgEl.value = (k === "partner") ? quoteCtx.partnerMessage : quoteCtx.message;
     }
   }
 
-  function openQuoteModal(kind, ctx, trigger) {
-    quoteCtx = ctx || null;
+  function openRegionQuote(key, kind, trigger) {
+    var r = REGIONS[key];
+    if (!r) return;
+    quoteCtx = {
+      region: r.selectValue,
+      message: regionQuoteText(key, r, "parent"),
+      partnerMessage: regionQuoteText(key, r, "partner")
+    };
     if (trigger) lastFocus = trigger;
-    quoteTitle.textContent = (ctx && ctx.place) ? "이 장소로 확정 견적 받기" : (ctx && ctx.region ? (kind === "partner" ? "창립 파트너 입점 안내" : "희망 지역 알림 신청") : "무엇을 도와드릴까요?");
-    quoteSummary.hidden = !(ctx && ctx.place);
     var areaSel = quoteForm.querySelector('select[name="area"]');
     var sizeSel = quoteForm.querySelector('select[name="size"]');
-    var msgEl = quoteForm.querySelector('textarea[name="msg"]');
-    if (ctx && ctx.place) {
-      var p = ctx.place, t = TIERS[p.tier];
-      qsPlace.textContent = p.name + " · " + p.type;
-      qsArea.textContent = p.area;
-      qsTier.textContent = t.full;
-      qsType.textContent = p.type;
-      qsAddr.textContent = p.address;
-      if (areaSel) areaSel.value = p.area;
-      if (sizeSel) sizeSel.value = t.sizeOpt;
-      if (msgEl) msgEl.value = ctx.message;
-    } else if (ctx && ctx.region) {
-      if (areaSel) areaSel.value = ctx.region;
-      if (sizeSel) sizeSel.value = "아직 미정";
-      if (msgEl) msgEl.value = (kind === "partner") ? ctx.partnerMessage : ctx.message;
-    } else {
-      if (areaSel) areaSel.value = "동탄·화성";
-      if (sizeSel) sizeSel.value = "소규모 (10~20인)";
-      if (msgEl) msgEl.value = "";
-    }
+    if (areaSel) areaSel.value = quoteCtx.region;
+    if (sizeSel) sizeSel.value = "아직 미정";
     quoteForm.hidden = false;
     doneBox.hidden = true;
     quoteModal.querySelector(".seg").hidden = false;
     quoteModal.hidden = false;
     document.body.classList.add("no-scroll");
     setQKind(kind || "parent");
-    if (!ctx) setTimeout(function () { var n = quoteForm.querySelector('input[name="name"]'); if (n) n.focus(); }, 40);
   }
 
   function closeQuote(restoreFocus) {
     quoteModal.hidden = true;
-    if (placeModal.hidden) document.body.classList.remove("no-scroll");
+    document.body.classList.remove("no-scroll");
     if (restoreFocus !== false && lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
   }
-
-  pmQuote.addEventListener("click", function () {
-    if (!currentPlace) return;
-    var ctx = placeQuoteContext(currentPlace);
-    closePlace(false);
-    openQuoteModal("parent", ctx, lastFocus);
-  });
 
   Array.prototype.forEach.call(document.querySelectorAll("[data-close-quote]"), function (b) {
     b.addEventListener("click", function () { closeQuote(true); });
@@ -687,14 +512,8 @@
   segBtns.forEach(function (b) {
     b.addEventListener("click", function () { setQKind(b.getAttribute("data-kind")); });
   });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-open-partner]"), function (b) {
-    b.addEventListener("click", function () { openQuoteModal("partner", null, b); });
-  });
-
   document.addEventListener("keydown", function (e) {
-    if (e.key !== "Escape") return;
-    if (!quoteModal.hidden) { closeQuote(true); return; }
-    if (!placeModal.hidden) closePlace(true);
+    if (e.key === "Escape" && !quoteModal.hidden) closeQuote(true);
   });
 
   function mailtoUrl(subject, lines) {
@@ -706,8 +525,7 @@
     var val = function (n) { var el = quoteForm.querySelector('[name="' + n + '"]'); return el ? (el.value || "").trim() : ""; };
     var name = val("name");
     var who = name ? name + "님의 " : "";
-    var what = qKind === "partner" ? "제휴 입점 문의" : "돌잔치 확정 견적 문의";
-    var extra = (qKind === "parent" && quoteCtx) ? (" · 장소 「" + quoteCtx.place.name + "」(" + quoteCtx.place.area + " · " + TIERS[quoteCtx.place.tier].chip + ")") : "";
+    var what = qKind === "partner" ? "제휴 입점 문의" : "돌잔치 장소 문의";
     var lines = [what + "드립니다.", "", "· 성함: " + (name || "미입력"), "· 연락처: " + (val("phone") || "미입력")];
     if (qKind === "partner") {
       lines.push("· 업체명: " + (val("company") || "미입력"));
@@ -716,128 +534,19 @@
       lines.push("· 지역: " + val("area"));
       lines.push("· 예상 규모: " + val("size"));
     }
-    if (qKind === "parent" && quoteCtx) {
-      var p = quoteCtx.place;
-      lines.push("· 문의 장소: " + p.name + " (" + p.area + " · " + TIERS[p.tier].full + " · " + p.type + ")");
-      lines.push("· 주소: " + p.address);
-      lines.push("· 수용 인원: " + p.capacity);
-    }
     lines.push("· 문의 내용: " + (val("msg") || "미입력"));
-    var subject = "[돌모아] " + what + (qKind === "parent" && quoteCtx ? " - " + quoteCtx.place.name : "") + (name ? " · " + name + "님" : "");
+    var subject = "[돌모아] " + what + (name ? " · " + name + "님" : "");
     doneMail.setAttribute("href", mailtoUrl(subject, lines));
-    doneMsg.textContent = who + what + extra + " 내용을 메일로 보낼 수 있게 정리했어요. '이메일로 바로 보내기'를 누르면 메일 앱에 받는 사람 " + DOLMOA_EMAIL + "과 문의 내용이 그대로 채워져 열려요. 메일 앱이 열리지 않으면 " + DOLMOA_EMAIL + "으로 직접 보내 주세요.";
+    doneMsg.textContent = who + what + " 내용을 메일로 보낼 수 있게 정리했어요. '이메일로 바로 보내기'를 누르면 메일 앱에 받는 사람 " + DOLMOA_EMAIL + "과 문의 내용이 그대로 채워져 열려요. 메일 앱이 열리지 않으면 " + DOLMOA_EMAIL + "으로 직접 보내 주세요.";
     quoteForm.hidden = true;
     quoteTitle.textContent = "이메일로 문의 보내기";
     quoteModal.querySelector(".seg").hidden = true;
-    quoteSummary.hidden = true;
     doneBox.hidden = false;
   });
 
-  /* --- 권역 탭 (수도권 5대 권역 + 전국) --- */
-  var REGIONS = {
-    seoul: {
-      name: "서울", selectValue: "서울",
-      kicker: "서울 · 오픈 준비 중",
-      title: "서울 돌잔치 장소, 오픈 준비 중이에요",
-      lead: "서울 전역의 돌잔치 홀·호텔 연회장·룸식당을 차례로 정리하고 있어요. 원하는 동네를 남겨 주시면 서울 권역이 열릴 때 가장 먼저 알려 드려요.",
-      areasLabel: "주요 지역",
-      areas: ["강남·서초·송파", "성동·용산·마포", "영등포·강서", "강북·노원 등 전역"],
-      boxTitle: "오픈 준비 중 · 희망 지역 알림 / 장소 요청",
-      boxDesc: "서울에서 돌잔치를 준비 중이시라면 원하는 동네와 시기를 남겨 주세요. 장소가 열릴 때 가장 먼저 알려 드리고, 잘 아시는 장소도 추천받고 있어요."
-    },
-    incheon: {
-      name: "인천", selectValue: "인천",
-      kicker: "인천 · 오픈 준비 중",
-      title: "인천 돌잔치 장소, 오픈 준비 중이에요",
-      lead: "송도·연수부터 청라·부평·영종까지 인천 전역의 돌잔치 장소를 차례로 정리하고 있어요. 원하는 동네를 남겨 주시면 인천 권역이 열릴 때 가장 먼저 알려 드려요.",
-      areasLabel: "주요 지역",
-      areas: ["송도·연수", "청라·서구", "부평·남동(구월)", "영종"],
-      boxTitle: "오픈 준비 중 · 희망 지역 알림 / 장소 요청",
-      boxDesc: "인천에서 돌잔치를 준비 중이시라면 원하는 동네와 시기를 남겨 주세요. 장소가 열릴 때 가장 먼저 알려 드리고, 잘 아시는 장소도 추천받고 있어요."
-    },
-    gn: {
-      name: "경기 북부", selectValue: "경기 북부",
-      kicker: "경기 북부 · 오픈 준비 중",
-      title: "경기 북부 돌잔치 장소, 오픈 준비 중이에요",
-      lead: "고양(일산)·파주·의정부·양주·김포의 돌잔치 장소를 차례로 정리하고 있어요. 원하는 동네를 남겨 주시면 경기 북부 권역이 열릴 때 가장 먼저 알려 드려요.",
-      areasLabel: "주요 지역",
-      areas: ["고양(일산)", "파주", "의정부", "양주", "김포"],
-      boxTitle: "오픈 준비 중 · 희망 지역 알림 / 장소 요청",
-      boxDesc: "경기 북부에서 돌잔치를 준비 중이시라면 원하는 동네와 시기를 남겨 주세요. 장소가 열릴 때 가장 먼저 알려 드리고, 잘 아시는 장소도 추천받고 있어요."
-    },
-    ge: {
-      name: "경기 동부", selectValue: "경기 동부",
-      kicker: "경기 동부 · 오픈 준비 중",
-      title: "경기 동부 돌잔치 장소, 오픈 준비 중이에요",
-      lead: "하남(미사)·구리·남양주(다산·별내)·광주·양평·이천의 돌잔치 장소를 차례로 정리하고 있어요. 원하는 동네를 남겨 주시면 경기 동부 권역이 열릴 때 가장 먼저 알려 드려요.",
-      areasLabel: "주요 지역",
-      areas: ["하남(미사)", "구리", "남양주(다산·별내)", "광주·양평·이천"],
-      boxTitle: "오픈 준비 중 · 희망 지역 알림 / 장소 요청",
-      boxDesc: "경기 동부에서 돌잔치를 준비 중이시라면 원하는 동네와 시기를 남겨 주세요. 장소가 열릴 때 가장 먼저 알려 드리고, 잘 아시는 장소도 추천받고 있어요."
-    },
-    nation: {
-      name: "그 외 전국", selectValue: "그 외 전국",
-      kicker: "그 외 전국 · 출장·택배 매칭",
-      title: "전국 출장·택배 업체, 바로 연결해 드려요",
-      lead: "지역과 상관없이 돌스냅·아이폰 스냅·출장 헤어·메이크업·돌상·테이블 데코·의상·MC·사회자·답례품·떡·케이크는 출장·택배 업체로 매칭해 드려요. 장소는 요청이 많은 지역부터 차례로 열어요.",
-      areasLabel: "바로 연결되는 업체",
-      areas: ["돌스냅·영상", "아이폰 스냅", "헤어·메이크업", "돌상·테이블 데코", "의상", "MC·사회자", "답례품·떡·케이크"],
-      boxTitle: "출장·택배 가능 지역 · 희망 지역 알림 / 장소 요청",
-      boxDesc: "어느 지역에서 준비하시든 조건을 남겨 주시면 출장·택배 가능한 업체를 직접 안내해 드려요. 장소는 요청이 많은 지역부터 순차적으로 오픈해요."
-    }
-  };
-  var regionTabs = Array.prototype.slice.call(document.querySelectorAll(".region-tab"));
-  var listPane = byId("placesListPane");
-  var regionPanel = byId("regionPanel");
-  var currentRegion = "all";
-
-  function renderRegion(key) {
-    var r = REGIONS[key];
-    byId("rpKicker").textContent = r.kicker;
-    byId("rpTitle").textContent = r.title;
-    byId("rpLead").textContent = r.lead;
-    byId("rpAreasLb").textContent = r.areasLabel;
-    byId("rpAreaList").innerHTML = r.areas.map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("");
-    byId("rpBoxTitle").textContent = r.boxTitle;
-    byId("rpBoxDesc").textContent = r.boxDesc;
-  }
-
-  function selectRegion(key) {
-    if (key !== "all" && key !== "gs" && !REGIONS[key]) key = "all";
-    currentRegion = key;
-    regionTabs.forEach(function (b) {
-      var on = b.getAttribute("data-region") === key;
-      b.classList.toggle("active", on);
-      b.setAttribute("aria-selected", on ? "true" : "false");
-    });
-    var isRegion = !!REGIONS[key];
-    listPane.hidden = isRegion;
-    regionPanel.hidden = !isRegion;
-    if (isRegion) renderRegion(key);
-    else if (grid) render();
-  }
-
-  function openRegionQuote(key, kind, trigger) {
-    var r = REGIONS[key];
-    if (!r) return;
-    var notifyMsg, partnerMsg;
-    if (key === "nation") {
-      notifyMsg = "그 외 전국 출장·택배 업체 매칭을 문의드립니다.\n· 지역: \n· 필요한 항목(돌스냅·아이폰 스냅·헤메·돌상·의상·MC·답례품 등): \n· 돌잔치 시기: ";
-      partnerMsg = "전국 출장·택배 업체 창립 파트너 입점 문의드립니다.\n· 업체명: \n· 소재지·출장 가능 지역: \n· 창립 파트너 조건(예약 성사 15% 고정) 안내를 받고 싶습니다.";
-    } else {
-      notifyMsg = "「" + r.name + "」 권역 오픈 알림·장소 요청을 신청합니다.\n· 희망 지역: \n· 돌잔치 시기: \n· 궁금한 점: ";
-      partnerMsg = "「" + r.name + "」 권역 창립 파트너 입점 문의드립니다.\n· 업체명: \n· 소재 지역: \n· 창립 파트너 조건(장소 수수료 0% · 예약 성사 15% 고정) 안내를 받고 싶습니다.";
-    }
-    openQuoteModal(kind, { region: r.selectValue, message: notifyMsg, partnerMessage: partnerMsg }, trigger);
-  }
-
-  regionTabs.forEach(function (b) {
-    b.addEventListener("click", function () { selectRegion(b.getAttribute("data-region")); });
-  });
   byId("rpNotify").addEventListener("click", function () { openRegionQuote(currentRegion, "parent", this); });
   byId("rpPartner").addEventListener("click", function () { openRegionQuote(currentRegion, "partner", this); });
 
-  render();
   selectRegion("all");
 })();
 </script>
